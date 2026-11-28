@@ -1,0 +1,185 @@
+---
+title: "HippoCraft กับ OpenThai 2.2 ของ iApp อ่านเอกสารพิมพ์ดีดได้แค่ไหน ลองกับพระราชกฤษฎีกาจริง 3 หน้า"
+topic: software
+type: news
+tags: [hippocraft, ai, open-source]
+date: 2026-11-29T02:00:00+07:00
+section: tech
+sourceName: "OpenThai2.2-OCR-Text-20261127 บน Hugging Face (iApp Technology) และผลทดสอบของ HippoCraft"
+sourceUrl: "https://huggingface.co/iapp/OpenThai2.2-OCR-Text-20261127"
+description: "iApp Technology ปล่อย OCR ภาษาไทย OpenThai 2.2 ผมเอามาลองกับพระราชกฤษฎีกาพิมพ์ดีด 3 หน้า HippoCraft อ่านตัวอักษรถูก 93.8% อ่านเลข ๙ ถูก 8 จาก 8 ตัว ส่วน OpenThai 2.2 ครบชุดอ่านถูก 90.2% เลข ๙ ถูก 6 จาก 8 ตัว ผลนี้วัดแค่เอกสารพิมพ์ดีด 3 หน้า และรุ่นติดตั้งถัดไปของ HippoCraft จะออกช้ากว่าที่ตั้งใจ"
+kicker: "ข่าวซอฟต์แวร์ · HippoCraft"
+lead: "HippoCraft ไม่ได้หายไปไหนครับ ยังทดสอบกันทุกวัน ล่าสุด iApp Technology ปล่อย OCR ภาษาไทย OpenThai 2.2 ผมเลยเอามาลองเองครบชุดกับเอกสารราชการพิมพ์ดีดจริง 3 หน้า ใช้ภาพชุดเดียวกัน บนเครื่องเดียวกัน เทียบกับตัวที่ HippoCraft ใช้อยู่ และขอแจ้งด้วยว่ารุ่นติดตั้งถัดไปจะออกช้ากว่าที่ตั้งใจหน่อยครับ"
+meta: "ทดสอบบน MacBook เมื่อ 29 พฤศจิกายน 2569 · เอกสารพิมพ์ดีด 3 หน้า · OpenThai 2.2 (Apache-2.0)"
+cover: "/media/posts/news/hippocraft-openthai-2-2-test/cover.jpg"
+coverAlt: "ปกข่าว HippoCraft กับ OpenThai 2.2 อ่านเอกสารพิมพ์ดีดได้แค่ไหน · HippoCraft 93.8% · OpenThai 2.2 90.2% · เอกสาร 3 หน้า"
+---
+
+<section class="section">
+
+## ผลหลัก: HippoCraft กับ OpenThai 2.2 ครบชุด
+
+<div class="prose">
+
+ทั้งสองตัวเป็น OCR ที่ทำมาอ่านเอกสารภาษาไทย ผลทั้งหมดนี้ผมวัดเอง กับเอกสารราชการพิมพ์ดีดจริง 3 หน้า ใช้ภาพชุดเดียวกัน บน MacBook เครื่องเดียวกันครับ
+
+<div class="news-cards">
+<div class="news-card is-ok"><b>HippoCraft รุ่นที่กำลังทดสอบ</b><span class="news-pill">93.8%</span> อ่านตัวอักษรถูก 93.81% · อ่านเลข ๙ ถูก 8 จาก 8 ตัว · ใช้เวลา 0.21 วินาทีต่อหน้า</div>
+<div class="news-card"><b>OpenThai 2.2 ของ iApp ครบชุด</b><span class="news-pill">90.2%</span> อ่านตัวอักษรถูก 90.17% · อ่านเลข ๙ ถูก 6 จาก 8 ตัว · ใช้เวลา 0.61 วินาทีต่อหน้า</div>
+</div>
+
+HippoCraft ที่วัดคือรุ่นที่กำลังทดสอบ ยังไม่ได้ออกเป็นตัวติดตั้ง (ไม่ใช่ b4713 ที่โหลดได้ตอนนี้) ใช้ระบบอ่านของเรา กับ<a href="/news/hippocraft-thai-ocr-huggingface-v1/">ตัวอ่านที่เราปรับต่อจาก OpenThai</a> ให้อ่านเลข ๙ บนเอกสารพิมพ์ดีดถูก ส่วน OpenThai 2.2 ครบชุดคือระบบของ iApp พร้อมตัวแก้เลข ๙ (judge9) (ของใหม่ในรุ่น 2.2) และตัวอ่านฟอนต์ไม่มีหัว (rec2)
+
+</div>
+
+</section>
+
+<section class="section">
+
+## ทดสอบกับอะไร
+
+<div class="split">
+<div class="prose">
+
+ผมใช้หน้า 1, 180 และ 420 จากเล่มรวมพระราชกฤษฎีกา พ.ศ. 2496–2520 ความยาว 450 หน้า เป็นเอกสารพิมพ์ดีด สแกนแบบขาวดำ และเป็นเอกสารราชการที่เปิดเผยต่อสาธารณะครับ
+
+ทั้ง 3 หน้ามีคนพิมพ์ข้อความที่ถูกต้องไว้เทียบ รวม 1,923 ตัวอักษร ในนั้นมีเลข ๙ อยู่ 8 ตัว
+
+ทุกแบบใช้ภาพ 300 dpi ชุดเดียวกัน คำว่า "อ่านถูก" คือความแม่นยำระดับตัวอักษรทั้งหน้า คิดจากจำนวนตัวที่ต้องเพิ่ม ลบ หรือแก้ ให้ตรงกับข้อความที่คนพิมพ์ไว้ ไม่นับช่องว่าง
+
+</div>
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/hippocraft-openthai-2-2-test/img-2.jpg" width="1638" height="1400" loading="lazy" alt="ภาพหน้าเอกสารพิมพ์ดีด 3 หน้าที่ใช้ทดสอบ (หน้า 1, 180, 420) จากเล่มรวมพระราชกฤษฎีกา พ.ศ. 2496–2520" /></div><figcaption><span class="news-fig__credit">ภาพ: HippoCraft · DOJOJIN.TECH</span></figcaption></figure>
+</div>
+
+</section>
+
+<section class="section">
+
+## เราลองแบบอื่นเพิ่มด้วย
+
+<div class="prose">
+
+นอกจากสองแบบข้างบน ผมลองถอดของใหม่ของ OpenThai 2.2 ออกทีละตัว และลองเอาตัวอ่านของเราไปใส่ในระบบของ iApp ด้วย เพื่อดูว่าแต่ละชิ้นช่วยแค่ไหนครับ
+
+<div class="table-frame">
+<table>
+<thead><tr><th>แบบที่ลอง</th><th>อ่านถูก</th><th>เลข ๙ ถูก</th><th>๕ ที่เกินมา</th><th>วินาที/หน้า</th></tr></thead>
+<tbody>
+<tr><td><b>HippoCraft</b> (รุ่นที่กำลังทดสอบ)</td><td><b>93.81%</b></td><td>8/8</td><td>1</td><td>0.21</td></tr>
+<tr><td>OpenThai 2.2 ของ iApp ครบชุด</td><td>90.17%</td><td>6/8</td><td>6</td><td>0.61</td></tr>
+<tr><td>OpenThai 2.2 ไม่มีตัวแก้เลข ๙ (judge9)</td><td>89.96%</td><td>2/8</td><td>10</td><td>0.61</td></tr>
+<tr><td>OpenThai 2.2 ไม่มีตัวอ่านฟอนต์ไม่มีหัว (rec2)</td><td>90.17%</td><td>6/8</td><td>6</td><td>0.61</td></tr>
+<tr><td>ระบบของ iApp + ตัวอ่านของเรา + ตัวแก้เลข ๙ (judge9)</td><td>91.63%</td><td>8/8</td><td>0</td><td>0.60</td></tr>
+<tr><td>ระบบของ iApp + ตัวอ่านของเรา</td><td>91.63%</td><td>8/8</td><td>0</td><td>0.60</td></tr>
+</tbody>
+</table>
+</div>
+
+ตัวเลขรอบนี้ใช้วิธีนับแบบใหม่ แบบเดียวกันทั้ง 6 แบบ จึงต่างจาก 94.85% ที่ประกาศตอนแจกโมเดลเมื่อ 22 พ.ย. ซึ่งเป็นคนละวิธีนับ ผลที่อ่านได้เหมือนเดิมครับ ผมลองเอาโค้ดรุ่นวันที่ 22 พ.ย. มานับด้วยวิธีใหม่ ได้ 93.81% ตรงกับรอบนี้ ตัวเลขในตารางจึงควรเทียบกันเองในตาราง ไม่ใช่เทียบกับตัวเลขเดิม
+
+</div>
+
+</section>
+
+<section class="section">
+
+## ผลนี้บอกอะไร
+
+<div class="prose">
+
+<div class="news-cards">
+<div class="news-card is-ok"><b>ตัวแก้เลข ๙ (judge9) ของ iApp ช่วยได้ในชุดนี้</b><span class="news-pill">2 → 6 จาก 8</span> กับตัวอ่านของ iApp เอง เลข ๙ ที่อ่านถูกเพิ่มจาก 2 เป็น 6 จาก 8 ตัว แต่ยังพลาดอีก 2 ตัว</div>
+<div class="news-card is-ok"><b>แต่ตัวอ่านของเราอ่านครบอยู่แล้ว</b><span class="news-pill">ใช้ตัวเดิมต่อ</span> ตัวที่เราปรับอ่าน ๙ ถูกครบ 8 ตัว ใส่ตัวแก้ของ iApp เพิ่มก็ไม่เปลี่ยนอะไร HippoCraft จึงใช้โมเดลชุดเดิมต่อ</div>
+<div class="news-card"><b>ส่วนต่างที่เหลือมาจากระบบรอบตัวอ่าน</b><span class="news-pill">93.81 กับ 91.63</span> ตัวอ่านของเราตัวเดียวกัน อยู่ในระบบของเราได้ 93.81% อยู่ในระบบของ iApp ได้ 91.63% ส่วนต่างจึงมาจากขั้นอื่น เช่น การหาและตัดบรรทัด</div>
+<div class="news-card is-warn"><b>ตัวอ่านฟอนต์ไม่มีหัว (rec2) ไม่มีผลกับเอกสารชุดนี้</b><span class="news-pill">ลองต่อ</span> ใส่หรือไม่ใส่ ผลกับเอกสารพิมพ์ดีด 3 หน้านี้เท่าเดิม ตัวอ่านนี้ทำมาสำหรับฟอนต์ไม่มีหัว เราจะลองกับเอกสารแบบนั้นเป็นชุดถัดไป</div>
+</div>
+
+**วัดแค่เอกสารพิมพ์ดีด 3 หน้า:** บน MacBook เครื่องเดียว ด้วยวิธีนับของเราเองครับ หน้าโมเดลของ iApp วัดเอกสารหลายแบบกว่านี้มาก และรายงานว่าเฉลี่ยทำได้ดีกว่า Typhoon OCR V2 ในเอกสารพิมพ์ 12 ชุด ส่วนลายมือ ใบเสร็จที่ถ่ายเอียง และข้อความในภาพถ่าย iApp เขียนเองว่า OpenThai ยังอ่านได้ไม่ดี ผลของเราจึงไม่ได้บอกว่าแบบไหนดีกว่ากันในทุกงาน
+
+</div>
+
+</section>
+
+<section class="section">
+
+## OpenThai 2.2 มีอะไรใหม่
+
+<div class="prose">
+
+iApp Technology ปล่อย <a href="https://huggingface.co/iapp/OpenThai2.2-OCR-Text-20261127" rel="noopener">OpenThai2.2-OCR-Text-20261127</a> บน Hugging Face ภายใต้สัญญาอนุญาต Apache-2.0 ชื่อรุ่นลงวันที่ 27 พ.ย. 2569 ครับ หน้าโมเดลบอกของใหม่ไว้สองเรื่อง
+
+<ol class="news-steps">
+<li><b>ตัวแก้เลข ๙ (judge9, รุ่น 2.2.1)</b>ตัวแยกประเภทเล็ก ๆ ที่ทำได้อย่างเดียวคือเปลี่ยน ๕ เป็น ๙ ไว้แก้ ๙ แบบเครื่องพิมพ์ดีดและงานพิมพ์ตัวเรียงรุ่นเก่า</li>
+<li><b>ปรับภาพถ่ายจากมือถือให้เรียบ (รุ่น 2.2.0)</b>เป็นตัวเลือก ปิดไว้เป็นค่าเริ่มต้น ภาพสแกนกับ PDF ไม่ถูกแตะ</li>
+</ol>
+
+ผมเทียบไฟล์แล้ว ตัวหาบรรทัด (det) รายการตัวอักษร และตัวอ่านหลัก (rec) ของรุ่น 2.2 เหมือนรุ่น 2.1 ทุกไบต์ ส่วนตัวอ่านฟอนต์ไม่มีหัว (rec2) มีมาตั้งแต่รุ่น 2.1.2 ตามคำอธิบายในโปรแกรมของ iApp เองครับ รุ่นที่ผมทดสอบคือ v2.2.1
+
+</div>
+
+</section>
+
+<section class="section">
+
+## รุ่นติดตั้งถัดไปจะช้าหน่อย
+
+<div class="prose">
+
+ตัวติดตั้ง HippoCraft รุ่นถัดไปจะออกช้ากว่าที่ตั้งใจไว้ครับ ช่วงนี้ผมป่วยเพราะโหมงานหนักไปหน่อย ขอพักก่อน แต่งานไม่ได้หยุด ยังทดสอบกันทุกวัน
+
+ระหว่างนี้รุ่น **b4713** ยังโหลดได้ที่ <a href="/hippocraft/downloads/">หน้าดาวน์โหลด HippoCraft</a> และ <a href="https://apps.microsoft.com/detail/9PLQ0VDJ6NW4" rel="noopener">Microsoft Store</a>
+
+สิ่งที่รออยู่ในรุ่นถัดไป
+
+<ol class="news-steps">
+<li><b>อ่าน ๙ ถูก</b>บนเอกสารพิมพ์ดีดที่สแกนมา</li>
+<li><b>OCR ภาษาอังกฤษแม่นขึ้น</b></li>
+<li><b>หมุนหน้าที่กลับหัวหรือตะแคงให้เอง</b></li>
+<li><b>ส่งออกเป็น Word แบบข้อความต่อเนื่อง</b>ที่ยังเก็บตราครุฑ หัวกระดาษหน้าคู่ และเลขหน้าไทยไว้</li>
+<li><b>หัวกระดาษเลือกปี พ.ศ. ได้</b></li>
+<li><b>Linux ARM64</b></li>
+</ol>
+
+</div>
+
+<p class="hero-links"><a href="/hippocraft/downloads/">ดาวน์โหลด HippoCraft</a><a href="/projects/hippocraft/">หน้าโปรเจกต์ HippoCraft</a></p>
+
+</section>
+
+<section class="section">
+
+## ขอบคุณ
+
+<div class="prose">
+
+ขอบคุณ iApp Technology / OpenThai ที่เปิดโมเดลแบบ Apache-2.0 ให้ทุกคนเอาไปใช้และต่อยอดได้ครับ ใครลองแล้วเจออะไร บอกผมได้ที่ <a href="/guestbook/">Guestbook</a>
+
+</div>
+
+</section>
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- iApp Technology, OpenThai2.2-OCR-Text-20261127 (27 พ.ย. 2569, Apache-2.0): <a href="https://huggingface.co/iapp/OpenThai2.2-OCR-Text-20261127" rel="noopener">huggingface.co/iapp/OpenThai2.2-OCR-Text-20261127</a>
+- HippoCraft Thai OCR recognizer v1: <a href="https://huggingface.co/dojojin/hippocraft-thai-ocr-rec" rel="noopener">huggingface.co/dojojin/hippocraft-thai-ocr-rec</a>
+- ผลทดสอบ: วัดโดย HippoCraft บน MacBook เมื่อ 29 พ.ย. 2569
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech · ภาพหน้าเอกสารจากชุดทดสอบของ HippoCraft
+- ภาพในเนื้อข่าว: HippoCraft · DOJOJIN.TECH (สแกนจากเล่มรวมพระราชกฤษฎีกา ซึ่งเป็นเอกสารราชการที่เปิดเผยต่อสาธารณะ)
+
+</div>
+
+</section>
