@@ -41,7 +41,15 @@ facts.md for it: if facts.md has a quote from a page you could not open, say "co
 - internal consistency: the same number the same everywhere in the post; sums and "x times" claims computed correctly.
 - Thai-impact section: does it state only what the sources support (or plainly say nothing was found)?
 
-## Check D — things the writer drops or adds (agy round, 28 Nov 2026)
+## Check D — things the writer drops or adds (agy round, 28 Nov 2026; Codex round, 29 Nov 2026)
+- **Tense**: a plan or a staged rollout written as done ("รถเดิมได้อัปเกรด" for "plans to roll out").
+- **Thai section misses the most relevant fact**: a source line about Thailand / ASEAN / overseas markets left out; a figure
+  built on a different baseline than the Thai spec of the same model, unexplained.
+- **Voice (rules 4.1 ข้อ 20–26)**: the same caveat more than twice; document phrasing; rebuttals of conclusions nobody drew;
+  unlabelled opinions or advice (must start "ผมว่า"); "ยืนยัน" for a company's own statement.
+- **Every "ยืนยัน" in the body**: write one line `confirmed-by: <who confirmed, for each>` in review-7b.md (or
+  `confirmed-by: ไม่มี ข้อความบอกว่ายังไม่ยืนยัน`). A company's own statement or outlets retelling one event is not
+  confirmation: report it as MUST FIX. The gate fails a post with "ยืนยัน" and no confirmed-by line.
 - **A qualifier dropped**: "up to 21 h" that the source ties to an optional battery; a price with no spec attached; a fix
   the vendor already shipped ("fixed on 16 Nov") left out of a "confirmed issue" card.
 - **A headline that hides what kind of thing it is**: fan project / unofficial / needs your own copy / beta / rumour /
@@ -73,6 +81,7 @@ writer: <who drafted the post>          (must differ from reviewer)
 date: <YYYY-MM-DD HH:MM>
 post_version: <the post's updated: value, or its date: if it has no updated:, copied exactly from the frontmatter>
 VERDICT: <exactly one of: publish as is / fix first / do not publish>
+confirmed-by: <only if the post says "ยืนยัน": who confirmed each one>
 
 ## MUST FIX
 M1. "<Thai text quoted from the post>" (line N) — what is wrong — what the source says: <URL> "<quote>"

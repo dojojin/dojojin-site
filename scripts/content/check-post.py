@@ -97,8 +97,10 @@ def check(slug, offline):
         F += process_talk(get("title") + "\n" + get("description") + "\n" + get("lead") + "\n" + main)
     if new:
         F += product_photo(slug, body)
-    if "ยืนยันแล้ว" in main:
-        W.append('มีคำว่า "ยืนยันแล้ว": ใครยืนยัน? คำแถลงของบริษัทเองหรือสื่อที่เล่าต่อกัน ไม่นับเป็นการยืนยัน')
+    if new or upd:
+        F += stiff_phrases(main) + confirmed_by(slug, main)
+    elif "ยืนยัน" in main:
+        W.append('มีคำว่า "ยืนยัน": ใครยืนยัน? คำแถลงของบริษัทเองหรือสื่อที่เล่าต่อกัน ไม่นับเป็นการยืนยัน')
     return F, W
 
 
@@ -111,6 +113,32 @@ def process_talk(text):
     """Reader-facing text written about our search instead of about the facts (XPENG, 28 Nov 2026)."""
     return ["เล่าขั้นตอนทำงานในเนื้อข่าว: …" + text[max(0, m.start() - 30):m.end() + 20].replace("\n", " ")
             + '… เขียนถึงข้อเท็จจริงแทน เช่น "XPENG Thailand ยังไม่ได้ประกาศเรื่องนี้"' for m in PROCESS.finditer(text)]
+
+
+# 4.1 หมวด ฉ (29 Nov 2026): document-style phrasing the owner never uses; more than 2 in one post fails
+STIFF = re.compile(r"ต้องแยก|แยก\S{0,30}ออกจาก|ไม่ควรถือว่า|ไม่ควรนำไป|ไม่ควรมองว่า|ไม่ควรสรุป|ไม่ควรตีความ|ประเด็นที่(ยัง)?ต้อง")
+
+
+def stiff_phrases(text):
+    hits = [m.group(0) for m in STIFF.finditer(text)]
+    if len(hits) <= 2:
+        return []
+    return [f"สำนวนเอกสาร {len(hits)} จุด (ไม่เกิน 2): " + ", ".join(dict.fromkeys(hits))
+            + ' เขียนแบบพูด เช่น "A คือ… ส่วน B คือ…" แทน "ต้องแยก A ออกจาก B", "ยังไม่ใช่…ครับ" แทน "ไม่ควรถือว่า…" (editorial-standard 4.1 ข้อ 21)']
+
+
+def confirmed_by(slug, text):
+    """Every "ยืนยัน" in the body needs the 7b reviewer to say who confirmed it (Yangwang, 29 Nov 2026)."""
+    n = len(re.findall(r"ยืนยัน", text))
+    if not n:
+        return []
+    f = ROOT / "_sources/posts/news" / slug / "review-7b.md"
+    t = f.read_text(encoding="utf-8") if f.exists() else ""
+    ok = re.findall(r"^confirmed-by:\s*(\S.{4,})$", t, re.M)
+    if ok:
+        return []
+    return [f'มีคำว่า "ยืนยัน" {n} จุด: ผู้ตรวจ 7b ต้องเขียน "confirmed-by: <ใครยืนยัน แต่ละจุด>" ใน review-7b.md '
+            '(บริษัทพูดเองหรือสื่อเล่าต่อจากงานเดียวกัน ไม่นับเป็นการยืนยัน ให้เปลี่ยนเป็น "ระบุว่า/บอกว่า" แทน; "ยังไม่ยืนยัน" ก็เขียนได้ว่า confirmed-by: ไม่มี ข้อความบอกว่ายังไม่ยืนยัน)']
 
 
 def is_update(p, get):

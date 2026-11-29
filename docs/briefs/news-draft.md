@@ -39,6 +39,11 @@ copywriter will polish the Thai afterwards, and a separate step makes the cover 
   - Thai-context lines (sold in Thailand, Thai price, Thai users affected) need a Thai or official Thai page, like any fact.
 - **Write only what facts.md holds.** No bridge sentences that add a fact ("รุ่นเริ่มต้นคือแรม 8GB", "ขายในไทยแล้ว").
   If a sentence needs a fact you do not have, cut the sentence.
+- **Before the Thai-impact section** grep facts.md and your sources for ไทย / Thailand / ASEAN / overseas / export: anything found
+  goes in. A number built on a different baseline than the Thai spec of the same model gets one sentence explaining it.
+- **Tense follows the source**: a plan is "มีแผน/เตรียม/จะ", never written as done (title, headings, cards, cover).
+- Write in the owner's voice from the start: rules 4.1 ข้อ 20–26 (caveat at most twice, no "ต้องแยก…ออกจาก"/"ไม่ควรถือว่า",
+  no rebuttal of claims nobody made, your own reading starts with "ผมว่า", "ยืนยัน" only for independent confirmation).
 - **Say what kind of thing it is in the title and lead**, not only in the body: fan project / unofficial / needs your own
   copy / rumour / the company's own claim / beta. "ยืนยันแล้ว" only for what an independent party confirmed.
 

@@ -15,7 +15,7 @@ Do NOT enter a worktree, commit, push, run `npm run build`, or touch images / js
 - Simple spoken-but-tidy Thai, "ผม", "ครับ" (not on every sentence). Short sentences, point first, paragraphs of 1–3 sentences.
 - Remove translated-English and press-release phrasing ("มุ่งมั่น", "ตอกย้ำ", "ยกระดับประสบการณ์", "ถือเป็นก้าวสำคัญ", "ทั้งนี้", "อย่างไรก็ตาม" chains, passive "ถูก…โดย").
 - Process talk becomes reader-facing. Bad: "ผมเปิดหน้า X ไม่ได้ (403)", "หน้าที่ผมเปิดอ่าน", "ตามหน้าที่เปิดได้", "ต้นฉบับ".
-  Good: "ผมหาเอกสารยืนยันจาก X ไม่เจอครับ", "X ยังไม่ได้ประกาศเรื่องนี้". Keep the hedge itself and its strength; only reword it.
+  Good: "X ยังไม่ได้ประกาศเรื่องนี้", "ยังไม่มีรายงานผลกระทบในไทย". Keep the hedge itself and its strength; only reword it.
 - A source named over and over in one section: name it once where the claim starts, then let the sentences flow. Never drop the
   attribution of a claim entirely, and never turn "ตามที่ X รายงาน" / "คาดว่า" / "ยังไม่ยืนยัน" into a plain fact.
 - Technical terms and abbreviations get a short plain gloss on first use if missing ("CVE (เลขทะเบียนช่องโหว่สากล)").
@@ -25,6 +25,11 @@ Do NOT enter a worktree, commit, push, run `npm run build`, or touch images / js
   the title's key facts and roughly its length. Do not change `slug`, file names, tags, dates, kicker, sourceUrl, sourceName.
 - No emoji. Never mention AI tools as the maker of text or images. Never invent the owner's experience ("ผมลองแล้ว", "ผมใช้อยู่").
   Existing "ผมว่า…" opinions stay opinions; you may tighten them but not add new claims.
+
+- Rules 4.1 ข้อ 20–26 (mandatory, 29 Nov 2026): the same caveat at most twice (lead + status card), cut the rest · no document
+  phrasing: "ต้องแยก A ออกจาก B" → "A คือ… ส่วน B คือ…", "ไม่ควรถือว่า/ไม่ควรมองว่า/ไม่ควรนำไปสรุป" → "ยังไม่ใช่…ครับ" or the plain
+  fact (the gate fails more than 2) · cut rebuttals of conclusions nobody drew · the writer's own reading or advice starts with
+  "ผมว่า" · a plan stays a plan ("มีแผน/เตรียม") · a company's own word is "ระบุว่า", not "ยืนยัน".
 
 ## What must NOT change (a script checks this)
 - Every number, date, price, version, model name, person/company name, URL, link target, image path.
