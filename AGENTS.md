@@ -34,6 +34,11 @@ a news post dated 27 Nov 2026 or later that does not PASS cannot be committed. N
 - The voice pass (เกลาสำนวน) changes wording only: never a number, date, name, link or HTML block. Run
   `python3 scripts/content/check-voice-pass.py <slug>` afterwards. Full list: `docs/editorial-standard.md` §4.1 (owner, 26 Nov 2026: "ห้ามละเมิด").
 - No process talk on the page ("ผมเปิดหน้านี้ไม่ได้", "403"). Keep every hedge and attribution at the same strength.
+- Owner's voice rules §4.1 ข้อ 20–26 are mandatory (29 Nov 2026): a caveat at most twice; no "ต้องแยก…ออกจาก" / "ไม่ควรถือว่า"
+  (the gate fails more than 2); no rebuttal of claims nobody made; your own reading starts with "ผมว่า"; a plan stays a plan;
+  "ยืนยัน" only for independent confirmation (the 7b reviewer writes `confirmed-by:`); the Thai section uses the most relevant source line.
+- Step 7b (independent fact review → `_sources/posts/news/<slug>/review-7b.md`, every finding answered) cannot be skipped: the
+  gate fails without it. Step 7c (second review by another tool) is optional, when the owner asks.
 - When an article's facts change, open its cover and every image with text and fix them too.
 - News covers are 1600×1200 in layout A: full photo, real logo, a 2-line headline and one fact, built with `scripts/content/cover_a.py`. Image tools make text-free backgrounds only; they never draw text. Cover text must match the article.
 - Never write AI / Codex / ChatGPT / Canva / NanoBanana in image credits, alt text or inside images. Cover credit: "by dojojin.tech".
