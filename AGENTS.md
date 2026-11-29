@@ -40,6 +40,7 @@ a news post dated 27 Nov 2026 or later that does not PASS cannot be committed. N
 - Step 7b (independent fact review → `_sources/posts/news/<slug>/review-7b.md`, every finding answered) cannot be skipped: the
   gate fails without it. Step 7c (second review by another tool) is optional, when the owner asks.
 - When an article's facts change, open its cover and every image with text and fix them too.
+- Product stories (launch, price, on sale, spec, recall): the cover shows the real product from the maker's official image whenever one exists, never a generated scene; spyshots we have no right to use are recreated with `gen_image.sh -i` and labelled (see `docs/briefs/images.md`).
 - News covers are 1600×1200 in layout A: full photo, real logo, a 2-line headline and one fact, built with `scripts/content/cover_a.py`. Image tools make text-free backgrounds only; they never draw text. Cover text must match the article.
 - Never write AI / Codex / ChatGPT / Canva / NanoBanana in image credits, alt text or inside images. Cover credit: "by dojojin.tech".
 - No images from Thai news outlets.

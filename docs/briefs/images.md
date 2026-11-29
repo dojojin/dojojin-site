@@ -36,13 +36,24 @@ is placed by `scripts/content/cover_a.py` in the site font.
 When the story is about a product that exists or was officially shown (launch, Thai price, on sale, spec, recall, review):
 1. Look on the maker's own pages first: Thai product page, newsroom / press kit, global product page, official social post.
 2. The **body image must be that real product** (official image, credited "ภาพ: <Maker>" + link). The cover background
-   should be it too when it is big enough (the gate fails above 1.7× enlargement); otherwise a generated scene with **no
-   device or vehicle in it**.
+   **must** be it too when it is big enough (the gate fails above 1.7× enlargement; try the maker's larger size first, e.g.
+   a newsroom image URL with a bigger fitin/width); only when no usable official image exists, a generated scene with **no
+   device or vehicle in it**. (29 Nov 2026: Codex put generated scenes on the iPhone Duo, Nissan NX7, XPENG and Yangwang
+   covers although official images were in the same post; the owner had all four changed to the real product.)
+   - Placing a product photo on layout A: the subject goes in the upper ~55%. Scale the photo to 1600 wide, shift it up,
+     fill below with the photo's own bottom colour and fade the seam (~140 px) so the headline sits on a calm band; a product
+     shot on white: shrink it and place it top-right on white (tone light). Never let the headline cover the car or device.
+   - Official images with screen text (lock-screen clock, date, status icons) on a cover: paint the text out from the
+     surrounding screen colours, keep the device untouched, and say "(นำเวลาและวันที่บนหน้าจอออก)" in the credit.
 3. **Never generate the product, and never generate a device or car a reader could take for the brand's model** (a
    generated laptop for Dell 14S, a generated silver EV for an XPENG story: both wrong, 28 Nov 2026).
 4. No official image exists at all (rumour, not yet shown) → generated scene without the device, and write
    `no-official-image: <why + which pages you checked>` in `figure.md`. The gate fails a price/on-sale story whose images
    are all generated unless this line is there.
+Spyshots / leaked photos we have no right to use (owner, 29 Nov 2026): never publish the original. Recreate it with
+`gen_image.sh -i <original>` as a new scene (no plate, watermark or text; do not invent details the camouflage hides), then
+add a small note bottom-right on the cover with a script (IBM Plex Sans Thai ~26 px): "ภาพจำลองรถทดสอบ ทำใหม่จากภาพจริง
+(<original photographer>)", and say the same in the credit line and coverAlt. Keep the original in `_sources/` only.
 Generated scenes are fine for stories with no physical product (malware, policy, outages, company filings), and for the
 approved pastel app infographics.
 

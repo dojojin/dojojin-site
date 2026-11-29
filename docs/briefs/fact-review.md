@@ -47,6 +47,8 @@ facts.md for it: if facts.md has a quote from a page you could not open, say "co
   built on a different baseline than the Thai spec of the same model, unexplained.
 - **Voice (rules 4.1 ข้อ 20–26)**: the same caveat more than twice; document phrasing; rebuttals of conclusions nobody drew;
   unlabelled opinions or advice (must start "ผมว่า"); "ยืนยัน" for a company's own statement.
+- **Product story with a generated cover** while an official product image exists (in the post or on the maker's page):
+  MUST FIX — the cover shows the real product (owner, 29 Nov 2026).
 - **Every "ยืนยัน" in the body**: write one line `confirmed-by: <who confirmed, for each>` in review-7b.md (or
   `confirmed-by: ไม่มี ข้อความบอกว่ายังไม่ยืนยัน`). A company's own statement or outlets retelling one event is not
   confirmation: report it as MUST FIX. The gate fails a post with "ยืนยัน" and no confirmed-by line.
