@@ -41,7 +41,7 @@ export const TAGS = {
   oppo: "OPPO", dynaudio: "Dynaudio", anc: "ANC", lhdc: "LHDC", ldac: "LDAC", bluetooth: "Bluetooth",
   "northern-thai": "อาหารเหนือ", "southern-thai": "อาหารใต้", "japanese-food": "อาหารญี่ปุ่น", "chinese-food": "อาหารจีน", market: "ตลาด", ayutthaya: "อยุธยา", suphanburi: "สุพรรณบุรี", "thai-food": "อาหารไทย", cafe: "คาเฟ่",
   orsen: "ORSEN", commy: "COMMY", anker: "Anker", sony: "Sony", tronsmart: "Tronsmart", slimq: "SlimQ", realme: "realme",
-  baseus: "Baseus", oraimo: "oraimo", roseselsa: "ROSESELSA", viaim: "viaim",
+  baseus: "Baseus", oraimo: "oraimo", roseselsa: "ROSESELSA", viaim: "viaim", tesla: "Tesla", hyundai: "Hyundai", catl: "CATL",
   "1more": "1MORE", cmf: "CMF by Nothing", earfun: "EarFun", huawei: "HUAWEI", honor: "HONOR", isuper: "iSUPER",
   soundcore: "soundcore", soundpeats: "SoundPEATS", tozo: "TOZO", "clip-on": "Clip-on",
   anitech: "anitech", "power-strip": "ปลั๊กไฟ / สายพ่วง",
@@ -54,7 +54,7 @@ export const TAGS = {
   dunlop: "DUNLOP", honda: "Honda", tire: "ยางรถยนต์", ev: "EV", motorcycle: "มอเตอร์ไซค์", motorsport: "มอเตอร์สปอร์ต",
   hippocraft: "HippoCraft", pdf: "PDF", font: "ฟอนต์",
   google: "Google", chrome: "Chrome", axis: "Axis", vms: "VMS", mercular: "Mercular", "data-breach": "ข้อมูลรั่ว",
-  android: "Android", lenovo: "Lenovo", leak: "ข่าวหลุด", foldable: "มือถือจอพับ", tablet: "แท็บเล็ต", ai: "AI", anthropic: "Anthropic", meta: "Meta", gpu: "GPU",
+  android: "Android", macos: "macOS", lenovo: "Lenovo", leak: "ข่าวหลุด", foldable: "มือถือจอพับ", tablet: "แท็บเล็ต", ai: "AI", anthropic: "Anthropic", meta: "Meta", gpu: "GPU",
   nissan: "Nissan", "motor-show": "งานมอเตอร์โชว์", tax: "ภาษี",
   microsoft: "Microsoft", windows: "Windows", openai: "OpenAI", amazon: "Amazon", firefox: "Firefox", app: "แอปแนะนำ", wearable: "อุปกรณ์สวมใส่", health: "สุขภาพ", "smart-home": "สมาร์ตโฮม", "social-media": "โซเชียลมีเดีย", "open-source": "โอเพนซอร์ส", pixel: "Pixel",
 };

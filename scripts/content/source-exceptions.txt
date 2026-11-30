@@ -18,3 +18,5 @@ audi-etron-125k-miles-battery-replacement | เจ้าของเลือก
 hippocraft-openthai-2-2-test | ข่าวโปรเจกต์ของเจ้าของเอง (HippoCraft) ส่งมาจาก hippocraft-mac 29 พ.ย. 2569: ต้นทาง = หน้าโมเดลของ iApp เอง (ผู้ผลิต) + ผลวัดของเจ้าของ ทั้งสองอยู่บน huggingface.co
 iphone-duo-inner-screen-repair-policy | เจ้าของเลือกจากสรุป 29 พ.ย. 2569 รอบ 08:20 ข้อ 3: ต้นทางเดียว MacRumors
 mazda-cx3-spyshot-thailand-production-report | เจ้าของเลือกจากสรุป 29 พ.ย. 2569 รอบ 08:20 ข้อ 10: ต้นทางเดียวเฉพาะภาพทดสอบ X @unos_na6ce_1993 ตาม HeadLight Magazine/Creative Trend; แผน CX-3 ผลิตไทยมีเอกสาร Mazda รองรับ
+gemini-chrome-high-memory-bug-fixed | เจ้าของเลือกจากสรุป 30 พ.ย. 2569 รอบ 16:20 ข้อ 11: ต้นทางเดียว คอมเมนต์ของ Google บน Reddit ตามที่ 9to5Google อ้าง (iPhoneMod เล่าต่อ)
+tesla-canada-china-ev-import-quota-90-percent | เจ้าของเลือกจากสรุป 30 พ.ย. 2569 รอบ 08:20 ข้อ 12: ต้นทางเดียวสำหรับเลข 90% คือ Adam Chambers (ส.ส.) ตาม CTV News; InsideEVs เล่าต่อ; ภาพรวม Tesla ใช้โควตาส่วนใหญ่มีรัฐบาลแคนาดาและ Canadian Press รองรับ

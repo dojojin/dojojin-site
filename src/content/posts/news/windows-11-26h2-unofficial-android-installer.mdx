@@ -1,0 +1,128 @@
+---
+title: "WSA-Next ตัวติดตั้ง Android 15 บน Windows 11 แบบไม่เป็นทางการ โครงการระบุว่ารองรับ 26H2"
+topic: software
+type: news
+tags: [windows, android, open-source]
+date: 2026-11-30T23:36:36+07:00
+section: tech
+sourceName: "โครงการ WSA-Next และ Microsoft"
+sourceUrl: "https://github.com/wesmar/wsa-next"
+description: "WSA-Next เป็นโครงการอิสระที่นำ Android 15 มาใช้กับ WSA บน Windows 11 มีตัวติดตั้ง MSI และรุ่น portable พร้อมข้อกำหนดระบบ การลงทะเบียน Google Play และข้อจำกัดแอป"
+kicker: "ข่าวซอฟต์แวร์ · Windows"
+lead: "WSA-Next เป็นตัวติดตั้ง Android บน Windows แบบไม่เป็นทางการครับ โครงการของ Marek Wesołowski นำ Android 15 มาใช้กับ WSA เดิม และระบุว่ารองรับ Windows 11 รวมถึง 26H2 ผู้ใช้ติดตั้งโปรแกรมแล้วกด Install ให้ระบบดาวน์โหลดส่วนประกอบต่อได้ โดยโครงการนี้ไม่ได้เกี่ยวข้องกับ Microsoft หรือ Google"
+meta: "ข้อมูลจาก README เว็บไซต์ และ GitHub Releases ของ WSA-Next · รุ่นตัวติดตั้ง 0.1.4 ตามรายการ release ที่ปรับปรุง 30 พฤศจิกายน 2569"
+cover: "/media/posts/news/windows-11-26h2-unofficial-android-installer/cover.jpg"
+coverAlt: "ปกข่าว WSA-Next รัน Android บน Windows แบบไม่เป็นทางการ · โครงการระบุว่ารองรับ Windows 11 26H2"
+---
+
+<section class="section">
+
+## WSA-Next ทำอะไรเพิ่มจาก WSA เดิม
+
+<div class="split">
+<div class="prose">
+
+Windows Subsystem for Android หรือ **WSA** คือระบบที่ทำให้แอป Android ทำงานบน Windows ครับ Microsoft ระบุว่า WSA และ Amazon Appstore ไม่มีให้ดาวน์โหลดจาก Microsoft Store ตั้งแต่วันที่ **5 มีนาคม 2568** แล้ว
+
+ส่วน WSA-Next ใช้ส่วน Windows ของ WSA รุ่น 2407 ต่อ แล้วเปลี่ยนส่วน Android เป็น **Android 15** ที่สร้างจาก AOSP หรือโค้ดต้นทางของ Android ผู้พัฒนาระบุว่าแอปจะเปิดเป็นหน้าต่างบน Windows มีรายการใน Start menu และใช้การแจ้งเตือนของ Windows ได้ครับ
+
+ตัวติดตั้งรุ่น **0.1.4** จับคู่กับ Android release **15.0.20261130.5** ตามรายการ GitHub Releases ที่ปรับปรุงวันที่ 30 พฤศจิกายน 2569 ในรุ่นนี้ผู้พัฒนาระบุว่าแก้ปัญหาเกม ARM64 บางเกมที่ปิดตัวหลังเปิดไม่นาน เช่น Subway Surfers และ Candy Crush Saga แล้วครับ
+
+โครงการเปิดให้ใช้ได้ฟรี ส่วนโค้ดที่เขียนเองใช้สัญญาอนุญาต MIT ซึ่งเปิดให้ใช้และแก้ไขได้ตามเงื่อนไข แต่ส่วน WSA ของ Microsoft และบริการหรือแอปของ Google มีสัญญาอนุญาตของเจ้าของแต่ละรายครับ
+
+</div>
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/windows-11-26h2-unofficial-android-installer/photo-1.jpg" width="1080" height="919" loading="lazy" alt="ภาพหน้าต่าง WSA-Next จากผู้พัฒนา แสดง Android 15 for Windows และสถานะส่วนประกอบบน Windows 11 Pro 26H2" /></div><figcaption><span class="news-fig__credit">ภาพ: <a href="https://github.com/wesmar/wsa-next" rel="noopener">WSA-Next / Marek Wesołowski</a></span></figcaption></figure>
+</div>
+
+</section>
+
+<section class="section">
+
+## เครื่องต้องมีอะไร และติดตั้งอย่างไร
+
+<div class="prose">
+
+หน้าดาวน์โหลดของโครงการระบุว่าใช้กับ **Windows 11 แบบ 64 บิต รุ่น 21H2 ขึ้นไป รวมถึง 26H2** ครับ ตัวโปรแกรมในโครงการสร้างสำหรับ x64 ส่วนการรันแอป Android ที่เป็น ARM64 เป็นคนละเรื่องกับสถาปัตยกรรมของตัวติดตั้ง
+
+ไฟล์ดาวน์โหลดจาก [หน้า Releases ของโครงการ](https://github.com/wesmar/wsa-next/releases/latest) มีสองแบบครับ
+
+</div>
+
+<table class="table-frame">
+<thead><tr><th>ไฟล์</th><th>ใช้แบบไหน</th></tr></thead>
+<tbody>
+<tr><td><b>WSA-Next.msi</b></td><td>ตัวติดตั้งโปรแกรม จากนั้นเปิด WSA-Next แล้วกด Install</td></tr>
+<tr><td><b>WSA-Next.zip</b></td><td>รุ่น portable แตกไฟล์แล้วเปิดโปรแกรมได้</td></tr>
+</tbody>
+</table>
+
+<div class="prose">
+
+คู่มือระบุว่าโปรแกรมจะขอสิทธิ์ผู้ดูแลระบบ และอาจขอเปิด Developer Mode กับ Virtual Machine Platform ซึ่งเป็นส่วนประกอบสำหรับระบบเครื่องเสมือนของ Windows พร้อมรีสตาร์ตเครื่องครับ จากนั้นจึงดาวน์โหลด Android และจัดการแพ็กเกจที่ต้องใช้ เช่น VCLibs และ UI.Xaml
+
+โครงการระบุว่าไฟล์แจกจ่ายมีลายเซ็นดิจิทัล Authenticode ผ่านใบรับรอง Certum และตรวจ SHA-256 ซึ่งเป็นค่าตรวจสอบความตรงกันของไฟล์ ก่อนนำส่วนประกอบมาใช้ครับ การเริ่ม Android ครั้งแรกอาจใช้เวลาหลายนาทีระหว่างเตรียมแอปและข้อมูล
+
+</div>
+
+</section>
+
+<section class="section">
+
+## Google Play และแอปยังมีเงื่อนไข
+
+<div class="prose">
+
+README อธิบายว่าระบบที่ติดตั้งใหม่ยังเป็นอุปกรณ์ที่ไม่ได้รับการรับรอง และให้ลงทะเบียนหมายเลขอุปกรณ์กับ Google ก่อนใช้ Google Play ได้เต็มรูปแบบครับ โปรแกรมมีการแจ้งเตือนและปุ่มสำหรับเปิดหน้าลงทะเบียนนี้
+
+ส่วนความเข้ากันได้ยังขึ้นกับแอป ผู้พัฒนาระบุว่าเกมบางเกมปฏิเสธระบบที่เป็น rooted หรือเปิดสิทธิ์ผู้ดูแลระดับสูงใน Android และ debug build หรือระบบรุ่นสำหรับพัฒนาและทดสอบ เช่น Clash of Clans และ Brawl Stars ซึ่งอาจไม่ยอมเริ่มทำงานครับ Bluetooth แบบ Classic ยังไม่มี ขณะที่ส่วน SIM, SMS และ MMS ยังอยู่ระหว่างทดสอบ และต้องใช้พีซีที่มีโมเด็มบรอดแบนด์มือถือ
+
+</div>
+
+</section>
+
+<section class="section">
+
+## คนใช้ในไทยควรรู้อะไร
+
+<div class="prose">
+
+รายชื่อภาษาของหน้าต่าง WSA-Next ยังไม่มีภาษาไทยครับ คู่มือบอกว่าถ้าไม่มีภาษาที่ตรงกับ Windows โปรแกรมจะใช้ภาษาอังกฤษ ส่วนโครงการไม่ได้ระบุผลทดสอบแอปไทยหรือแอปธนาคารไทยไว้ในข้อมูลที่ประกาศ
+
+ผมว่าจุดที่น่าสนใจคือการรวมขั้นตอนติดตั้งและอัปเดตไว้ในโปรแกรมเดียวครับ แต่คนที่มีแอปเป้าหมายอยู่แล้วควรดูข้อจำกัดของแอปนั้นก่อน และเริ่มจากลิงก์โครงการโดยตรง เพราะความเข้ากันได้ของแอปเป็นตัวตัดสินว่าจะใช้ทำงานแทนมือถือได้แค่ไหน
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- [WSA-Next: README และโค้ดโครงการ](https://github.com/wesmar/wsa-next)
+- [WSA-Next: GitHub Releases](https://github.com/wesmar/wsa-next/releases/latest) และ [ข้อมูล release จาก GitHub API](https://api.github.com/repos/wesmar/wsa-next/releases/latest) — รายการปรับปรุง 30 พ.ย. 2569
+- [เว็บไซต์ WSA-Next ของผู้พัฒนา](https://kvc.pl/wsa-next)
+- [WSA-Next: MIT License](https://raw.githubusercontent.com/wesmar/wsa-next/main/LICENSE.md)
+- [WSA-Next: การตั้งค่าโครงการ x64](https://raw.githubusercontent.com/wesmar/wsa-next/main/WSA-Next.vcxproj)
+- [Android Open Source Project: การเลือกรูปแบบ build](https://source.android.com/docs/setup/build/building) — ความหมายของรุ่นสำหรับพัฒนา
+- [Microsoft: Windows Subsystem for Android](https://learn.microsoft.com/en-us/previous-versions/windows/android/wsa/) — สถานะการดาวน์โหลดจาก Store ตั้งแต่ 5 มี.ค. 2568
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech
+- ภาพพื้นหลังปก: [Microsoft Design — Windows 11 Themes](https://microsoft.design/wallpapers/) (ครอปและจัดวางภาพพื้นหลัง)
+- ไอคอนบนปก: [WSA-Next](https://github.com/wesmar/wsa-next/blob/main/src/resources/icon.ico) · โครงการระบุเครดิต Android robot โดย Google ภายใต้ [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- ภาพในเนื้อข่าว: [WSA-Next / Marek Wesołowski](https://github.com/wesmar/wsa-next)
+
+</div>
+
+</section>
