@@ -38,7 +38,7 @@ a news post dated 27 Nov 2026 or later that does not PASS cannot be committed. N
   (the gate fails more than 2); no rebuttal of claims nobody made; your own reading starts with "ผมว่า"; a plan stays a plan;
   "ยืนยัน" only for independent confirmation (the 7b reviewer writes `confirmed-by:`); the Thai section uses the most relevant source line.
 - Step 7b (independent fact review → `_sources/posts/news/<slug>/review-7b.md`, every finding answered) cannot be skipped: the
-  gate fails without it. Step 7c (second review by another tool) is optional, when the owner asks.
+  gate fails without it. Step 7c (second review by another tool) is REQUIRED when you (Codex) also did step 7b yourself: ask the owner to run it in Claude, or spawn it in another tool; the gate fails without `## 7c` in `review-7b.md` (owner, 1 Dec 2026). Otherwise optional, when the owner asks.
 - When an article's facts change, open its cover and every image with text and fix them too.
 - Product stories (launch, price, on sale, spec, recall): the cover shows the real product from the maker's official image whenever one exists, never a generated scene; spyshots we have no right to use are recreated with `gen_image.sh -i` and labelled (see `docs/briefs/images.md`).
 - News covers are 1600×1200 in layout A: full photo, real logo, a 2-line headline and one fact, built with `scripts/content/cover_a.py`. Image tools make text-free backgrounds only; they never draw text. Cover text must match the article.

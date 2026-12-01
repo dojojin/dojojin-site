@@ -202,6 +202,36 @@ def review_7b(slug, version):
         miss = sorted(found - answered, key=lambda x: (x[0], int(x[1:])))
         if miss:
             out.append("review-7b.md: ยังไม่ได้ตอบข้อ " + ", ".join(miss) + ' (เขียน "M1: แก้แล้ว — <แก้อะไร>" หรือ "M1: ไม่แก้ — <เหตุผล + หลักฐาน>")')
+    return out + review_7c(t, rv or "", wr or "")
+
+
+TOOLS = {"codex": r"codex|chatgpt|\bgpt", "agy": r"\bagy\b|antigravity|gemini"}
+
+
+def tool_of(s):
+    return next((k for k, rx in TOOLS.items() if re.search(rx, s, re.I)), None)
+
+
+def review_7c(t, rv, wr):
+    """Owner rule 1 Dec 2026: when Codex or agy reviewed its own post in 7b, a second review (7c) by another tool is required."""
+    w = tool_of(wr)
+    if not w or tool_of(rv) != w:
+        return []
+    sec = (re.search(r"^##[ \t]*7c\b[^\n]*\n(.*)", t, re.M | re.S) or [None, ""])[1]
+    if not sec:
+        return [f"review-7b.md: ผู้เขียนกับผู้ตรวจ 7b เป็นเครื่องมือเดียวกัน ({w}) ต้องมีขั้น 7c (ผู้ตรวจรอบสองจากเครื่องมืออื่น) ใต้หัวข้อ ## 7c ตาม docs/editorial-standard.md บันทึก 1 ธ.ค. 2569"]
+    out = []
+    r7 = (re.search(r"^reviewer-7c:[ \t]*(.*)$", sec, re.M) or [None, ""])[1]
+    if not r7 or tool_of(r7) == w:
+        out.append(f"review-7b.md ## 7c: ต้องมีบรรทัด reviewer-7c: ที่เป็นเครื่องมืออื่น ไม่ใช่ {w}")
+    urls = set(re.findall(r"https?://[^\s)>\]\"'`·]+", (re.search(r"^CHECKED-7c:(.*)$", sec, re.M) or [None, ""])[1]))
+    if len(urls) < 3:
+        out.append(f"review-7b.md ## 7c: บรรทัด CHECKED-7c: มีลิงก์ที่ผู้ตรวจรอบสองเปิดเอง {len(urls)} ลิงก์ ต้องอย่างน้อย 3")
+    found = {m.upper() for m in re.findall(r"^[-* \t]*7c-([MS]\d+)[.):]", sec, re.M | re.I)}
+    ans = {m.group(1).upper() for m in re.finditer(r"^[-* \t]*7c-([MS]\d+)[ \t]*:[ \t]*(?:แก้แล้ว|ไม่แก้)[ \t]*[—–-][ \t]*\S.{9,}$", sec, re.M | re.I)}
+    miss = sorted(found - ans, key=lambda x: (x[0], int(x[1:])))
+    if miss:
+        out.append("review-7b.md ## 7c: ยังไม่ได้ตอบข้อ " + ", ".join("7c-" + x for x in miss) + ' (เขียน "7c-M1: แก้แล้ว — …" หรือ "7c-M1: ไม่แก้ — …")')
     return out
 
 
