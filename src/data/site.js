@@ -41,7 +41,7 @@ export const TAGS = {
   oppo: "OPPO", dynaudio: "Dynaudio", anc: "ANC", lhdc: "LHDC", ldac: "LDAC", bluetooth: "Bluetooth",
   "northern-thai": "อาหารเหนือ", "southern-thai": "อาหารใต้", "japanese-food": "อาหารญี่ปุ่น", "chinese-food": "อาหารจีน", market: "ตลาด", ayutthaya: "อยุธยา", suphanburi: "สุพรรณบุรี", "thai-food": "อาหารไทย", cafe: "คาเฟ่",
   orsen: "ORSEN", commy: "COMMY", anker: "Anker", sony: "Sony", tronsmart: "Tronsmart", slimq: "SlimQ", realme: "realme",
-  baseus: "Baseus", oraimo: "oraimo", roseselsa: "ROSESELSA", viaim: "viaim", tesla: "Tesla", hyundai: "Hyundai", catl: "CATL",
+  baseus: "Baseus", oraimo: "oraimo", roseselsa: "ROSESELSA", viaim: "viaim", tesla: "Tesla", hyundai: "Hyundai", catl: "CATL", zeekr: "Zeekr", byd: "BYD", toyota: "Toyota",
   "1more": "1MORE", cmf: "CMF by Nothing", earfun: "EarFun", huawei: "HUAWEI", honor: "HONOR", isuper: "iSUPER",
   soundcore: "soundcore", soundpeats: "SoundPEATS", tozo: "TOZO", "clip-on": "Clip-on",
   anitech: "anitech", "power-strip": "ปลั๊กไฟ / สายพ่วง",

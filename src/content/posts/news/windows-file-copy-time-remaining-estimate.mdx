@@ -1,0 +1,116 @@
+---
+title: "Raymond Chen ของ Microsoft อธิบายตั้งแต่ปี 2547 ว่าเวลาคัดลอกไฟล์แค่เดา Windows Latest ลองบน Windows 11 ยังเป็นแบบเดิม"
+topic: software
+type: news
+tags: [microsoft, windows]
+date: 2026-12-01T14:10:00+07:00
+section: tech
+sourceName: "Microsoft Dev Blogs (The Old New Thing) และ Windows Latest"
+sourceUrl: "https://www.windowslatest.com/2026/11/30/microsoft-explains-why-the-file-copy-time-remaining-on-windows-is-so-often-wrong-and-our-windows-11-test-shows-its-still-just-guessing/"
+description: "Raymond Chen เขียนบนบล็อกของ Microsoft เมื่อ 6 ม.ค. 2547 ว่ากล่องคัดลอกไฟล์ใน Windows แค่เดาเวลา Windows Latest ทดสอบเองบน Windows 11 26H2 พบว่าเวลาที่เหลือเพิ่มขึ้นระหว่างคัดลอก"
+kicker: "ข่าวซอฟต์แวร์ · Windows"
+lead: "เวลา \"เหลืออีก…\" ตอนคัดลอกไฟล์ใน Windows ที่ขึ้นแล้วเปลี่ยนไปมา ไม่ได้เป็นแค่ความรู้สึกคุณครับ Raymond Chen เขียนอธิบายไว้บนบล็อกของ Microsoft ตั้งแต่ 6 มกราคม 2547 ว่ากล่องคัดลอกแค่เดา ข่าวรอบนี้มาจาก Windows Latest ที่เอาคำอธิบายเก่านี้มาทดสอบเองบน Windows 11 ไม่ใช่ประกาศใหม่จาก Microsoft"
+meta: "เรียบเรียงจากบล็อก The Old New Thing บน Microsoft Dev Blogs และ Windows Latest · ข้อมูล ณ 1 ธันวาคม 2569"
+cover: "/media/posts/news/windows-file-copy-time-remaining-estimate/cover.jpg"
+coverAlt: "ปกข่าว เวลาคัดลอกไฟล์ Windows แค่เดามาตั้งแต่ 2547 · Windows Latest ทดสอบ: ขึ้นราว 1 นาที 45 วินาที แล้วเพิ่มเป็นราว 2 นาที"
+---
+
+<section class="section">
+
+## ใครอธิบาย และอธิบายว่าอะไร
+
+<div class="split">
+<div class="prose">
+
+Raymond Chen เขียนบล็อก The Old New Thing บน Microsoft Dev Blogs ครับ Windows Latest เรียกเขาว่าวิศวกร Microsoft ที่อยู่มานาน โพสต์ที่พูดถึงกันคือ "Why does the copy dialog give such horrible estimates?" (ทำไมกล่องคัดลอกถึงประเมินเวลาแย่ขนาดนี้) ลงวันที่ 6 มกราคม 2547
+
+Chen ตอบสั้นมากว่า "Because the copy dialog is just guessing." (เพราะกล่องคัดลอกแค่เดา) เขาบอกว่ากล่องนี้ทำนายอนาคตไม่ได้ แต่ก็ต้องลองทำนาย และช่วงเริ่มคัดลอกที่ยังมีข้อมูลความเร็วน้อย การเดาอาจแย่มาก
+
+ระบบรู้จำนวนไฟล์กับจำนวนไบต์ที่จะคัดลอก แต่ไม่รู้ว่าฮาร์ดดิสก์ เครือข่าย หรืออินเทอร์เน็ตจะเร็วแค่ไหน Chen บอกว่าถ้าความเร็วโอนข้อมูลเปลี่ยน ตัวเลขประมาณก็ต้องเปลี่ยนตาม
+
+</div>
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/windows-file-copy-time-remaining-estimate/photo-1.jpg" width="1600" height="1200" loading="lazy" alt="ภาพหน้าบล็อก The Old New Thing ของ Raymond Chen ลงวันที่ 6 ม.ค. 2547 หัวข้อ &quot;Why does the copy dialog give such horrible estimates?&quot; กับย่อหน้าแรกที่อธิบายว่ากล่องคัดลอกแค่เดา (ประกอบจากสองส่วนของหน้าเดียวกัน ตัดรูปผู้เขียนออก)" /></div><figcaption>โพสต์ต้นทางของ Raymond Chen บน Microsoft Dev Blogs ลงวันที่ 6 ม.ค. 2547 <span class="news-fig__credit">ภาพ: <a href="https://devblogs.microsoft.com/oldnewthing/20040106-00/?p=41193" rel="noopener">Microsoft Dev Blogs</a></span></figcaption></figure>
+</div>
+
+</section>
+
+<section class="section">
+
+## Chen เปรียบกับการนับถึง 100
+
+<div class="prose">
+
+Chen ให้ลองนึกว่ามีคนนับเลขถึง 100 แล้วเราต้องทายว่าเขาจะนับเสร็จตอนไหน
+
+<div class="news-steps">
+<div><b>เริ่มนับ</b>นับราวหนึ่งเลขต่อวินาที เราประเมินว่าใช้ 100 วินาที</div>
+<div><b>นับช้าลง</b>เราต้องแก้ประเมินเป็นราว 200 วินาที</div>
+<div><b>นับเร็วขึ้น</b>เราต้องแก้อีกรอบเหลือราว 50 วินาที</div>
+</div>
+
+คนที่ฟังแต่ตัวเลขประเมินของเรา ไม่ได้ฟังคนนับ จะเห็นเวลาเพิ่มขึ้นแล้วลดลงสลับไปมาจนดูมั่ว ตัวอย่างนี้เป็นของ Chen ครับ
+
+</div>
+
+</section>
+
+<section class="section">
+
+## Windows Latest ลองบน Windows 11
+
+<div class="prose">
+
+Upanishad Sharma ผู้เขียนของ Windows Latest ทดสอบเองบน Lenovo Legion 5 Pro ที่ใช้ Windows 11 26H2 (build 26300.9974) คัดลอกข้อมูลชุดละราว 8.6 GB ด้วย File Explorer จาก SSD Samsung 970 EVO ไปยัง HDD ภายนอก Seagate ผ่าน USB มี 2 ชุดคือโฟลเดอร์ไฟล์เล็ก 16,384 ไฟล์ กับไฟล์ .bin ไฟล์เดียว นี่เป็นผลทดสอบของ Windows Latest เครื่องเดียวครับ
+
+<div class="news-cards">
+<div class="news-card is-warn"><span class="news-pill">ไฟล์เล็ก 16,384 ไฟล์</span><b>เวลาที่เหลือเพิ่มกลางทาง</b>ที่ 48% ขึ้นราว 1 นาที 45 วินาที พอถึง 49% ขึ้นราว 2 นาที ส่วนตัวเลขแรกที่ 5% คือราว 4 นาที แต่จากจุดนั้นใช้จริง 2 นาที 54 วินาทีก็ถึง 100% ทั้งชุดใช้ 3 นาที 7 วินาที</div>
+<div class="news-card is-warn"><span class="news-pill">ไฟล์ใหญ่ไฟล์เดียว</span><b>ตอนจบยังขอเวลาเพิ่ม</b>ที่ 3% ขึ้น 1 นาที 45 วินาที มากกว่าที่ใช้จริงจากจุดนั้นราว 11 วินาที ทั้งชุดใช้ 1 นาที 37 วินาที และที่ 100% เหลือ 0 ไบต์ ยังขึ้นราว 5 วินาที</div>
+</div>
+
+Windows Latest ยกตัวอย่างว่าเหลือ 1 GB ที่ความเร็ว 100 MB/s ใช้ราว 10 วินาที ถ้าความเร็วตกเป็น 20 MB/s ตัวเลขอาจกลายเป็น 50 วินาที ตรงกับที่ Chen อธิบาย คือรู้แน่ว่าข้อมูลเหลือเท่าไร แต่ความเร็วต้องเดาเอา
+
+ในการทดสอบนี้ ชุดไฟล์เล็กใช้เวลาราวสองเท่าของไฟล์ใหญ่ Windows Latest อธิบายว่าโฟลเดอร์ขนาดเท่ากันอาจคัดลอกช้ากว่าไฟล์เดียว เพราะ Windows ต้องสร้างไฟล์ปลายทางแยกทีละไฟล์ และแนะนำว่าถ้าต้องย้ายโฟลเดอร์ไฟล์เล็กจำนวนมาก ให้ใช้คำสั่ง Robocopy ที่มีมากับ Windows ตัวเลือก `/MT` คัดลอกหลายไฟล์พร้อมกัน และ `/Z` ให้คัดลอกต่อจากจุดที่ขาดเมื่อเครือข่ายหลุด
+
+</div>
+
+</section>
+
+<section class="section">
+
+## กระทบคนไทยแค่ไหน
+
+<div class="prose">
+
+ทั้งโพสต์ของ Chen และบทความของ Windows Latest ไม่ได้พูดถึงประเทศไทยหรือผู้ใช้ในไทยครับ Windows Latest ทดสอบเครื่องเดียว ฮาร์ดแวร์ชุดเดียว เวลาที่แต่ละคนเจอจึงต่างกันได้ ผมว่าสิ่งที่เอาไปใช้ได้คือเวลา "เหลืออีก…" ช่วงเริ่มคัดลอกและตอนโฟลเดอร์ไฟล์เล็กเป็นตัวเลขเดา ใช้ดูคร่าว ๆ พอครับ
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- [Microsoft Dev Blogs, The Old New Thing: Why does the copy dialog give such horrible estimates?](https://devblogs.microsoft.com/oldnewthing/20040106-00/?p=41193) — ต้นทางของคำอธิบาย โดย Raymond Chen 6 มกราคม 2547
+- [Windows Latest: Microsoft explains why the file copy "time remaining" on Windows is so often wrong](https://www.windowslatest.com/2026/11/30/microsoft-explains-why-the-file-copy-time-remaining-on-windows-is-so-often-wrong-and-our-windows-11-test-shows-its-still-just-guessing/) — การทดสอบบน Windows 11 ตัวเลขและตัวอย่าง Robocopy เป็นของสื่อนี้ 30 พฤศจิกายน 2569
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech
+- ภาพพื้นปก: ภาพประกอบจาก DOJOJIN.TECH (แถบความคืบหน้าวาดด้วยสคริปต์ ไม่ใช่ภาพหน้าจอ Windows)
+- โลโก้: Windows (Wikimedia Commons, Windows logo - 2021.svg <a href="https://commons.wikimedia.org/wiki/File:Windows_logo_-_2021.svg" rel="noopener">https://commons.wikimedia.org/wiki/File:Windows_logo_-_2021.svg</a> ไฟล์เดียวกับปก windows-mtp-bluetooth-deprecated)
+- ภาพในเนื้อข่าว: <a href="https://devblogs.microsoft.com/oldnewthing/20040106-00/?p=41193" rel="noopener">Microsoft Dev Blogs</a>
+
+</div>
+
+</section>

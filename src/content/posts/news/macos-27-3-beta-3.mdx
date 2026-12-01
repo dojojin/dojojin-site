@@ -1,0 +1,134 @@
+---
+title: "macOS 27.3 beta 3 ออกให้นักพัฒนาแล้ว Apple ระบุว่าแก้ 3 ปัญหาที่ค้างจาก beta 2"
+topic: computer
+type: news
+tags: [apple, macos]
+date: 2026-12-01T14:08:00+07:00
+section: tech
+sourceName: "Apple Developer, 9to5Mac และ MacRumors"
+sourceUrl: "https://developer.apple.com/news/releases/release-20261130d/"
+description: "Apple ปล่อย macOS 27.3 beta 3 บิลด์ 26C5056a ให้นักพัฒนาเมื่อ 30 พ.ย. 2569 ตามหมายเหตุรุ่นของ Apple ปัญหา 3 ข้อที่เคยค้างใน beta 2 ย้ายจากหัวข้อ Known Issues ไปอยู่ใต้หัวข้อ Resolved Issues ได้แก่ แอปคุมแอปอื่นกับ Safari, live activity ของแอปที่ส่งเมาส์/คีย์บอร์ด และ Siri หาข้อมูลแอปใน Spotlight"
+kicker: "ข่าว Apple · macOS"
+lead: "Apple ปล่อย macOS 27.3 beta 3 ให้นักพัฒนาทดสอบแล้วครับ หมายเหตุรุ่นของ Apple ระบุว่าแก้ปัญหา 3 ข้อที่ค้างจาก beta 2 แล้ว ส่วนฟีเจอร์ใหม่เฉพาะรอบนี้ ทั้ง Apple และสื่อที่รายงานยังไม่ได้บอก และตอนนี้ยังเป็นเบต้าอยู่"
+meta: "เรียบเรียงจาก Apple Developer (30 พ.ย. 2569), 9to5Mac และ MacRumors · ข้อมูล ณ 1 ธันวาคม 2569 · ยังเป็นเบต้า อาจเปลี่ยนก่อนรุ่นจริง"
+cover: "/media/posts/news/macos-27-3-beta-3/cover.jpg"
+coverAlt: "ปกข่าว macOS 27.3 beta 3 ออกแล้ว Apple ระบุว่าแก้ 3 ปัญหาที่ค้างจาก beta 2 · บิลด์ 26C5056a · 30 พ.ย. 2569"
+---
+
+<section class="section">
+
+## เกิดอะไรขึ้น
+
+<div class="split">
+<div class="prose">
+
+Apple ปล่อย macOS 27.3 beta 3 ให้นักพัฒนาแล้วครับ บิลด์ (หมายเลขรุ่นย่อยของระบบ) คือ 26C5056a หน้าประกาศของ Apple ลงวันที่ 30 พฤศจิกายน 2569 ตามเวลาสหรัฐฯ
+
+MacRumors เขียนว่า beta 3 ออกหลัง beta 2 สองสัปดาห์ นักพัฒนาที่ลงทะเบียนไว้ดาวน์โหลดได้จาก System Settings > General > Software Update
+
+Apple ยังไม่ได้บอกวันออกรุ่นจริงครับ ส่วน 9to5Mac เขียนไว้เมื่อ 30 พ.ย. ว่ารุ่นจริงจะออกเดือนหน้า คือธันวาคมนี้ ซึ่งเป็นคำของสื่อ ไม่ใช่ของ Apple
+
+</div>
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/macos-27-3-beta-3/photo-1.jpg" width="1600" height="900" loading="lazy" alt="ภาพหน้ารายการรุ่นของ Apple Developer ที่ลง macOS 27.3 beta 3 (26C5056a) วันที่ 30 พ.ย. 2569 (ครอปจากหน้า developer.apple.com ตัดภาพไอคอนเครื่องออก)" /></div><figcaption>Apple ลงรายการ macOS 27.3 beta 3 (26C5056a) ไว้บนหน้า Releases ของ Apple Developer <span class="news-fig__credit">ภาพ: <a href="https://developer.apple.com/news/releases/release-20261130d/" rel="noopener">Apple Developer</a></span></figcaption></figure>
+</div>
+
+</section>
+
+<section class="section">
+
+## Apple ระบุว่าแก้อะไร
+
+<div class="prose">
+
+ในหมายเหตุรุ่น (release notes) ของ beta 3 มี 3 เรื่องที่ Apple ย้ายไปไว้ใต้หัวข้อ "Resolved Issues" และขึ้นต้นด้วยคำว่า "Fixed" คือแก้แล้ว ส่วนใน beta 2 ทั้ง 3 เรื่องนี้ยังอยู่ใต้หัวข้อ "Known Issues" คือปัญหาที่ยังมีอยู่
+
+<div class="news-cards">
+<div class="news-card is-ok"><b>แก้แล้ว: แอปคุมแอปอื่น กับ Safari</b>ใน beta 2 แอปที่ได้สิทธิ์คุมแอปอื่นผ่านตัวเลือกใหม่ "System & App Protection Override" อาจมีปัญหาตอนใช้งานกับ Safari และแอปที่ใช้ WebKit (ตัวแสดงผลเว็บที่ Safari ใช้)</div>
+<div class="news-card is-ok"><b>แก้แล้ว: live activity ของแอปที่ส่งเมาส์/คีย์บอร์ด</b>ใน beta 2 แอปที่ใช้ CoreGraphics API ส่งเหตุการณ์เมาส์และคีย์บอร์ด อาจแสดง live activity (ป้ายสถานะที่ขึ้นตอนแอปทำงานอยู่) ไม่ถูกต้อง ปัญหานี้ไม่เกี่ยวกับแอปที่ใช้ Accessibility API หรือ listening event taps</div>
+<div class="news-card is-ok"><b>แก้แล้ว: Siri หาข้อมูลแอปไม่เจอ</b>ใน beta 2 บน macOS Siri หา "app entities" ที่แอปของบริษัทอื่นส่งให้ Spotlight ไม่เจอ ถ้าข้อมูลนั้นไม่ตรงกับ schema (รูปแบบข้อมูลที่ Apple กำหนด)</div>
+</div>
+
+ผมเทียบหมายเหตุรุ่น beta 2 กับ beta 3 ทั้งหน้าแล้ว ข้อความอื่นเหมือนเดิม ต่างแค่คำว่า beta 2 เป็น beta 3 กับ 3 ข้อข้างบนที่ย้ายจาก "Known Issues" เป็น "Resolved Issues"
+
+ผมว่า 3 เรื่องนี้เกี่ยวกับนักพัฒนาเป็นหลักครับ คนใช้ทั่วไปจะเจอก็ต่อเมื่อใช้แอปอัตโนมัติหรือแอปที่คุมเครื่องแทนเรา
+
+</div>
+
+</section>
+
+<section class="section">
+
+## ของใหม่ที่สื่อรายงาน
+
+<div class="prose">
+
+9to5Mac เขียนว่ากำลังไล่ดูในระบบและจะรายงานต่อ
+
+ส่วนของใหม่ของ macOS 27.3 ทั้งรุ่นที่สื่อสรุปไว้ (ไม่ได้บอกว่าเพิ่งมาใน beta 3) มีดังนี้
+
+<div class="news-cards">
+<div class="news-card"><b>Safari</b>Vertical Tabs (แท็บเรียงแนวตั้ง) กับ Adaptive Dark Mode (9to5Mac และ MacRumors)</div>
+<div class="news-card"><b>Siri AI</b>ทำงานในแอปของ Apple ได้มากขึ้น และ 9to5Mac เขียนว่าเพิ่มอีก 4 ภาษา คือ จีนตัวเต็ม นอร์เวย์ ตุรกี เวียดนาม</div>
+<div class="news-card"><b>ใช้งานทั่วไป</b>Live Activities ในแถบเมนู, Markdown ใน Quick Look, สกรีนเซฟเวอร์ Pro Light (9to5Mac)</div>
+<div class="news-card"><b>ความปลอดภัย</b>MacRumors เขียนว่าแก้ให้ command-line tools (เครื่องมือที่สั่งงานผ่านหน้าจอคำสั่ง) ไม่รับใบรับรองเว็บที่ถูกเจาะ และเตือนก่อนให้แอปเข้าถึงทั้งเครื่อง</div>
+</div>
+
+เรื่องสิทธิ์แอปที่ผมเขียนไว้ใน <a href="/news/macos-27-3-beta-2-app-control-permissions/">ข่าว beta 2</a> ยังอยู่ในหมายเหตุรุ่นของ beta 3 และ Apple ยังเขียนว่า สิทธิ์ที่ผู้ใช้เคยให้ไว้ก่อนหน้านี้ยังมีผลอยู่ครับ
+
+ถ้าอยากดูฝั่ง iPhone รอบเดียวกัน มีข่าว <a href="/news/ios-27-3-beta-3/">iOS 27.3 beta 3</a> ครับ
+
+</div>
+
+</section>
+
+<section class="section">
+
+## กระทบคนไทยแค่ไหน
+
+<div class="prose">
+
+ทั้ง Apple, 9to5Mac และ MacRumors ไม่ได้เอ่ยถึงประเทศไทยหรืออาเซียนในเรื่อง beta 3 ครับ
+
+ภาษาที่ Siri AI เพิ่มตามรายงานของ 9to5Mac มี 4 ภาษา และไม่มีภาษาไทย
+
+ถ้าอยากลอง ขั้นตอนตาม 9to5Mac คือ สำรองเครื่องก่อน แล้วไปที่ System Settings > General > Software Update กดไอคอน i ข้าง Beta Updates เลือก macOS Developer Golden Gate Beta แล้วกด Done
+
+ผมว่าเครื่องที่ใช้ทำงานทุกวันรอรุ่นจริงดีกว่าครับ ส่วนรอบหน้า 9to5Mac คาดว่าอาจเป็น Release Candidate (รุ่นที่ใกล้เคียงรุ่นจริงที่สุดก่อนปล่อย) ซึ่งเป็นการคาดของสื่อ ไม่ใช่ประกาศของ Apple
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- Apple Developer, macOS 27.3 beta 3 (26C5056a) (30 พ.ย. 2569): <a href="https://developer.apple.com/news/releases/release-20261130d/" rel="noopener">developer.apple.com</a>
+- Apple Developer, macOS 27.3 Golden Gate Beta 3 Release Notes: <a href="https://developer.apple.com/documentation/macos-release-notes/macos-27_3-release-notes" rel="noopener">developer.apple.com</a>
+- หมายเหตุรุ่น beta 2 ฉบับเก็บถาวร (19 พ.ย. 2569): <a href="http://web.archive.org/web/20261119203158id_/https://developer.apple.com/tutorials/data/documentation/macos-release-notes/macos-27_3-release-notes.json" rel="noopener">web.archive.org</a>
+- MacRumors (30 พ.ย. 2569): <a href="https://www.macrumors.com/2026/11/30/apple-releases-macos-27-3-beta-3/" rel="noopener">macrumors.com</a>
+- 9to5Mac (30 พ.ย. 2569): <a href="https://9to5mac.com/2026/11/30/macos-27-3-beta-3-now-available-heres-whats-coming/" rel="noopener">9to5mac.com</a>
+- ข่าวเกี่ยวข้อง: <a href="/news/macos-27-3-beta-2-app-control-permissions/">macOS 27.3 beta 2 เรื่องสิทธิ์แอป</a>
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech
+- ภาพพื้นปก: Daniel L. Lu (dllu), Aerial view of Apple Park, Wikimedia Commons, CC BY-SA 4.0 ดูที่ <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Apple_Park.jpg" rel="noopener">https://commons.wikimedia.org/wiki/File:Aerial_view_of_Apple_Park.jpg</a>
+- โลโก้: Apple (Wikimedia Commons, Apple logo black.svg, สาธารณสมบัติ <a href="https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg" rel="noopener">https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg</a>)
+- ภาพในเนื้อข่าว: <a href="https://developer.apple.com/news/releases/release-20261130d/" rel="noopener">Apple Developer</a>
+
+ภาพใช้ประกอบข่าว (editorial use) ลิขสิทธิ์เป็นของเจ้าของภาพตามที่ระบุ
+
+</div>
+
+</section>

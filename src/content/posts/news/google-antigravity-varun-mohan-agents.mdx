@@ -1,0 +1,135 @@
+---
+title: "หัวหน้าทีม Google Antigravity เล่าว่าเห็นวิศวกรสั่งงาน AI ทั้งโปรเจกต์ คิดเป็นงาน ไม่ใช่ทีละบรรทัด"
+topic: infra-ai
+type: news
+tags: [google, ai]
+date: 2026-12-01T14:04:00+07:00
+section: tech
+sourceName: "Google The Keyword (บทสัมภาษณ์ Varun Mohan)"
+sourceUrl: "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"
+description: "บล็อกของ Google ลงบทสัมภาษณ์ Varun Mohan หัวหน้าทีม Antigravity เมื่อ 30 พ.ย. 2569 เขาเล่าว่าวิศวกรเริ่มสั่งงานเอเจนต์ทั้งโปรเจกต์ และตัวเลขของ Orchestrator เป็นตัวเลขที่ Google วัดเอง"
+kicker: "ข่าวเทคโนโลยี · AI"
+lead: "Google ลงบทสัมภาษณ์ Varun Mohan หัวหน้าทีม Antigravity ในบล็อกทางการเมื่อ 30 พ.ย. 2569 ข่าวนี้เป็นมุมมองของเขาและตัวเลขที่ Google วัดเอง ไม่ใช่การเปิดตัวฟีเจอร์ใหม่ ผมสรุปให้ว่า Antigravity คืออะไร เขาพูดอะไร และมีอะไรที่ยังไม่รู้ครับ"
+meta: "เรียบเรียงจากบล็อกทางการของ Google, บล็อกของทีม Antigravity และหน้าราคาของ Antigravity"
+cover: "/media/posts/news/google-antigravity-varun-mohan-agents/cover.jpg"
+coverAlt: "ปกข่าว หัวหน้าทีม Antigravity เล่า วิศวกรสั่งงาน AI ทั้งโปรเจกต์ · Orchestrator เร็วขึ้นเฉลี่ย 19% ตามที่ Google วัดเอง"
+---
+<section class="section">
+
+## เกิดอะไรขึ้น
+
+<div class="split">
+<div class="prose">
+
+วันที่ 30 พฤศจิกายน 2569 บล็อกของ Google ลงบทสัมภาษณ์ Varun Mohan ผู้นำทีม Google Antigravity ที่ Google DeepMind เขียนโดย Lindsay Schneider เป็นการถามตอบว่าเขาใช้เครื่องมือนี้ยังไง และเขาคิดว่างานเขียนซอฟต์แวร์กำลังไปทางไหน
+
+Antigravity คือเครื่องมือเขียนโค้ดของ Google ที่ให้ AI ลงมือทำงานเป็นขั้น ๆ เอง เช่น แก้โค้ด รันเทสต์ แล้วรายงานผล เรียกว่า "เอเจนต์" (AI ที่ทำงานต่อเนื่องได้เอง ไม่ใช่แค่ตอบแชตทีละข้อ) ตามหน้าราคาของ Antigravity ใช้ได้ทั้งแอป CLI (สั่งงานผ่านหน้าจอคำสั่ง) ส่วนเสริมของโปรแกรมเขียนโค้ด และ Python SDK มีแผนบุคคล $0 ต่อเดือน และมีแผน Google AI Pro กับ Ultra สำหรับคนที่ต้องการมากขึ้น แผนฟรีได้โมเดล Hydrogen ส่วน Orchestrator ต้องเป็นสมาชิก Google AI Pro หรือ Ultra
+
+ฟีเจอร์ที่เขาพูดถึงในบทสัมภาษณ์ Google ประกาศไปก่อนหน้านี้แล้ว ผมเคยเขียนถึง <a href="/news/gemini-4-carbon/">Gemini 4 Carbon</a>, <a href="/news/gemini-4-hydrogen/">Hydrogen</a> และ <a href="/news/gemini-4-neon/">Neon</a> ไว้แล้วครับ
+
+</div>
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/google-antigravity-varun-mohan-agents/photo-1.jpg" width="1600" height="1200" loading="lazy" alt="ภาพหน้าบทความของ Google &quot;How agents are reshaping software engineering&quot; วันที่ 30 พ.ย. 2569 ตอนต้นของบทสัมภาษณ์ Varun Mohan หัวหน้าทีม Antigravity (ครอปส่วนหัวข้อและคำนำ ไม่รวมภาพถ่ายบุคคล)" /></div><figcaption>ต้นทางของข่าวคือบทสัมภาษณ์บน News from Google <span class="news-fig__credit">ภาพ: <a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/" rel="noopener">blog.google</a></span></figcaption></figure>
+</div>
+</section>
+
+<section class="section">
+
+## Mohan บอกว่าอะไรเปลี่ยนไป
+
+<div class="prose">
+
+Mohan บอกว่าเครื่องมือ AI ยุคแรกทำได้แค่เติมโค้ดให้ทีละท่อนกับตอบแชตสั้น ๆ ตอนนี้เขาเห็นวิศวกรโยนงานยาวและยุ่งข้ามทั้งโปรเจกต์ให้เอเจนต์ย่อยทำต่อ "แทนที่จะคิดทีละบรรทัด ก็คิดในระดับงาน" ตามที่เขาพูด
+
+เขายกตัวอย่างไว้ 3 อย่างครับ
+
+- **Orchestrator** สลับโมเดลในงานเดียว Carbon วางแผน แล้วส่งให้ Hydrogen เขียนโค้ดกับรันเทสต์ ถ้า Hydrogen ติดปัญหาก็ให้ Carbon กลับมาช่วย Mohan บอกว่าวิธีนี้ดีกว่าระบบที่เดาความยากตั้งแต่ต้นแล้วล็อกโมเดลเดียวทั้งงาน
+- **/swarm** แบ่งงานใหญ่ให้เอเจนต์หลายตัวทำพร้อมกันในพื้นที่แยก ไม่แก้ไฟล์ชนกัน มีตัวตรวจคอยรันเทสต์และทักท้วงโค้ดที่แก้
+- **Remote Agents** รันบนเครื่องเสมือนในคลาวด์ สั่งแล้วปิดคอมได้ ตามดูผลจากมือถือหรือเบราว์เซอร์ กลับมาก็ได้เทสต์ที่ผ่านกับ pull request (ชุดโค้ดที่เสนอให้รวมเข้าโปรเจกต์) รอตรวจ
+
+ส่วนบทบาทของแต่ละโมเดล Mohan บอกว่า Neon เป็นตัวทำงานทั่วไป Carbon คิดหนักและตรวจงาน Hydrogen เร็วและปรับระดับการคิดได้ 4 ระดับ
+
+</div>
+</section>
+
+<section class="section">
+
+## ตัวเลขที่ Google บอก
+
+<div class="news-stats">
+<div class="news-stat"><b>19%</b>เสร็จเร็วขึ้นเฉลี่ย โดยอัตราสำเร็จใกล้เคียง Carbon (Google วัดเอง)</div>
+<div class="news-stat"><b>24%</b>ใช้โควตาน้อยลงเฉลี่ย อัตราสำเร็จ "ใกล้เคียง Carbon"</div>
+<div class="news-stat"><b>100,000+</b>พนักงาน Google ที่ Mohan บอกว่าใช้ Antigravity กับ Gemini 4 ทุกวัน</div>
+</div>
+
+<div class="prose">
+
+ตัวเลข 19% กับ 24% เป็นผลทดสอบ Terminal-Bench ที่ Google วัดเอง ยังไม่มีผลจากฝั่งอิสระ บทสัมภาษณ์เขียนว่า Terminal-Bench 4.0 ส่วนประกาศของทีม Antigravity เมื่อ 12 พ.ย. เขียนตัวเลขชุดเดียวกันนี้ว่า 4.1 ผมเลยไม่ฟันธงว่าเป็นรุ่นไหนครับ
+
+Mohan ยังบอกว่าการทดสอบภายใน 5 สัปดาห์กับงานย้ายระบบหลายแพ็กเกจเป็นตัวกำหนดหน้าตาของ /swarm และพนักงานไม่อยากได้ระบบที่เป็นกล่องดำ (มองไม่เห็นว่าข้างในทำอะไร) Antigravity จึงมีหน้าจอให้ดูข้อความระหว่างเอเจนต์และสั่งแทรกได้
+
+</div>
+</section>
+
+<section class="section">
+
+## โค้ดที่ AI ทำงานด้วยได้ดี
+
+<div class="split">
+<div class="prose">
+
+Mohan บอกว่าเอเจนต์เชื่อถือได้เท่าที่มีวิธีตรวจงานตัวเอง เขายกตัวอย่างว่าถ้าชุดเทสต์ใช้เวลา 45 นาที หรือสภาพแวดล้อมในเครื่องเปราะ เอเจนต์ก็แก้งานตัวเองไม่ได้
+
+ทีมที่ได้ผลดีตามที่เขาเล่า ลงทุนทำให้โค้ดตรวจสอบง่าย คือเทสต์เร็วและให้ผลเหมือนเดิมทุกครั้ง สัญญาณจาก compiler กับ lint สะอาด สภาพแวดล้อมทดสอบแยกออกมา และมีเอกสารบริบทของโปรเจกต์ให้เอเจนต์อ่าน
+
+เขายังเตือนว่างานจริงไม่เหมือนข้อสอบ benchmark ที่มีบั๊กเดียวกับเทสต์รอตรวจ งานจริงมีข้อตกลงที่ไม่ได้เขียนไว้และระบบที่พึ่งกันข้ามบริการ
+
+</div>
+<div class="news-cards">
+<div class="news-card"><b>คำแนะนำของ Mohan</b> ให้สั่งงานใหญ่เกินที่คิดว่าทำได้ แต่ต้องให้วิธีตรวจผลที่ชัด แล้วดูว่าไปได้ไกลแค่ไหน</div>
+<div class="news-card"><b>เขามองว่า</b> นักพัฒนาจะได้ใช้เวลากับการออกแบบระบบและตรวจผลลัพธ์ แทนการพิมพ์โค้ดเอง</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+
+## ในประเทศไทย
+
+<div class="prose">
+
+บทสัมภาษณ์ไม่ได้พูดถึงประเทศไทย และหน้าแรกกับหน้าราคาของ Antigravity ไม่ได้ระบุว่าฟีเจอร์ไหนเปิดในไทยหรือไม่ มีแค่ตัวเลือกภาษา "ไทย (ประเทศไทย)" ในเมนูของเว็บ ส่วนราคา หน้าราคามีแผนบุคคล $0 ต่อเดือน แผน Google AI Pro กับ Ultra และแผนองค์กร Gemini Enterprise ที่เริ่ม $30 ต่อที่นั่งต่อเดือน ตามหน้าแรกของ Antigravity ดาวน์โหลดได้บน macOS, Windows, Linux และ Googlebook หรือเปิดผ่านเว็บแอป
+
+Plugin Marketplace มีประกาศบนบล็อก Antigravity ตั้งแต่ 29 ต.ค. 2569 ส่วนตัวเลข "มากกว่า 50 เครื่องมือ" เป็นตัวเลขที่ Mohan บอก ผมไม่พบตัวเลขนี้ในประกาศนั้น Remote Agents บทความของ Google บอกว่าทีมปล่อยแล้ว แต่หน้าราคายังไม่บอกว่าแผนไหนได้ มีแค่ "Remote Control" ในแผน Pro ครับ
+
+ผมว่านักพัฒนาที่อยากลองเริ่มจากแผนฟรีได้ (จะได้โมเดล Hydrogen ยังไม่มี Orchestrator) แล้วดูว่าโค้ดของตัวเองมีเทสต์ให้เอเจนต์ตรวจพอไหม เพราะตามที่ Mohan บอก จุดนี้เป็นตัวชี้ว่าเอเจนต์จะทำงานได้ดีแค่ไหนครับ
+
+</div>
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- Google The Keyword (30 พ.ย. 2569): <a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/" rel="noopener">How agents are reshaping software engineering</a> (ต้นทางของข่าวนี้ เป็นบทสัมภาษณ์บนบล็อกของ Google เอง)
+- Google Antigravity (12 พ.ย. 2569): <a href="https://antigravity.google/blog/gemini-4-hydrogen-in-google-antigravity" rel="noopener">Gemini 4 Hydrogen and Orchestrator</a>
+- Google Antigravity (29 ต.ค. 2569): <a href="https://antigravity.google/blog/plugin-marketplace-in-antigravity" rel="noopener">Plugin Marketplace in Antigravity</a>
+- Google Antigravity: <a href="https://antigravity.google/pricing" rel="noopener">Pricing</a> · <a href="https://antigravity.google" rel="noopener">หน้าแรก</a>
+
+</div>
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech
+- ภาพพื้นปก: NOIRLab HQ Server Racks โดย NOIRLab/NSF/AURA/T. Slovinský สัญญาอนุญาต CC BY 4.0 (<a href="https://commons.wikimedia.org/wiki/File:NOIRLab_HQ_Server_Racks_(6V6A0395-CC).jpg" rel="noopener">Wikimedia Commons</a>) ครอปและปรับขนาด
+- โลโก้: Google Antigravity (<a href="https://antigravity.google/assets/image/antigravity-logo.png" rel="noopener">https://antigravity.google/assets/image/antigravity-logo.png</a>)
+- ภาพในเนื้อข่าว: <a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/" rel="noopener">blog.google</a>
+
+</div>
+</section>
