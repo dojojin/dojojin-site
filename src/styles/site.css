@@ -977,6 +977,11 @@ main[data-type="news"] .shot__more .shot__credit { font-size: var(--fs-caption);
 .tint > h3:first-child { margin: 0 calc(-1 * var(--space-4)) var(--space-3); padding: var(--space-2) var(--space-4); background: var(--tone-bg); color: var(--tone); font-size: var(--fs-body); letter-spacing: 0.02em; }
 .tint > :last-child { margin-bottom: 0; }
 .split > .tint { align-self: start; }
+/* car cards in the .tint style (PDF article look) with a die-cut car on the tone panel — Motor Expo roundup, 1 Dec 2026 */
+.tint__car { display: block; width: calc(100% + 2 * var(--space-4)); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: contain; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-4)) var(--space-3); padding: var(--space-3) var(--space-4); background: var(--tone-bg); }
+.tint__car.is-photo { object-fit: cover; padding: 0; }
+.tint__price { margin: 0; font-size: var(--fs-h2); font-weight: 700; color: var(--text-primary); line-height: 1.4; }
+.tint__credit { margin: var(--space-2) 0 0; font-size: var(--fs-caption); color: var(--text-secondary); }
 
 /* ---------- /stats/ (owner's view counts) ---------- */
 .stats { display: grid; gap: var(--space-4); }
