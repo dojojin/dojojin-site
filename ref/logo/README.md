@@ -1,6 +1,6 @@
 # DOJOJIN.TECH logo (SVG)
 
-The round "DOJO JIN" badge redrawn as vector on 2 Dec 2026 from `_sources/brand/dojojin-logo-round.png`. No external fonts or images: letters are paths from IBM Plex Sans Thai Bold (OFL).
+The round "DOJO JIN" badge redrawn as vector on 2 Dec 2026 from `_sources/brand/dojojin-logo-round.png` (kept out of `public/`, not published on the site). No external fonts or images: letters are paths from IBM Plex Sans Thai Bold (OFL).
 
 | File | Use |
 |---|---|
