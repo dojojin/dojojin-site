@@ -124,3 +124,18 @@ export const EXPERIENCES = [
   { role:"Tutor & Teacher", period:"ช่วงต้นอาชีพ", color:"#fb923c", icon:"📚", items:["C++ programming fundamentals","Computer Techniques — hardware investigation and repair","How Computers Work & Computer Architecture","Basic HTML web development"] },
 ];
 
+
+// "อ่านเจาะลึก" box (owner 4 Dec 2026): news/review posts that match a rule link to the knowledge explainer on the
+// same subject, so readers (and search engines) reach the evergreen article. Rules use specific tags, not brand tags
+// (an Apple news must not point at a 2017 cable test). `slugs` adds posts the tags miss.
+export const DEEP = [
+  { href: '/knowledge/thailand-ev-tax-35-percent-explained/', tags: ['tax'], topic: 'car',
+    slugs: ['motor-expo-2026-thai-prices-roundup', 'motor-expo-2026-new-cars', 'gac-aion-ut-motor-expo-discount', 'toyota-yaris-ev-europe-plan', 'chery-v23-q-year-end-discount', 'avatr-07-carnival-edition-thailand-price'] },
+  { href: '/knowledge/bluetooth-guide/', tags: ['bluetooth', 'ldac', 'lhdc', 'tws'] },
+  { href: '/knowledge/charger-ripple-guide/', tags: ['gan', 'ripple', 'usb-pd'] },
+  { href: '/knowledge/pdf-history/', tags: ['pdf'] },
+  { href: '/knowledge/tesla-fsd-guide/', tags: [], slugs: ['tesla-fsd-v15-rollout'] },
+];
+export const deepFor = (id, data) => DEEP.filter((r) => `/${id}/` !== r.href && data.type !== 'knowledge' &&
+  ((r.slugs ?? []).includes(id.split('/')[1]) || (r.tags.some((t) => data.tags.includes(t)) && (!r.topic || r.topic === data.topic))))
+  .map((r) => r.href);

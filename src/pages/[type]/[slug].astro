@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { TYPES, TOPICS, TAGS, PROFILE } from '../../data/site.js';
+import { TYPES, TOPICS, TAGS, PROFILE, deepFor } from '../../data/site.js';
 import { srcset } from '../../lib/thumb.js';
 import ShareBar from '../../components/ShareBar.astro';
 import ZoomImages from '../../components/ZoomImages.astro';
@@ -39,17 +39,22 @@ const toc = headings.filter((h) => h.depth === 2);
 // Related: same menu section, ranked by shared tags (+1 for same topic), newest first on ties.
 const self = `/${entry.id}/`;
 const score = (i) => i.tags.filter((t) => d.tags.includes(t)).length + (i.topic === d.topic ? 1 : 0);
+const deepHrefs = deepFor(entry.id, d);
+const deep = (await getFeed('knowledge')).filter((i) => deepHrefs.includes(i.href));
 const related = (await getFeed(d.type)).filter((i) => i.href !== self && score(i) > 0)
   .sort((a, b) => score(b) - score(a) || b.date - a.date).slice(0, 3);
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const abs = (u) => new URL(u, Astro.site).href;
+const bkk = (dt) => new Date(dt.getTime() + 7 * 3600e3).toISOString().slice(0, 10); // Bangkok date (build runs in UTC)
+const modified = [d.updated, d.bumped].filter(Boolean).sort((a, b) => b - a)[0];
 const schema = [
   {
-    '@type': 'BlogPosting',
+    '@type': d.type === 'news' ? 'NewsArticle' : 'BlogPosting',
     headline: d.title,
     description: d.description,
     image: abs(d.cover),
-    datePublished: new Date(d.date.getTime() + 7 * 3600e3).toISOString().slice(0, 10), // Bangkok date (build runs in UTC)
+    datePublished: bkk(d.date),
+    ...(modified && modified > d.date ? { dateModified: bkk(modified) } : {}),
     inLanguage: 'th',
     url,
     mainEntityOfPage: url,
@@ -93,6 +98,12 @@ const schema = [
     <ZoomImages />
   </div>
 
+  {deep.length > 0 && (
+    <section class="wrap related related--deep" aria-labelledby="deep-h">
+      <h2 id="deep-h">อ่านเจาะลึก</h2>
+      <div class="gallery">{deep.map((i) => <PostCard item={i} />)}</div>
+    </section>
+  )}
   {related.length > 0 && (
     <section class="wrap related" aria-labelledby="related-h">
       <h2 id="related-h">อ่านต่อ</h2>

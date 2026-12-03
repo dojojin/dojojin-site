@@ -290,6 +290,7 @@ img { max-width: 100%; height: auto; display: block; }
 .share__btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .related { padding-block: var(--space-8); border-top: 1px solid var(--border-hairline); }
 .related h2 { margin: 0 0 var(--space-4); }
+.related--deep { background: var(--tone-green-bg); border-top: 0; border-radius: var(--radius); margin-top: var(--space-6); padding-inline: var(--space-4); }
 .share--end { justify-content: center; padding-block: var(--space-6); margin: 0; border-top: 1px solid var(--border-hairline); }
 .source { border-top: 1px solid var(--border-hairline); padding-block: var(--space-6); font-size: var(--fs-caption); color: var(--text-secondary); }
 
