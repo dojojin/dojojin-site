@@ -948,6 +948,7 @@ main[data-type="news"] .shot__more .shot__credit { font-size: var(--fs-caption);
 .rate-track::after { content: ""; position: absolute; top: -4px; bottom: -4px; left: calc(35 / var(--max) * 100%); border-left: 2px dashed var(--tier-4-fg); opacity: .55; }
 .rate-track i { position: absolute; top: 6px; bottom: 6px; left: calc(var(--lo) / var(--max) * 100%); width: max(10px, calc((var(--hi) - var(--lo)) / var(--max) * 100%)); border-radius: 6px; background: var(--c, var(--accent)); }
 .rate-track em { position: absolute; top: 50%; transform: translateY(-50%); left: calc(var(--hi) / var(--max) * 100% + 10px); font-style: normal; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rate-row > p b { display: block; font-weight: 600; color: var(--text-primary); }
 .rate-row > p { grid-column: 2; margin: 0; font-size: var(--fs-caption); line-height: 1.6; color: var(--text-secondary); }
 .rate-row.is-hot { margin-inline: calc(-1 * var(--space-3) - 2px); padding: var(--space-3); border: 2px solid var(--tier-4-fg); border-radius: var(--radius); background: var(--tier-4-bg); }
 .rate-scale { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: var(--space-4); font-size: var(--fs-caption); color: var(--text-secondary); }
