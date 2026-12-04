@@ -1,0 +1,35 @@
+---
+import Base from '../../../layouts/Base.astro';
+import FeedList from '../../../components/FeedList.astro';
+import { TAGS } from '../../../data/site.js';
+import { getFeed } from '../../../lib/feed.js';
+import { pageParams, pageOf } from '../../../lib/pages.js';
+
+// Only tags in use get a page; long tags are split into /tag/<tag>/page/N/.
+export async function getStaticPaths() {
+  const feed = await getFeed();
+  return Object.keys(TAGS).flatMap((tag) => {
+    const n = feed.filter((i) => i.tags.includes(tag)).length;
+    return n ? pageParams(n).map((page) => ({ params: { tag, page } })) : [];
+  });
+}
+const { tag } = Astro.params;
+const items = await getFeed(undefined, tag);
+const page = pageOf(Astro.params.page);
+---
+<Base title={`#${TAGS[tag]}${page > 1 ? ` · หน้า ${page}` : ''}`} description={`รวมรีวิวและบทความความรู้เกี่ยวกับ ${TAGS[tag]} บน DOJOJIN.TECH ทุกตัวเลขวัดจริง ทุกรูปถ่ายเอง (${items.length} บทความ)`} noindex={items.length < 2}>
+  <section class="hero">
+    <div class="wrap" style="grid-template-columns:1fr">
+      <div class="hero__text">
+        <nav class="crumbs" aria-label="breadcrumb"><a href="/tag/">Tags</a></nav>
+        <h1>#{TAGS[tag]}</h1>
+        <p class="lead">{items.length} รายการ จาก Review, ความรู้ และ Data</p>
+      </div>
+    </div>
+  </section>
+  <main class="wrap layout" style="grid-template-columns:1fr">
+    <div class="content">
+      <FeedList items={items} base={`/tag/${tag}/`} page={page} showType />
+    </div>
+  </main>
+</Base>

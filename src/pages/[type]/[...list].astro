@@ -1,0 +1,64 @@
+---
+// Menu section lists: /news/, /news/page/2/, /news/f/tech/, /news/f/tech/page/2/ (f = filter chip).
+// Chips are plain links now (one static page per chip) so paging works for every filter.
+import Base from '../../layouts/Base.astro';
+import FeedList from '../../components/FeedList.astro';
+import { TYPES, TOPICS, NEWS_CHIPS } from '../../data/site.js';
+import { getFeed, spaceApps } from '../../lib/feed.js';
+import { pageParams, pageOf } from '../../lib/pages.js';
+
+export async function getStaticPaths() {
+  // getStaticPaths runs on its own: helpers it needs live inside it
+  const chipsOf = (type) => (type === 'news' ? ['news', NEWS_CHIPS] : ['topic', TOPICS]);
+  const has = (key) => (i, k) => [].concat(i[key] ?? []).includes(k);
+  const out = [];
+  for (const type of Object.keys(TYPES)) {
+    const items = spaceApps(await getFeed(type));
+    const [key, names] = chipsOf(type);
+    out.push(...pageParams(items.length).map((list) => ({ params: { type, list } })));
+    for (const k of Object.keys(names)) {
+      const n = items.filter((i) => has(key)(i, k)).length;
+      if (n) out.push(...pageParams(n).map((p) => ({ params: { type, list: p ? `f/${k}/${p}` : `f/${k}` } })));
+    }
+  }
+  return out;
+}
+const chipsOf = (type) => (type === 'news' ? ['news', NEWS_CHIPS] : ['topic', TOPICS]);
+const has = (key) => (i, k) => [].concat(i[key] ?? []).includes(k);
+const { type, list } = Astro.params;
+const t = TYPES[type];
+const all = spaceApps(await getFeed(type));   // news: app posts at most every 4th card
+const [key, names] = chipsOf(type);
+const chip = /^f\/([^/]+)/.exec(list ?? '')?.[1] ?? '';
+const items = chip ? all.filter((i) => has(key)(i, chip)) : all;
+const page = pageOf(list);
+// chips with no posts are hidden (owner 5 Dec 2026: "ข่าวทั่วไป 0")
+const chips = Object.keys(names).map((k) => [k, all.filter((i) => has(key)(i, k)).length]).filter(([, n]) => n);
+const chipName = chip ? (names[chip].name ?? names[chip]) : '';
+const title = [t.name, chipName, page > 1 && `หน้า ${page}`].filter(Boolean).join(' · ');
+const base = chip ? `/${type}/f/${chip}/` : `/${type}/`;
+---
+<Base title={title} description={`${t.blurb} · รวม${chipName ? ` ${chipName}` : 'ทุกบทความ'}ในหมวด ${t.name} ของ DOJOJIN.TECH${page > 1 ? ` (หน้า ${page})` : ''}`} active={type}>
+  <section class="hero">
+    <div class="wrap" style="grid-template-columns:1fr">
+      <div class="hero__text">
+        <span class="kicker">{t.name}</span>
+        <h1>{chipName || t.name}</h1>
+        <p class="lead">{t.blurb}</p>
+        {type === 'review' && <p class="hero-links"><a href="/compare/headphones/">เทียบหูฟังทุกตัวที่รีวิว →</a><a href="/compare/chargers/">เทียบหัวชาร์จทุกตัว →</a><a href="/search/">ค้นหา →</a></p>}
+      </div>
+    </div>
+  </section>
+  <main class="wrap layout" style="grid-template-columns:1fr">
+    <div class="content">
+      {all.length === 0 && <p class="empty">ยังไม่มีบทความในหมวดนี้</p>}
+      {chips.length > 1 && (
+        <nav class="filters" aria-label="กรองตามหัวข้อ">
+          <a href={`/${type}/`} aria-current={chip ? undefined : 'page'}>ทั้งหมด <span>{all.length}</span></a>
+          {chips.map(([k, n]) => <a href={`/${type}/f/${k}/`} aria-current={chip === k ? 'page' : undefined}>{names[k].name ?? names[k]} <span>{n}</span></a>)}
+        </nav>
+      )}
+      <FeedList items={items} base={base} page={page} />
+    </div>
+  </main>
+</Base>

@@ -43,6 +43,9 @@ const first = { href: f0.href, title: f0.title, cover: f0.cover, kind: TYPES[f0.
         <p class="me__who"><img src="/logo-80.webp" width="40" height="40" alt="" /><span>รีวิว · ความรู้ · ข่าว · ท่องเที่ยว</span></p>
         <h1 class="me__title"><span>ซื้อจริง ใช้จริง ไปจริง</span> <span>แล้วมาเล่าให้ฟัง</span></h1>
         <p class="lead">ผม ปอ Dojo-mAn ชอบถ่ายรูป ชอบเที่ยว ชอบลองของใหม่ ๆ ที่นี่มีรีวิวของที่ซื้อมาใช้เอง ร้านอร่อยที่ไปจ่ายเงินเอง เรื่องไอทีที่เล่าให้เข้าใจง่าย และข่าวที่มีประโยชน์ที่อยากบอกต่อครับ</p>
+        {/* phones: the 6 promises fold behind "รู้จักผม" so the first story shows on the first screen (5 Dec 2026); desktop opens it before paint */}
+        <details class="me__more">
+        <summary>รู้จักผมและวิธีทำรีวิว</summary>
         <ul class="me__promise">
           <li><b>ซื้อจริง ใช้จริง</b><span>ใช้งานจริงก่อนเขียนทุกรีวิว</span></li>
           <li><b>วัดเอง</b><span>หัวชาร์จวัดด้วยมิเตอร์ ทุกตัวเลขบอกที่มา</span></li>
@@ -51,6 +54,8 @@ const first = { href: f0.href, title: f0.title, cover: f0.cover, kind: TYPES[f0.
           <li><b>คัดข่าวที่มีประโยชน์</b><span>ข่าวที่ผมสนใจ บอกแหล่งที่มาทุกข่าว</span></li>
           <li><b>เล่าให้เข้าใจง่าย</b><span>เรื่องเทคนิคอธิบายแบบภาษาคนทั่วไป</span></li>
         </ul>
+        </details>
+        <script is:inline>if (matchMedia('(min-width: 769px)').matches) document.querySelector('.me__more').open = true;</script>
         <nav class="me__go" aria-label="หมวด">
           {Object.entries(TYPES).map(([type, t]) => (
             <a href={`/${type}/`}>{t.name} <span>{feed.filter((i) => i.type === type).length}</span></a>

@@ -1,0 +1,26 @@
+---
+// Card grid + pager for every list page (menu section, filtered section, tag, topic).
+// base: list URL without the page part ("/news/", "/news/f/tech/"); page: 1-based; total: all matching items.
+// The first 3 cards stay big; on phones the rest become compact rows (.gallery--feed in site.css).
+import PostCard from './PostCard.astro';
+import { PAGE, pageCount, slice } from '../lib/pages.js';
+const { items, base, page = 1, showType = false } = Astro.props;
+const pages = pageCount(items.length);
+const href = (n) => (n === 1 ? base : `${base}page/${n}/`);
+// at most 7 numbers: first, last, current ±2
+const nums = Array.from({ length: pages }, (_, k) => k + 1).filter((n) => n === 1 || n === pages || Math.abs(n - page) <= 2);
+---
+<div class="gallery gallery--feed">{slice(items, page).map((i) => <PostCard item={i} showType={showType} />)}</div>
+{pages > 1 && (
+  <nav class="pager" aria-label="หน้า">
+    {page > 1 ? <a href={href(page - 1)} rel="prev">← ใหม่กว่า</a> : <span />}
+    <ol>
+      {nums.map((n, k) => <>
+        {k > 0 && n - nums[k - 1] > 1 && <li aria-hidden="true">…</li>}
+        <li>{n === page ? <span aria-current="page">{n}</span> : <a href={href(n)}>{n}</a>}</li>
+      </>)}
+    </ol>
+    {page < pages ? <a href={href(page + 1)} rel="next">เก่ากว่า →</a> : <span />}
+  </nav>
+)}
+<p class="meta pager__count">หน้า {page} จาก {pages} · ทั้งหมด {items.length} รายการ · หน้าละ {PAGE}</p>

@@ -1,11 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
+import { TAGS } from '../data/site.js';
 import { getFeed } from '../lib/feed.js';
 
-// Static search: every post is on the page; typing hides the cards that don't match
-// (title, summary, category, tags). ?q= in the URL pre-fills it, so a search can be shared.
+// Search (5 Dec 2026): the page used to carry every post (585 KB). Now it shows the 6 newest posts and popular tags;
+// /search.json (titles, summaries, tags) is fetched once the reader types or arrives with ?q=, and results render as rows.
 const items = await getFeed();
+const latest = items.slice(0, 6);
+const count = {};
+for (const i of items) for (const t of i.tags ?? []) count[t] = (count[t] ?? 0) + 1;
+const popular = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 16).map(([t]) => t);
 ---
 <Base title="ค้นหา" description="ค้นหารีวิว ความรู้ ร้านอาหาร และข้อมูลทั้งหมดบน DOJOJIN.TECH" noindex>
   <section class="hero">
@@ -22,28 +27,42 @@ const items = await getFeed();
   </section>
   <main class="wrap layout" style="grid-template-columns:1fr">
     <div class="content">
-      <div class="gallery">{items.map((i) => <PostCard item={i} showType />)}</div>
+      <ol class="results" data-results hidden></ol>
       <p class="empty" data-empty hidden>ไม่พบบทความที่ตรงกับคำค้นหา</p>
+      <div data-idle>
+        <h2>คำค้นยอดนิยม</h2>
+        <ul class="taglinks">{popular.map((t) => <li><a href={`/tag/${t}/`}>#{TAGS[t]}</a></li>)}</ul>
+        <h2>ล่าสุด</h2>
+        <div class="gallery gallery--feed">{latest.map((i) => <PostCard item={i} showType />)}</div>
+      </div>
     </div>
   </main>
 </Base>
 
 <script>
   const input = document.querySelector('.search input');
-  const cards = [...document.querySelectorAll('.gallery > .shot')].map((el) => ({ el, text: el.textContent.toLowerCase() }));
+  const out = document.querySelector('[data-results]'), idle = document.querySelector('[data-idle]');
   const count = document.querySelector('[data-count]'), empty = document.querySelector('[data-empty]');
-  const run = () => {
-    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-    let n = 0;
-    for (const c of cards) { c.el.hidden = !words.every((w) => c.text.includes(w)); if (!c.el.hidden) n++; }
-    count.textContent = words.length ? `พบ ${n} จาก ${cards.length} บทความ` : `ทั้งหมด ${cards.length} บทความ`;
-    empty.hidden = n > 0;
+  const total = count.textContent;
+  let rows;
+  const load = () => (rows ??= fetch('/search.json').then((r) => r.json()).then((d) => d.map((x) => ({ ...x, text: `${x.t} ${x.s} ${x.k} ${x.g}`.toLowerCase() }))));
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const thumb = (v) => (/^\/media\/.*\.jpg$/.test(v) ? v.replace(/\.jpg$/, '.800.webp') : v);
+  const run = async () => {
+    const q = input.value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
     const url = new URL(location.href);
-    if (input.value) url.searchParams.set('q', input.value); else url.searchParams.delete('q');
+    if (q) url.searchParams.set('q', input.value); else url.searchParams.delete('q');
     history.replaceState(null, '', url);
+    if (!words.length) { out.hidden = true; empty.hidden = true; idle.hidden = false; count.textContent = total; return; }
+    const all = await load();
+    const hits = all.filter((r) => words.every((w) => r.text.includes(w)));
+    out.innerHTML = hits.slice(0, 60).map((r) => `<li><a href="${esc(r.h)}"><img src="${esc(thumb(r.v))}" width="112" height="84" loading="lazy" alt="" /><span><small>${esc(r.k)}</small><b>${esc(r.t)}</b></span></a></li>`).join('');
+    count.textContent = `พบ ${hits.length} จาก ${all.length} บทความ${hits.length > 60 ? ' (แสดง 60 อันแรก)' : ''}`;
+    out.hidden = !hits.length; empty.hidden = !!hits.length; idle.hidden = true;
   };
   input.value = new URLSearchParams(location.search).get('q') ?? '';
+  input.addEventListener('focus', load, { once: true });
   input.addEventListener('input', run);
   document.querySelector('.search').addEventListener('submit', (e) => { e.preventDefault(); run(); });
-  run();
+  if (input.value) run();
 </script>

@@ -100,6 +100,7 @@ const jsonLd = {
       <nav class="site-nav" aria-label="เมนูหลัก">
         {nav.map(([id, href, label]) => <a href={href} aria-current={active === id ? 'page' : undefined}>{label}</a>)}
       </nav>
+      <script is:inline>{`(function(){var n=document.querySelector('.site-nav'),a=n&&n.querySelector('[aria-current]');if(a&&a.offsetLeft+a.offsetWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-16;})();`}</script>
     </div>
   </header>
 
