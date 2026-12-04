@@ -1,0 +1,110 @@
+---
+title: "ไม่ใช่ Steve Ballmer: วิศวกร Microsoft รุ่นเก๋าเผยผู้เขียนจอฟ้า Windows NT ตัวจริง และเหตุผลที่ Windows 11 เปลี่ยนเป็นจอดำ"
+topic: software
+type: news
+tags: [windows, microsoft]
+date: 2026-12-05T02:10:00+07:00
+section: tech
+sourceName: "Windows Latest, Microsoft DevBlogs, Windows IT Pro Blog และ Windows Central"
+sourceUrl: "https://www.windowslatest.com/2026/12/03/it-wasnt-steve-ballmer-microsoft-veterans-reveal-who-really-wrote-the-blue-screen-of-death-and-why-it-was-blue-before-windows-11-turned-it-black/"
+description: "Raymond Chen วิศวกรรุ่นเก๋าของ Microsoft และ Dave Plummer อดีตวิศวกร Microsoft เผยที่มาของหน้าจอฟ้ามรณะ (BSOD) ว่า Steve Ballmer เขียนเฉพาะข้อความหน้าต่าง Ctrl+Alt+Del บน Windows 3.1 ส่วนจอฟ้า Windows NT ตัวจริงเขียนโดย John Vert ก่อนที่ Windows 11 24H2 จะเปลี่ยนเป็นจอดำ"
+kicker: "ข่าวเทคโนโลยี · ซอฟต์แวร์"
+lead: "หลายคนอาจเคยได้ยินตำนานว่า Steve Ballmer อดีตซีอีโอ Microsoft เป็นคนเขียนหน้าจอฟ้ามรณะ หรือ BSOD (Blue Screen of Death) แต่จริง ๆ แล้วไม่ใช่ครับ ล่าสุด Windows Latest หยิบคำอธิบายของ Raymond Chen วิศวกรรุ่นเก๋าของ Microsoft และ Dave Plummer อดีตวิศวกร Microsoft มาสรุปให้ชัดว่า มีหน้าจอสีฟ้าถึง 3 ยุค 3 คนเขียน และคนที่ทำจอฟ้า Windows NT ตัวจริงคือ John Vert ส่วนเรื่องสีฟ้า Dave Plummer เล่าว่ามาจากเครื่องที่ใช้เขียนโค้ดของ John Vert เองครับ"
+meta: "เรียบเรียงจาก Windows Latest, Microsoft DevBlogs, Windows IT Pro Blog และ Windows Central · ข้อมูล ณ 5 ธันวาคม 2569"
+cover: "/media/posts/news/windows-nt-bsod-origin-story-blue-screen/cover.jpg"
+coverAlt: "ปกข่าว ไม่ใช่ Steve Ballmer ใครเขียนจอฟ้า Windows NT · John Vert เขียนจอฟ้า NT ปี 2536 · Windows 11 24H2 เปลี่ยนเป็นจอดำแล้ว"
+---
+
+<section class="section">
+
+## ทำไมคนถึงจำสับสนว่าเป็น Steve Ballmer
+
+<div class="split">
+<div class="prose">
+
+จุดเริ่มต้นของความเข้าใจผิดเกิดตั้งแต่ปี 2557 เมื่อ Raymond Chen วิศวกรรุ่นเก๋าของ Microsoft เขียนเล่าเรื่องข้อความบนหน้าจอตอนกด Ctrl+Alt+Del ใน Windows 3.1 (ปี 2535) ว่า Steve Ballmer เป็นคนเขียนข้อความนั้นเอง ทำให้หลายสื่อนำไปตีความต่อว่าเป็นผู้สร้าง BSOD
+
+ต่อมาในปี 2567 Raymond Chen จึงเขียนชี้แจงบนบล็อก The Old New Thing บน Microsoft DevBlogs ว่าจริง ๆ แล้วมีหน้าจอสีฟ้าอยู่ 3 แบบคนละยุคกัน โดยหน้าจอของ Windows 3.1 เป็นเพียง "a blue screen of unhappiness, not death" (หน้าจอฟ้าแห่งความไม่สบอารมณ์ ไม่ใช่จอฟ้ามรณะ) เพราะผู้ใช้ยังกด Esc เพื่อกลับเข้า Windows หรือกด Enter เพื่อปิดโปรแกรมที่ค้างได้ แต่ถ้า Windows 3.1 พังทั้งระบบจริง ๆ จะขึ้นเป็นจอดำแทนครับ
+
+</div>
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/windows-nt-bsod-origin-story-blue-screen/photo-1.jpg" width="1600" height="1200" loading="lazy" alt="ภาพประกอบแท่นกระจกสีน้ำเงินคลาสสิกคู่กับแท่นกระจกสีดำด้านขอบขาว สื่อถึงความเปลี่ยนแปลงจากหน้าจอฟ้ามรณะเป็นหน้าจอหยุดทำงานสีดำบน Windows 11" /></div><figcaption>ภาพประกอบวิวัฒนาการจากหน้าจอฟ้ามรณะ (BSOD) ในยุค Windows NT สู่หน้าจอหยุดทำงานสีดำบน Windows 11 24H2 <span class="news-fig__credit">(ภาพประกอบจาก DOJOJIN.TECH)</span></figcaption></figure>
+</div>
+
+<div class="news-stats">
+<div class="news-stat"><b>3 ยุค 3 คนเขียน</b>Windows 3.1 (Ballmer เขียนข้อความ), Windows NT (Vert) และ Windows 95 (Chen ขัดเกลา)</div>
+<div class="news-stat"><b>ปี 2536</b>จุดเริ่มต้นของจอฟ้า Windows NT ตัวจริงที่ John Vert เป็นคนเขียน</div>
+<div class="news-stat"><b>ประมาณ 2 วินาที</b>เวลาบนหน้าจอหยุดทำงานใน Windows 11 24H2 สำหรับผู้ใช้ทั่วไป (ลดจาก 40 วินาที)</div>
+</div>
+
+</section>
+
+<section class="section">
+
+## จอฟ้า Windows NT ตัวจริง และเหตุผลที่ต้องเป็นสีฟ้า
+
+<div class="prose">
+
+Raymond Chen ระบุว่าหน้าจอของ Windows NT ที่เริ่มใช้ราวปี 2536 คือผลงานของ John Vert และเป็น BSOD ของแท้ เพราะเมื่อขึ้นหน้านี้แล้วระบบกู้คืนไม่ได้ ต้องรีสตาร์ตเครื่องใหม่เท่านั้น เขาเขียนไว้ว่า "This is a true 'blue screen of death': The system is unrecoverably dead at this point." (นี่คือจอฟ้ามรณะของจริง ระบบค้างจนกู้คืนไม่ได้แล้วในจุดนี้)
+
+ส่วนคำถามว่าทำไมต้องเป็นตัวหนังสือสีขาวบนพื้นหลังสีฟ้า Windows Latest รายงานว่า Dave Plummer อดีตวิศวกร Microsoft ที่เคยไล่สืบเรื่องนี้เล่าว่า เครื่องที่ John Vert ใช้บูตขึ้นมาเป็นตัวหนังสือสีขาวบนพื้นสีฟ้าอยู่แล้ว แถมโปรแกรมแก้ไขโค้ด SlickEdit ที่เขาใช้ประจำก็ตั้งชุดสีเดียวกันไว้ พอถึงเวลาต้องทำหน้าจอแจ้งข้อผิดพลาดระดับแกนระบบปฏิบัติการ หรือ kernel error (ข้อผิดพลาดรุนแรงที่ตัวหลักของระบบปฏิบัติการจัดการต่อไม่ได้) เขาเลยหยิบชุดสีที่คุ้นตามาใช้ครับ
+
+<table class="table-frame">
+<thead><tr><th>รุ่นระบบปฏิบัติการ</th><th>ผู้เขียน / ปรับปรุง</th><th>ลักษณะหน้าจอและการทำงาน</th></tr></thead>
+<tbody>
+<tr><td><b>Windows 3.1 (2535)</b></td><td>Steve Ballmer (เฉพาะข้อความ)</td><td>หน้าต่าง Ctrl+Alt+Del สีฟ้า กด Esc กลับเข้า Windows ได้ ยังไม่ใช่จอฟ้ามรณะ</td></tr>
+<tr><td><b>Windows NT (2536)</b></td><td>John Vert</td><td>จอฟ้ามรณะตัวจริง ระบบหยุดทำงานถาวร แสดง stop code (รหัสหยุดการทำงานของระบบ) และต้องรีสตาร์ต</td></tr>
+<tr><td><b>Windows 95 (2538)</b></td><td>Raymond Chen (ขัดเกลาฉบับสุดท้าย)</td><td>แจ้ง kernel error สีฟ้า แต่ยังมีตัวเลือกให้ลองกดข้ามข้อผิดพลาดต่อได้</td></tr>
+<tr><td><b>Windows 11 24H2 (2568)</b></td><td>Microsoft (อัปเดต KB5062660)</td><td>เปลี่ยนพื้นหลังเป็นสีดำ ตัดหน้าบึ้งและ QR code ออก แสดง stop code แบบเลขฐานสิบหกและข้อมูลไดรเวอร์ที่เป็นต้นเหตุ</td></tr>
+</tbody>
+</table>
+
+</div>
+
+</section>
+
+<section class="section">
+
+## จากจอฟ้าสู่จอดำใน Windows 11 และผลกับผู้ใช้ในไทย
+
+<div class="prose">
+
+Microsoft เคยทดลองใช้หน้าจอหยุดทำงานสีดำใน Windows 11 มาครั้งหนึ่งเมื่อปี 2564 ก่อนสลับกลับเป็นสีฟ้าในเดือนพฤศจิกายนปีเดียวกันผ่านอัปเดต KB5007262 จากนั้นจึงเปลี่ยนกลับมาใช้จอดำใน Windows 11 เวอร์ชัน 24H2 เริ่มจากอัปเดตพรีวิว KB5062660 เมื่อวันที่ 22 กรกฎาคม 2568 ครับ Microsoft ให้เหตุผลว่าได้รับเสียงสะท้อนจากผู้ใช้ว่าจอฟ้าดูรบกวนสายตาและไม่ค่อยช่วยแก้ปัญหา จึงปรับให้เรียบขึ้นและเข้ากับภาษาการออกแบบของ Windows 11
+
+Microsoft ระบุว่าได้ปรับปรุงการเก็บ crash dump (ไฟล์บันทึกสถานะระบบตอนค้าง) ให้เร็วขึ้น จนเครื่องผู้ใช้ทั่วไปใช้เวลาบนหน้าจอนี้ลดจาก 40 วินาทีเหลือราว 2 วินาที และอัตราการล้มเหลวของการรีสตาร์ตแบบไม่คาดคิดลดลง 24% เมื่อเทียบกับ Windows 10 22H2 ครับ
+
+Microsoft ยังไม่ได้พูดถึงผู้ใช้ในไทยโดยเฉพาะครับ แต่ระบุว่าหน้าจอสีดำพร้อมให้ใช้งานทั่วไปแล้วบนทุกเครื่องที่ใช้ Windows 11 24H2 ผู้ใช้ในไทยที่อัปเดต 24H2 แล้วจึงน่าจะเห็นหน้าจอหยุดทำงานสีดำแทนหน้าบึ้งกับ QR code บนพื้นสีฟ้าเช่นเดียวกัน
+
+ส่วน Windows Latest ตั้งข้อสังเกตว่าหน้าจอดำพร้อมเปอร์เซ็นต์ความคืบหน้าดูคล้ายหน้าจออัปเดต Windows เมื่อมองผ่าน ๆ ครับ ผมว่าเรื่องที่ผู้ใช้ได้ประโยชน์จริงไม่ใช่สีของหน้าจอ แต่เป็นเวลาค้างที่สั้นลง เครื่องกลับมาใช้งานได้เร็วขึ้นครับ
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- [Windows Latest](https://www.windowslatest.com/2026/12/03/it-wasnt-steve-ballmer-microsoft-veterans-reveal-who-really-wrote-the-blue-screen-of-death-and-why-it-was-blue-before-windows-11-turned-it-black/) (3 ธ.ค. 2569)
+- Microsoft DevBlogs — The Old New Thing (30 ก.ค. 2567): [There is no mystery over who wrote the Blue Screen of Death, despite what some may want you to believe](https://devblogs.microsoft.com/oldnewthing/20240730-00/?p=110062/)
+- [Windows Central](https://www.windowscentral.com/software-apps/windows-11/microsoft-dev-says-steve-ballmer-didnt-write-the-text-for-the-blue-screen-of-death-there-are-three-different-blue-colored-screens-and-each-has-a-different-author) (2 ส.ค. 2567)
+- Microsoft Windows IT Pro Blog (22 ก.ค. 2568): [Resilience in action for Windows devices](https://techcommunity.microsoft.com/blog/windows-itpro-blog/resilience-in-action-for-windows-devices/4434571)
+- Microsoft Support (22 ก.ค. 2568): [July 22, 2025—KB5062660 (OS Build 26100.4770) Preview](https://support.microsoft.com/en-us/servicing/os/windows-11/2025/07/july-22-2025-kb5062660-os-build-26100-4770-preview)
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech
+- ภาพในเนื้อข่าว: ภาพประกอบจาก DOJOJIN.TECH
+
+</div>
+
+</section>
