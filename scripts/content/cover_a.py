@@ -30,7 +30,7 @@ body{font-family:"IBM Plex Sans Thai",sans-serif}
 .photo{position:absolute;inset:0;width:1600px;height:1200px;display:block;object-fit:cover;z-index:-2}
 .cover::before{content:"";position:absolute;inset:0;z-index:-1}
 .dark::before{background:linear-gradient(180deg,rgba(7,17,31,.04) 0%,rgba(7,17,31,.03) 37%,rgba(7,17,31,.66) 59%,rgba(7,17,31,.96) 77%,#07111f 100%)}
-.light::before{background:linear-gradient(180deg,rgba(247,247,245,0) 0%,rgba(247,247,245,0) 39%,rgba(247,247,245,.72) 60%,rgba(247,247,245,.98) 77%,#f7f7f5 100%)}
+.light::before{background:linear-gradient(180deg,rgba(247,247,245,0) 0%,rgba(247,247,245,0) 56%,rgba(247,247,245,.78) 72%,rgba(247,247,245,.98) 84%,#f7f7f5 100%)}
 .brand{position:absolute;left:90px;top:90px;height:82px;min-width:82px;padding:16px 22px;background:#fff;display:flex;align-items:center;justify-content:center}
 .brand.inv{background:#0b1626}
 .brand img{display:block;height:50px;width:auto;max-width:260px;object-fit:contain}

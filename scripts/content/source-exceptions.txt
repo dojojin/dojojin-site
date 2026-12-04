@@ -23,3 +23,5 @@ tesla-canada-china-ev-import-quota-90-percent | เจ้าของเลื�
 toyota-yaris-ev-europe-plan | เจ้าของเลือกจากสรุป 1 ธ.ค. 2569 รอบ 08:20 ข้อ 19: ต้นทางเดียว Electrek; คำพูดผู้บริหารมาจาก Auto Express 5 พ.ค. 2569; Toyota ยังไม่ประกาศ Yaris EV
 byd-france-plant-140000-three-shifts | เจ้าของเลือกจากสรุป 1 ธ.ค. 2569 รอบ 08:20 ข้อ 21: ต้นทางเดียว Reuters (แหล่งข่าวไม่ระบุชื่อ) สำหรับเลข 140,000 / เริ่มผลิตปลายปี 2570 / ดีลภายในมกราคม; การเจรจาซื้อ BYD และ Ineos แจ้งเอง
 openai-people-remain-in-control-safety-standards | เจ้าของเลือกจากสรุป 1 ธ.ค. 2569 รอบ 08:20 ข้อ 13: ต้นทางคือบทความของ OpenAI เอง (openai.com/index) สคริปต์ไม่นับเป็นหน้าทางการ ยังไม่มีสื่ออื่นรายงานเพิ่ม
+galaxy-s27-pro-ultra-privacy-display-rumor | เจ้าของเลือกจากสรุป 4 ธ.ค. 2569 รอบเช้า ข้อ 6: ต้นทางเดียว Lanzuk (yeux1122 on Naver Blog)
+openai-how-we-measure-alignment | เจ้าของเลือกจากสรุป 4 ธ.ค. 2569 รอบเช้า ข้อ 13: ต้นทางคือบทความของ OpenAI เอง (openai.com/index) สคริปต์ไม่นับเป็นหน้าทางการ ยังไม่มีสื่ออื่นรายงานเพิ่ม
