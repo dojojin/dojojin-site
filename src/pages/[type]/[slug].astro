@@ -45,7 +45,7 @@ const related = (await getFeed(d.type)).filter((i) => i.href !== self && score(i
   .sort((a, b) => score(b) - score(a) || b.date - a.date).slice(0, 3);
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const abs = (u) => new URL(u, Astro.site).href;
-const bkk = (dt) => new Date(dt.getTime() + 7 * 3600e3).toISOString().slice(0, 10); // Bangkok date (build runs in UTC)
+const bkk = (dt) => new Date(dt.getTime() + 7 * 3600e3).toISOString().slice(0, 19) + '+07:00'; // Bangkok time with zone (Google warns on date-only)
 const modified = [d.updated, d.bumped].filter(Boolean).sort((a, b) => b - a)[0];
 const schema = [
   {
