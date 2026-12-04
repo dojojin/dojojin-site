@@ -1,0 +1,114 @@
+---
+title: "Google ปล่อยซอร์สโค้ด Android 17 QPR2 ลง AOSP แล้ว — เปิดทางนักพัฒนาและ Custom ROM ต่อยอดก่อนรอ Android 18 ปีหน้า"
+topic: software
+type: news
+tags: [android, google, open-source]
+date: 2026-12-05T01:50:00+07:00
+section: tech
+sourceName: "Android Developers' Blog, Android Open Source Project (AOSP) และ Android Authority"
+sourceUrl: "https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp"
+description: "Google ปล่อยซอร์สโค้ด Android 17 QPR2 (SDK 37.2) ลงใน AOSP เมื่อ 3 ธ.ค. 2569 นับเป็นรอบใหญ่ครั้งแรกตั้งแต่เดือน มิ.ย. 2569 ช่วยให้ผู้ผลิตมือถือและนักพัฒนา Custom ROM เข้าถึงการเปลี่ยนแปลงแพลตฟอร์มจาก QPR1 และ QPR2 ได้"
+kicker: "ข่าวเทคโนโลยี · ซอฟต์แวร์"
+lead: "ใครที่ใช้มือถือสาย Custom ROM หรือกำลังรอฟีเจอร์ใหม่จากค่ายมือถือต่าง ๆ มีความเคลื่อนไหวสำคัญ ล่าสุด Google ปล่อยซอร์สโค้ดของ Android 17 QPR2 ลงในโครงการโอเพนซอร์ส AOSP แล้ว นับเป็นการเปิดโค้ดชุดใหญ่ครั้งแรกตั้งแต่เดือนมิถุนายน 2569 หลังจากบริษัทปรับรอบปล่อยซอร์สโค้ดเหลือปีละ 2 ครั้งครับ"
+meta: "เรียบเรียงจาก Android Developers' Blog, เอกสาร AOSP และ Android Authority · ข้อมูล ณ 4 ธันวาคม 2569"
+cover: "/media/posts/news/google-android-17-qpr2-aosp-source-code/cover.jpg"
+coverAlt: "ปกข่าว Android 17 QPR2 ปล่อยโค้ดลง AOSP แล้ว · เปิดโค้ดรอบใหญ่แรกตั้งแต่ มิ.ย. 2569"
+---
+
+<section class="section">
+
+## เกิดอะไรขึ้นกับการปล่อยโค้ด Android 17 QPR2
+
+<div class="split">
+<div class="prose">
+
+เมื่อวันที่ 3 ธันวาคม 2569 (ตามเวลาสหรัฐฯ) Daniel Galpin (Developer Advocate ของ Google) ประกาศผ่านบล็อกทางการว่า Google ได้ปล่อยซอร์สโค้ดของ **Android 17 QPR2** (Quarterly Platform Release 2 หรืออัปเดตใหญ่รายไตรมาสรอบที่ 2 ในรหัส **SDK 37.2**) ขึ้นสู่ **AOSP** (Android Open Source Project — โครงการซอร์สโค้ดเปิดของ Android ซึ่งใช้สัญญาอนุญาตแบบ Apache 2.0 เป็นหลัก) แล้วครับ
+
+ในประกาศ Google ระบุว่า "We pushed Android 17 QPR2 (SDK 37.2) to the Android Open Source Project (AOSP) as part of our ongoing commitment to open source." แปลว่า บริษัทได้ส่งโค้ด Android 17 QPR2 ลงใน AOSP แล้ว ซึ่งเป็นส่วนหนึ่งของการสนับสนุนโอเพนซอร์สอย่างต่อเนื่อง
+
+การปล่อยโค้ดครั้งนี้นับเป็นการปล่อยซอร์สโค้ดเต็มรูปแบบครั้งแรกตั้งแต่ Android 17 เปิดตัวเมื่อเดือนมิถุนายน 2569 เพราะตั้งแต่ต้นปี 2569 Google ปรับลดรอบปล่อยโค้ดลง AOSP จากปีละ 4 ครั้ง เหลือปีละ 2 ครั้ง (ไตรมาส 2 และไตรมาส 4) โดยโฆษก Google ระบุว่าช่วยลดความซับซ้อนในการพัฒนาและจัดการหลาย branch (สายโค้ด) พร้อมแนะนำให้นักพัฒนาใช้ manifest branch ที่ชื่อ `android-latest-release` แทน `aosp-main` เพื่ออ้างอิงรุ่นล่าสุดที่ปล่อยลง AOSP ตามรายงานของ Android Authority คาดว่า Android 17 QPR2 จะเป็นซอร์สโค้ดชุดใหญ่ชุดสุดท้าย ก่อนที่ **Android 18** จะมาถึงในช่วงไตรมาส 2 ปี 2570 ส่วนแพตช์ความปลอดภัยรายเดือนยังปล่อยแยกตามปกติครับ
+
+</div>
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/google-android-17-qpr2-aosp-source-code/photo-1.jpg" width="1600" height="1200" loading="lazy" alt="ภาพประกอบสถาปัตยกรรมโครงสร้างกระจกเรืองแสงสีเขียวแบ่งเป็นชั้นและการแตกแขนงกิ่งก้าน สื่อถึงการปล่อยซอร์สโค้ด Android 17 QPR2 ลงใน AOSP" /></div><figcaption>ภาพประกอบการปล่อยซอร์สโค้ดระบบปฏิบัติการ Android 17 QPR2 ลงในโครงการโอเพนซอร์ส AOSP <span class="news-fig__credit">(ภาพประกอบจาก DOJOJIN.TECH)</span></figcaption></figure>
+</div>
+
+<div class="news-stats">
+<div class="news-stat"><b>SDK 37.2</b>รุ่นซอร์สโค้ด Android 17 QPR2 ที่ปล่อยลง AOSP</div>
+<div class="news-stat"><b>มิ.ย. 2569</b>รอบปล่อยซอร์สโค้ดเต็มรูปแบบครั้งก่อนหน้า</div>
+<div class="news-stat"><b>ไตรมาส 2 ปี 2570</b>ช่วงเวลาที่คาดว่าจะปล่อยโค้ดใหญ่รอบถัดไปใน Android 18</div>
+</div>
+
+</section>
+
+<section class="section">
+
+## มีอะไรเปลี่ยนใน Android 17 QPR1 และ QPR2
+
+<div class="prose">
+
+การเปิดซอร์สโค้ดรอบนี้รวมการเปลี่ยนแปลงระดับระบบของทั้ง QPR1 (SDK 37.1) และ QPR2 (SDK 37.2) มาไว้ครบ ทั้งเครื่องมือสำหรับนักพัฒนาและฟีเจอร์ที่ผู้ใช้เห็นได้จริงบนมือถือ จอพับ และแท็บเล็ตครับ
+
+<table class="table-frame">
+<thead><tr><th>หมวด</th><th>สิ่งใหม่ที่เพิ่มเข้ามาใน QPR1 และ QPR2</th></tr></thead>
+<tbody>
+<tr><td><b>การจัดการหน่วยความจำ</b></td><td>เพิ่ม App Memory Budgets (<code>MemoryBudgetManager</code>) ให้แอปกำหนดเป้าหมายการใช้แรมเพื่อให้ระบบเคลียร์หน่วยความจำส่วนเกินแบบนุ่มนวลโดยไม่ปิดแอปทิ้ง</td></tr>
+<tr><td><b>วิดีโอลอย (PiP)</b></td><td>Picture-in-Picture (หน้าต่างวิดีโอขนาดเล็กลอยบนหน้าจอ) แสดงปุ่มควบคุมหลักและปุ่มกดโต้ตอบได้สูงสุด 2 ปุ่มโดยไม่ต้องแตะเปิดเมนูก่อน</td></tr>
+<tr><td><b>การติดตั้งแอปนอกสโตร์</b></td><td>Sideloading (การติดตั้งแอปจากไฟล์นอก Play Store) แสดงหน้าต่างขอสิทธิ์แบบป๊อปอัปทันที (Only this time / Always allow / Don't allow) ไม่ต้องเด้งไปหน้า Settings</td></tr>
+<tr><td><b>ป้องกันมิจฉาชีพ</b></td><td>จำกัดแอปไม่ให้สั่งรหัส USSD (รหัสคำสั่งสั้น ๆ เช่น <code>*21#</code>) เพื่อโอนสายอัตโนมัติ มีหน้าจอยืนยันเมื่อกดเอง และบล็อกการเปิด Developer options ระหว่างคุยสายกับเบอร์ที่ไม่รู้จัก</td></tr>
+<tr><td><b>ความเป็นส่วนตัวรูปภาพ</b></td><td>Photo Picker เพิ่มตัวเลือกให้ผู้ใช้กดตัดหรือแนบข้อมูลพิกัด GPS ใน EXIF (ข้อมูลเบื้องหลังที่ฝังในไฟล์รูปภาพ) เมื่อแอปขอข้อมูลพิกัดก่อนส่งให้แอปได้</td></tr>
+<tr><td><b>มัลติทาสกิ้งและระบบ</b></td><td>เพิ่มแถบจับหน้าต่างบนมือถือจอพับ ปุ่มขยาย Bubble ให้เต็มจอ ปรับความสว่าง Quick Settings ทับแอปได้ รวมถึงฟีเจอร์ส่งเสียงผ่าน LE Audio Auracast (ยังเป็นรุ่น Preview) และแชร์ไฟล์จาก Linux VM ในเครื่อง</td></tr>
+</tbody>
+</table>
+
+นอกจากนี้ Google ยังเตรียมความพร้อมสำหรับ Android รุ่นถัดไป (ซึ่งระบุว่าคือ Android 18) โดยมีแผนจะหยุดให้สิทธิ์เข้าถึงไฟล์ URI (ที่อยู่อ้างอิงไฟล์ภายในระบบ) แบบอัตโนมัติเมื่อแอปแชร์ไฟล์หรือเรียกถ่ายภาพ ใน Android 17 จึงมีเครื่องมืออย่าง `StrictMode` และตัวตรวจโค้ดให้นักพัฒนาทดสอบเตรียมรับมือล่วงหน้าครับ
+
+</div>
+
+</section>
+
+<section class="section">
+
+## ผลกระทบต่อผู้ผลิต ค่ายรอม และผู้ใช้ในไทย
+
+<div class="prose">
+
+ในประกาศของ Google ยังไม่ได้ระบุรายละเอียดหรือกำหนดการอัปเดตเฉพาะสำหรับประเทศไทยครับ ส่วนผลที่เกิดขึ้นแบ่งตามกลุ่มผู้ใช้และนักพัฒนาได้ตามนี้
+
+สำหรับผู้ใช้ **Google Pixel** ที่รองรับ (ตั้งแต่ Pixel 6a ถึงซีรีส์ Pixel 11 รวมถึง Pixel Fold และ Pixel Tablet) Google ระบุว่าอัปเดต Android 17 QPR2 ได้ตั้งแต่วันที่ 3 ธันวาคม 2569 (หลังผ่านช่วงทดสอบ Beta มาถึงรุ่น Beta 7.1 เมื่อ 16 ตุลาคม 2569) ส่วนนักพัฒนาใช้ภาพจำลองระบบ 64-bit บน Android Studio ทดสอบแอปได้ทันที
+
+ส่วน **OEM** (ผู้ผลิตอุปกรณ์แบรนด์ต่าง ๆ) และกลุ่ม **Custom ROM** (รอมปรับแต่งที่นักพัฒนาอิสระนำไปต่อยอด) การได้ซอร์สโค้ด QPR1 และ QPR2 ลง AOSP ช่วยให้นำฟีเจอร์และความปลอดภัยใหม่ ๆ ไปทำต่อได้โดยไม่ต้องรอฝั่ง Pixel อย่างเดียว โดย Android Authority ระบุว่าทีม GrapheneOS ที่เคยกล่าวหาว่า Google กั๊กฟีเจอร์และแพตช์ความปลอดภัยจากผู้ผลิตรายอื่นและโปรเจกต์ที่ต่อยอดจาก AOSP เมื่อเดือนกันยายน ได้พอร์ตระบบขึ้น Android 17 QPR2 สำเร็จแล้ว แม้ยังต้องอาศัยการแกะการทำงานไดรเวอร์ของ Pixel บางส่วนช่วยก็ตาม
+
+ผมว่าการลดรอบปล่อยซอร์สโค้ดเหลือปีละ 2 ครั้งช่วยให้ Google คุมเสถียรภาพของโค้ดหลักได้ง่ายขึ้น แต่ก็ทำให้ค่ายรอมอิสระและนักพัฒนาต้องรอจังหวะนานขึ้นกว่าจะได้ฟีเจอร์ใหม่ไปต่อยอดครับ
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- Android Developers' Blog (3 ธ.ค. 2569): [Android 17 QPR2 is live in AOSP](https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp)
+- Android Developers (3 ธ.ค. 2569): [Android 17 QPR2 Release notes](https://developer.android.com/about/versions/17/qpr2/release-notes)
+- Android Open Source Project (1 ธ.ค. 2569): [Contributor license agreements and headers](https://source.android.com/docs/setup/start/licenses)
+- Android Authority (4 ธ.ค. 2569): [Google releases Android 17 QPR2 source code, unlocking months of updates for custom ROMs](https://www.androidauthority.com/android-17-qpr2-aosp-source-code-3742851/)
+- Android Authority (6 ม.ค. 2569): [Google will now only release Android source code twice a year](https://www.androidauthority.com/aosp-source-code-schedule-3630018/)
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech
+- ภาพในเนื้อข่าว: ภาพประกอบจาก DOJOJIN.TECH
+
+</div>
+
+</section>
