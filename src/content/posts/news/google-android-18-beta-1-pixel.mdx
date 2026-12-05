@@ -1,0 +1,116 @@
+---
+title: "Google ปล่อย Android 18 Beta 1 ให้ทดสอบบน Pixel 7 ขึ้นไป — ปรับรอบอัปเดตทุก 2 สัปดาห์"
+topic: software
+type: news
+tags: [google, android, pixel]
+date: 2026-12-05T23:35:00+07:00
+section: tech
+sourceName: "Android Developers' Blog, Android Developers, 9to5Google และ Android Authority"
+sourceUrl: "https://developer.android.com/blog/posts/the-first-beta-of-android-18"
+description: "Google ปล่อย Android 18 Beta 1 (API level 38) บน Pixel 7 ขึ้นไป 22 รุ่น ปรับรอบอัปเดตเป็นทุก 2 สัปดาห์ ตั้งเป้า Platform Stability กุมภาพันธ์ 2570 เน้นระบบจัดการแรมเบื้องหลังและ API นักพัฒนา"
+kicker: "ข่าวเทคโนโลยี · ระบบปฏิบัติการ"
+lead: "Google ปล่อย Android 18 Beta 1 ออกมาให้ทดสอบเร็วกว่าปีก่อนครับ รอบนี้เน้นการปรับปรุงฝั่งนักพัฒนาและระบบจัดการหน่วยความจำเบื้องหลังเป็นหลัก และเปลี่ยนรอบอัปเดต Beta เป็นทุก 2 สัปดาห์ครับ"
+meta: "เรียบเรียงจาก Android Developers' Blog, Android Developers, 9to5Google และ Android Authority (4 ธ.ค. 2569) · ข้อมูล ณ 5 ธันวาคม 2569"
+cover: "/media/posts/news/google-android-18-beta-1-pixel/cover.jpg"
+coverAlt: "ปกข่าว Google ปล่อย Android 18 Beta 1 เริ่มทดสอบแล้วบน Pixel 7 ขึ้นไป เน้นอัปเดตฝั่งนักพัฒนา อัปเดตทุก 2 สัปดาห์"
+---
+
+<section class="section">
+
+## เกิดอะไรขึ้น
+
+<div class="split">
+<div class="prose">
+
+วันที่ 4 ธันวาคม 2569 ตามเวลาสหรัฐฯ **Matthew McCullough** รองประธานฝ่ายบริหารผลิตภัณฑ์ของ Android Developer ประกาศปล่อย **Android 18 Beta 1** หรือ API level 38 (ชุดคำสั่งสำหรับนักพัฒนา) ออกมาแล้วครับ ถือว่าเร็วกว่า Android 17 Beta 1 ที่เริ่มปล่อยในเดือนกุมภาพันธ์ 2569
+
+Google ระบุว่ารอบนี้วางแผนปล่อยอัปเดตผ่าน OTA (การอัปเดตผ่านอินเทอร์เน็ตบนเครื่อง) ราวทุก 2 สัปดาห์ โดยปล่อยคู่ขนานไปกับช่วงท้ายของโครงการ Android 17 QPR3 (อัปเดตรายไตรมาสรอบที่ 3 ของ Android 17) Beta ครับ
+
+สำหรับกำหนดการ Google ตั้งเป้าให้ถึงระยะ **Platform Stability** (API และพฤติกรรมระดับแอปนิ่งขั้นสุดท้าย) ในเดือนกุมภาพันธ์ 2570 และวางแผนปล่อยอัปเดตเป็นรุ่นรายไตรมาส โดยรุ่นไตรมาส 2 (Q2) ที่กำลังจะมาถึงจะเป็นรุ่นเดียวที่มีการเปลี่ยนแปลงพฤติกรรมที่อาจกระทบแอปเดิม
+
+<div class="news-stats">
+<div class="news-stat"><b>ทุก 2 สัปดาห์</b>รอบปล่อยอัปเดต Beta ของ Android 18 ตามที่ Google แจ้ง</div>
+<div class="news-stat"><b>ก.พ. 2570</b>เป้าหมาย Platform Stability ที่ API และพฤติกรรมแอปจะนิ่ง</div>
+<div class="news-stat"><b>22 รุ่น</b>Pixel 7 ขึ้นไปที่รองรับใน Beta 1 (ไม่รวม Pixel 6a)</div>
+</div>
+
+</div>
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/google-android-18-beta-1-pixel/photo-1.jpg" width="1536" height="1024" loading="lazy" alt="ภาพประกอบสถาปัตยกรรมโมดูลกระจกสีเขียวและน้ำเงินเข้มเรียงเป็นชั้น สื่อถึงโครงสร้างระบบปฏิบัติการและการจัดการหน่วยความจำใน Android 18" /></div><figcaption>ภาพประกอบสถาปัตยกรรมระบบและการจัดการหน่วยความจำ <span class="news-fig__credit">(ภาพประกอบจาก DOJOJIN.TECH)</span></figcaption></figure>
+</div>
+
+</section>
+
+<section class="section">
+
+## มีอะไรใหม่ใน Android 18 Beta 1
+
+<div class="prose">
+
+Android 18 เป็นรุ่นหลักประจำปีที่มีทั้งการเปลี่ยนแปลงพฤติกรรมแอปและอัปเดต NDK (ชุดเครื่องมือพัฒนาโค้ดระดับเนทีฟ) ไฮไลต์ที่ Google เปิดตัวใน Beta 1 มีดังนี้ครับ
+
+- **จัดการหน่วยความจำเบื้องหลังและ ART:** Google ทยอยเปิดใช้ขีดจำกัดหน่วยความจำแบบ soft limit ต่อโพรเซสสำหรับบริการเบื้องหลังที่ไม่มีหน้าจอแสดงอยู่ (เช่น `dataSync`, `mediaPlayback`, `location`) ถ้าเกินเกณฑ์ ระบบจะยังไม่สั่งปิดแอปทันที แต่ให้เคอร์เนลย้ายหน้าไฟล์ที่ไม่ได้ใช้ออกจาก RAM และบีบอัดข้อมูลพักลง zRAM แทน ส่วนแอปที่มีหน้าจอแสดงอยู่ รวมถึงโหมดแบ่งหน้าจอ, Picture-in-Picture และบริการกล้อง ไมโครโฟน หรือโทรศัพท์จะได้รับการยกเว้น นอกจากนี้ ART (Android Runtime ตัวรันแอปของระบบ) ยังเปิดใช้การเก็บขยะหน่วยความจำแบบอิงเวลาเป็นค่าเริ่มต้นด้วย
+- **ความเข้ากันได้และความปลอดภัย:** Android 18 เปลี่ยน `MessageQueue` เป็นแบบไม่ล็อก (lock-free) กับทุกแอป ART บังคับใช้ข้อจำกัดคลาสแบบ `sealed` ของ OpenJDK 17 ตอนโหลดคลาส แอปที่ตั้งเป้า API 38 ขึ้นไปจะซิงโครไนซ์บน value-based classes ไม่ได้แล้ว ด้านความปลอดภัย ตัวถอดรหัสภาพ PNG ใน Skia เปลี่ยนจาก C++ libpng มาใช้ Rust เพื่อลดความเสี่ยงช่องโหว่หน่วยความจำ นอกจากนี้ยังเตรียมจำกัดสิทธิ์เข้าถึง URI อัตโนมัติเมื่อแอปผู้ส่งตั้งเป้า API 38 ขึ้นไป (ยังไม่ได้บังคับใช้ใน Beta 1)
+- **Photo Picker และระบบอื่น ๆ:** ในหน้าเลือกรูป (Photo Picker) เพิ่มเมนู "Use supported format" (ใช้รูปแบบที่รองรับ) เพื่อแปลงภาพ HEIF/HEIC เป็น JPEG ชั่วคราวโดยคงข้อมูล EXIF หลัก ๆ ไว้ ปรับแต่งแถบนำทางและปุ่มกล้องใน Embedded Photo Picker ได้มากขึ้น รวมถึงเปิดระบบติดตั้ง PWA (Progressive Web App เว็บแอปที่ติดตั้งคล้ายแอปบนเครื่อง) เป็นค่าเริ่มต้น
+
+ฝั่งสื่ออย่าง Android Authority ที่แกะตรวจ build DP21.261120.006 (รหัสพัฒนาภายใน "daifuku" หรือขนมไดฟูกุของญี่ปุ่น) พบฟีเจอร์ที่กำลังซุ่มพัฒนาและยังไม่เปิดใช้จริงด้วย เช่น หน้าตั้งค่า Private DNS แยกเต็มหน้าจอ, ปุ่ม "Add new" (เพิ่มใหม่) สำหรับทางลัดหน้าจอล็อก และจุดแจ้งเตือนบนไอคอนแอปแบบแสดงตัวเลขครับ
+
+<div class="table-frame">
+
+| หมวด | รายละเอียดใน Android 18 Beta 1 |
+| --- | --- |
+| **สถานะรุ่น** | Beta 1 (build DP21.261120.006 บนหน้า OTA; บล็อกระบุ DP21.261120.004) |
+| **อุปกรณ์ที่รองรับ** | Pixel 7, 8, 9, 10, 11, Pixel Tablet และ Pixel Fold รวม 22 รุ่น (ไม่รองรับ Pixel 6a) |
+| **ปัญหาที่พบแล้ว** | คอมไพล์กับ build tools 38.0.0 rc1 ไม่ผ่าน ต้องใช้ 37.0.2 แทน<br />แอป Microsoft Teams ค้างหลังกด "Get started" (เริ่มต้นใช้งาน) |
+
+</div>
+
+ผมว่า Beta 1 รอบนี้เหมาะกับคนที่อยากทดสอบระบบบนเครื่องสำรองมากกว่าใช้เป็นเครื่องหลักครับ เพราะยังมีบั๊กที่ทำให้หน้าต้อนรับของแอปทำงานอย่าง Microsoft Teams ค้างอยู่ด้วย
+
+</div>
+
+</section>
+
+<section class="section">
+
+## ผู้ใช้และนักพัฒนาในไทยควรทำอย่างไร
+
+<div class="prose">
+
+ในประกาศและแหล่งข้อมูลชุดนี้ไม่ได้ระบุรายละเอียดเฉพาะสำหรับประเทศไทยครับ สำหรับผู้ที่มีเครื่อง Pixel 7 ขึ้นไปที่รองรับ (22 รุ่น) Google ระบุว่าสามารถลงทะเบียนเข้าร่วมโครงการ Android Beta เพื่อรับ Android 18 Beta 1 และอัปเดต Beta ผ่าน OTA ได้ทันที ส่วน Pixel 6a ไม่ได้ไปต่อในรุ่นนี้ครับ
+
+ส่วนนักพัฒนาที่ไม่มีเครื่อง Pixel สามารถทดสอบผ่าน Android Emulator แบบ 64-bit ใน Android Studio รุ่นทดสอบ (Stingray) ได้เลย แต่ก่อนถึงระยะ Platform Stability ในเดือนกุมภาพันธ์ 2570 ทาง Google Play จะยังไม่เปิดให้ส่งแอปที่ตั้งเป้า API 38 ขึ้นสโตร์นะครับ
+
+**ข้อควรระวังสำหรับคนที่ใช้ Android 17 QPR3 Beta อยู่:** ถ้าต้องการรออัปเดตเป็น Android 17 QPR3 ตัวเสถียรโดยไม่ล้างข้อมูลเครื่อง **ห้ามติดตั้ง Android 18 Beta 1** ครับ ให้เข้าไปกดออกจากโครงการที่ google.com/android/beta แล้วข้ามอัปเดตดาวน์เกรดไป จากนั้นรอรับตัวเสถียรของ QPR3 แทน
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- Android Developers' Blog (4 ธ.ค. 2569): <a href="https://developer.android.com/blog/posts/the-first-beta-of-android-18" rel="noopener">The first beta of Android 18</a>
+- Android Developers (อัปเดต 4 ธ.ค. 2569): <a href="https://developer.android.com/about/versions/18/overview" rel="noopener">Android Beta for developers</a>
+- Android Developers (อัปเดต 4 ธ.ค. 2569, build ออก 3 ธ.ค. 2569): <a href="https://developer.android.com/about/versions/18/download-ota" rel="noopener">OTA images for Google Pixel</a>
+- 9to5Google (4 ธ.ค. 2569): <a href="https://9to5google.com/2026/12/04/android-18-beta-1-pixel/" rel="noopener">Google rolling out Android 18 Beta 1 for Pixel</a>
+- Android Authority (4 ธ.ค. 2569): <a href="https://www.androidauthority.com/android-18-beta-1-3743142/" rel="noopener">Android 18 Beta 1 makes a surprise early debut for Pixel phones, and here's what's new</a>
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech (โลโก้หุ่น Android: Google, CC BY 3.0)
+- ภาพในเนื้อข่าว: ภาพประกอบจาก DOJOJIN.TECH
+
+</div>
+
+</section>
