@@ -1,0 +1,128 @@
+---
+title: "Google เปิดตัว MedGemma 2 โมเดลแบบเปิดน้ำหนักสำหรับงานสุขภาพ รุ่น E4B รันออฟไลน์ได้"
+topic: infra-ai
+type: news
+tags: [google, ai, health]
+date: 2026-12-05T23:25:00+07:00
+section: tech
+sourceName: "Google Blog, Google Research Blog, Google Health AI Developer Foundations, Hugging Face และ Ollama"
+sourceUrl: "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+description: "Google เปิดตัว MedGemma 2 โมเดล AI แบบเปิดน้ำหนักต่อยอดจาก Gemma 4 มีทั้งรุ่น 26B MoE สำหรับเซิร์ฟเวอร์และรุ่น E4B สำหรับรันออฟไลน์บนมือถือ พร้อมความสามารถเรียกใช้เครื่องมือและอ้างอิงเอกสารแพทย์"
+kicker: "ข่าวเทคโนโลยี · AI การแพทย์"
+lead: "Google เปิดตัว MedGemma 2 โมเดล AI แบบเปิดน้ำหนักสำหรับนักพัฒนาสายสุขภาพครับ รอบนี้ขยับจากการตอบคำถามทั่วไปมาเป็นการเรียกใช้เครื่องมือ (tool calling) และการอ้างอิงเอกสารแพทย์ มีให้เลือกทั้งรุ่น 26B MoE สำหรับเซิร์ฟเวอร์โรงพยาบาล และรุ่น E4B ที่รันออฟไลน์บนมือถือได้ แต่ Google ระบุชัดว่าไม่ใช่เครื่องมือวินิจฉัยโรคโดยตรงและต้องผ่านการตรวจสอบทางคลินิกก่อนครับ"
+meta: "เรียบเรียงจากประกาศทางการของ Google Blog, Google Research Blog, เอกสารนักพัฒนา Google Health AI, Hugging Face และ Ollama (เผยแพร่ 3 ธ.ค. 2569) · ข้อมูล ณ 5 ธันวาคม 2569"
+cover: "/media/posts/news/google-medgemma-2-open-health-ai-model/cover.jpg"
+coverAlt: "ปกข่าว Google เปิดตัว MedGemma 2 โมเดล AI เปิดน้ำหนักงานแพทย์ มีรุ่น 26B MoE และ E4B รันออฟไลน์ได้"
+---
+
+<section class="section">
+
+## เกิดอะไรขึ้น
+
+<div class="split">
+<div class="prose">
+
+วันที่ 3 ธันวาคม 2569 **Google** ประกาศปล่อย **MedGemma 2** บน [Google Blog](https://blog.google/innovation-and-ai/technology/health/medgemma-2/) และ [Google Research Blog](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers) ครับ โดยเป็นโมเดลแบบเปิดน้ำหนัก (open-weight — เปิดให้ดาวน์โหลดไฟล์น้ำหนักโมเดลไปรันบนเครื่องตัวเองได้) ที่พัฒนาต่อยอดจากสถาปัตยกรรม **Gemma 4**
+
+Google ระบุว่าตระกูล MedGemma ที่เปิดตัวครั้งแรกเมื่อปี 2568 มียอดดาวน์โหลดรวมกว่า 10 ล้านครั้ง และมีโมเดลต่อยอดมากกว่า 1,000 ตัว (ข้อมูลจาก Google Blog) ส่วน Google Research Blog ระบุเพิ่มเติมว่ามีผู้ใช้เฉพาะรายกว่า 60,000 รายครับ
+
+จุดเปลี่ยนสำคัญของ MedGemma 2 คือออกแบบมาให้เป็นฐานของระบบผู้ช่วยงานแพทย์ในขั้นตอนการทำงานจริง ไม่ใช่แค่ถาม-ตอบจากภาพหรือข้อความแบบรุ่น 1 และ 1.5 ครับ
+
+</div>
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/google-medgemma-2-open-health-ai-model/photo-1.jpg" width="1600" height="900" loading="lazy" alt="ภาพประกอบชั้นกระจกโปร่งแสงแสดงข้อมูลทางการแพทย์หลายรูปแบบเชื่อมต่อสู่โครงข่ายประมวลผลตรงกลาง สื่อถึงโมเดล AI ด้านสุขภาพ" /></div><figcaption>ภาพประกอบการทำงานกับข้อมูลทางการแพทย์หลายรูปแบบ <span class="news-fig__credit">(ภาพประกอบจาก DOJOJIN.TECH)</span></figcaption></figure>
+</div>
+
+</section>
+
+<section class="section">
+
+## ทำอะไรได้บ้าง และมีรุ่นไหนให้เลือก
+
+<div class="prose">
+
+Google Research ระบุว่า MedGemma 2 เพิ่มความสามารถเรียกใช้เครื่องมือในตัว (native tool calling) และยึดคำตอบกับแหล่งอ้างอิง (grounding) ใน 3 งานหลักครับ
+
+- **ค้นข้อมูลผู้ป่วยจากระบบ**: สร้างคำสั่ง SQL และ **FHIR** (Fast Healthcare Interoperability Resources — มาตรฐานกลางสำหรับแลกเปลี่ยนข้อมูลเวชระเบียน) เพื่อดึงประวัติจากระบบ **EHR** (ระบบเวชระเบียนอิเล็กทรอนิกส์)
+- **คำนวณสูตรทางคลินิก**: เขียนโค้ด Python ให้นักพัฒนานำไปรันใน **sandbox** (สภาพแวดล้อมจำลองที่แยกส่วนเพื่อความปลอดภัย) เพื่อคำนวณคะแนนความเสี่ยงตามเกณฑ์แพทย์
+- **อ้างอิงแนวทางการรักษา**: ค้นงานวิจัยอย่าง PubMed หรือคู่มือของโรงพยาบาล พร้อมระบุข้อความต้นทางให้แพทย์ตรวจย้อนกลับได้
+
+ฝั่งโมเดลรองรับอินพุตทั้งข้อความและภาพ (Multimodal) ส่วนรุ่น E4B รองรับเสียงเพิ่มเข้ามาด้วยครับ โดยแบ่งสเปกและฮาร์ดแวร์ที่ [หน้าคู่มือนักพัฒนา Google](https://developers.google.com/health-ai-developer-foundations/medgemma/get-started) และ [Hugging Face](https://huggingface.co/google/medgemma-2-26B-A4B-it) แนะนำไว้ดังนี้
+
+<div class="table-frame">
+
+| รุ่นย่อย | จุดเด่น / ความละเอียดตัวเลข | หน่วยความจำขณะรัน | ฮาร์ดแวร์ที่แนะนำ | หน้าต่างบริบท |
+| --- | --- | --- | --- | --- |
+| **MedGemma 2 26B MoE (A4B)** | **MoE** (Mixture-of-Experts — เปิดใช้งานจริง 4B ต่อโทเค็น) · 16-bit | ราว 58 GB | GPU 80 GB+ (เช่น A100, H100) สำหรับเซิร์ฟเวอร์โรงพยาบาล | สูงสุด 256K โทเค็น (ทดสอบรองรับที่ 128K) |
+| **MedGemma 2 E4B** | รุ่นขนาดเล็ก 16-bit สำหรับงานเดสก์ท็อป | ราว 18 GB | GPU 24 GB+ (เช่น RTX 4090, L4) หรือ MacBook Pro 24 GB+ | 128K โทเค็น |
+| **MedGemma 2 E4B (LiteRT-LM)** | รุ่นบีบอัด 4/8-bit (`.litertlm`) รันออฟไลน์บนเครื่อง | ราว 4–5 GB | อุปกรณ์แรม 12 GB+ (Android, iOS, เดสก์ท็อป) | 128K โทเค็น |
+
+</div>
+
+Google เผยตัวเลขวัดผลเทียบกับ Gemma 4 บนชุดทดสอบสาธารณะว่า รุ่น 26B MoE ทำคะแนนบน MedAgentBench ดีขึ้นสัมพัทธ์ 6% และ AgentEHR ดีขึ้นสัมพัทธ์ 31% ส่วนรุ่น E4B ทำคะแนนบนชุดทดสอบคำนวณทางคลินิก MedCalc-Bench-Verified ดีขึ้นสัมพัทธ์ 56% ครับ
+
+</div>
+
+</section>
+
+<section class="section">
+
+## เงื่อนไขการใช้งาน และข้อจำกัดทางคลินิก
+
+<div class="prose">
+
+นักพัฒนาสามารถเข้าถึง MedGemma 2 ได้ผ่าน Hugging Face, [Ollama](https://ollama.com/library/medgemma2), llama.cpp, Unsloth, MLX และ Model Garden บน Google Cloud โดยตัวโมเดลอยู่ภายใต้ข้อกำหนด **Health AI Developer Foundations (HAI-DEF) Terms of Use** และนโยบายการใช้งานต้องห้าม ส่วนโค้ดตัวอย่างใน HAI-DEF Cookbook ใช้สัญญาอนุญาต Apache 2.0 ครับ
+
+<div class="news-card">
+
+**ข้อจำกัดสำคัญจาก Google**: เอกสารประกอบโมเดลระบุว่า MedGemma 2 เป็นเพียงจุดตั้งต้นสำหรับนักพัฒนา และไม่ได้ออกแบบมาเพื่อนำไปใช้วินิจฉัยโรค ตัดสินใจดูแลผู้ป่วย แนะนำการรักษา หรือใช้คำนวณทางคลินิกโดยตรง ผลลัพธ์จากโมเดลถือเป็นข้อมูลเบื้องต้นที่ต้องผ่านการตรวจสอบอิสระ เทียบเคียงทางคลินิก และกำกับดูแลโดยบุคลากรทางการแพทย์ทุกครั้ง
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+## กระทบคนไทยแค่ไหน และต้องทำอะไร
+
+<div class="prose">
+
+ในประกาศและเอกสารทางการของ Google รอบนี้ยังไม่มีรายละเอียดเรื่องการใช้งานในไทยหรือการรองรับภาษาไทยโดยเฉพาะครับ ตัวอย่างการใช้งานจริงของ MedGemma รุ่นก่อนหน้าในประกาศจะอยู่ที่อินเดีย (สถาบัน All India Institute of Medical Sciences หรือ AIIMS ในนิวเดลีกำลังปรับ MedGemma และโมเดลเปิดอื่น ๆ เพื่อใช้คัดกรองผู้ป่วยนอกและโรคผิวหนัง) แทนซาเนีย ยูกันดา และเคนยา
+
+ผมว่าสำหรับโรงพยาบาลหรือนักพัฒนาซอฟต์แวร์การแพทย์ในไทย จุดที่น่าสนใจคือการรันโมเดลแบบออฟไลน์บนเซิร์ฟเวอร์ในองค์กรหรือใน Virtual Private Cloud (คลาวด์ส่วนตัวเสมือน) เพื่อเก็บข้อมูลเวชระเบียนผู้ป่วยไว้ในระบบตัวเอง ไม่ต้องส่งออกนอกประเทศครับ
+
+นอกจากนี้ เอกสารโมเดลบน Hugging Face ยังระบุข้อจำกัดว่าทีมประเมินผลด้วยคำสั่งภาษาอังกฤษเป็นหลัก และนักพัฒนามีหน้าที่ปฏิบัติตามกฎหมายความเป็นส่วนตัวที่เกี่ยวข้องเองครับ ผมว่าทีมพัฒนาในไทยที่สนใจนำไปต่อยอดจึงต้องทดสอบกับบริบทภาษาไทยและแนวทางเวชปฏิบัติของแต่ละโรงพยาบาลเพิ่มเติมครับ
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- Google Blog (3 ธ.ค. 2569): <a href="https://blog.google/innovation-and-ai/technology/health/medgemma-2/" rel="noopener">Introducing MedGemma 2: our most advanced open model for healthcare</a>
+- Google Research Blog (3 ธ.ค. 2569): <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers" rel="noopener">Introducing MedGemma 2: Our most capable open model for health AI developers</a>
+- Google Health AI Developer Foundations: <a href="https://developers.google.com/health-ai-developer-foundations/medgemma/get-started" rel="noopener">Get started with MedGemma 2</a>
+- Hugging Face: <a href="https://huggingface.co/google/medgemma-2-26B-A4B-it" rel="noopener">google/medgemma-2-26B-A4B-it</a>
+- Ollama: <a href="https://ollama.com/library/medgemma2" rel="noopener">medgemma2</a>
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech
+- ภาพในเนื้อข่าว: ภาพประกอบจาก DOJOJIN.TECH
+
+</div>
+
+</section>
