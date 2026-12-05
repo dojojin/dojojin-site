@@ -25,3 +25,5 @@ byd-france-plant-140000-three-shifts | เจ้าของเลือกจ�
 openai-people-remain-in-control-safety-standards | เจ้าของเลือกจากสรุป 1 ธ.ค. 2569 รอบ 08:20 ข้อ 13: ต้นทางคือบทความของ OpenAI เอง (openai.com/index) สคริปต์ไม่นับเป็นหน้าทางการ ยังไม่มีสื่ออื่นรายงานเพิ่ม
 galaxy-s27-pro-ultra-privacy-display-rumor | เจ้าของเลือกจากสรุป 4 ธ.ค. 2569 รอบเช้า ข้อ 6: ต้นทางเดียว Lanzuk (yeux1122 on Naver Blog)
 openai-how-we-measure-alignment | เจ้าของเลือกจากสรุป 4 ธ.ค. 2569 รอบเช้า ข้อ 13: ต้นทางคือบทความของ OpenAI เอง (openai.com/index) สคริปต์ไม่นับเป็นหน้าทางการ ยังไม่มีสื่ออื่นรายงานเพิ่ม
+disney-plus-app-iphone-duo-support | เจ้าของเลือกจากสรุป 5 ธ.ค. 2569 รอบเช้า ข้อ 5: SINGLE ORIGIN MacRumors (App Store US/TH มีข้อมูลปล่อย v5.23.0 แต่ไม่ระบุ iPhone Duo ในบันทึกเวอร์ชัน)
+galaxy-a18-5g-three-colors-rumor | SINGLE ORIGIN: SamMobile (เจ้าของเลือกจากสรุป 5 ธ.ค. 2569 รอบเช้า ข้อ 6)

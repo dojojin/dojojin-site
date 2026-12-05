@@ -99,6 +99,7 @@ def check(slug, offline):
         F += product_photo(slug, body)
     if new or upd:
         F += stiff_phrases(main) + confirmed_by(slug, main)
+        F += backtick_prose(main) + relative_dates(get("title") + "\n" + get("lead") + "\n" + main) + claude_check(slug)
     elif "ยืนยัน" in main:
         W.append('มีคำว่า "ยืนยัน": ใครยืนยัน? คำแถลงของบริษัทเองหรือสื่อที่เล่าต่อกัน ไม่นับเป็นการยืนยัน')
     return F, W
@@ -125,6 +126,51 @@ def stiff_phrases(text):
         return []
     return [f"สำนวนเอกสาร {len(hits)} จุด (ไม่เกิน 2): " + ", ".join(dict.fromkeys(hits))
             + ' เขียนแบบพูด เช่น "A คือ… ส่วน B คือ…" แทน "ต้องแยก A ออกจาก B", "ยังไม่ใช่…ครับ" แทน "ไม่ควรถือว่า…" (editorial-standard 4.1 ข้อ 21)']
+
+
+# 4.1 ข้อ 27 (6 Dec 2026): backticks render as code. Only file names, paths, commands and flags may use them;
+# English quotes, menu names, product/build names and plain terms ("SoC", "API level 38") are written as normal text.
+CODEISH = re.compile(r"^[\w.\-/:=@+~]+$")
+# code identifiers: dataSync, MessageQueue, location (API names); "SoC" or "zRAM" are plain terms, not code
+IDENT = re.compile(r"^(?:[a-z]+(?:[A-Z][a-z]+)*|(?:[A-Z][a-z]+){2,})$")
+
+
+def backtick_prose(text):
+    bad = [m.group(1) for m in re.finditer(r"`([^`\n]+)`", text)
+           if not (CODEISH.match(m.group(1)) and (re.search(r"[./_=:]|^-", m.group(1)) or IDENT.match(m.group(1))))]
+    if not bad:
+        return []
+    return [f"backtick {len(bad)} จุด: " + ", ".join(f"`{b[:40]}`" for b in bad[:6])
+            + ' — คำพูดภาษาอังกฤษใช้ "…" ธรรมดา ชื่อเมนู ชื่อรุ่น ศัพท์ทั่วไปไม่ต้องคร่อม backtick ใช้ได้เฉพาะชื่อไฟล์ พาธ คำสั่ง (editorial-standard 4.1 ข้อ 27)']
+
+
+# 4.1 ข้อ 28 (6 Dec 2026): relative dates go stale the day after publishing; give the real date right after them.
+RELDATE = re.compile(r"เดือนหน้า|สัปดาห์หน้า|อาทิตย์หน้า|ปีหน้า|เดือนที่แล้ว|สัปดาห์ที่แล้ว|ปีที่แล้ว|เมื่อวานนี้|เมื่อวาน|พรุ่งนี้|วันนี้")
+MONTH = r"(ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.|มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม|25\d\d)"
+
+
+def relative_dates(text):
+    bad = [m.group(0) for m in RELDATE.finditer(text) if not re.search(MONTH, text[m.end():m.end() + 45])]
+    if not bad:
+        return []
+    return [f"วันที่แบบนับจากวันนี้ {len(bad)} จุด: " + ", ".join(dict.fromkeys(bad))
+            + ' — เขียนวันจริง เช่น "มกราคม 2570" หรือ "เดือนหน้า (มกราคม 2570)" (editorial-standard 4.1 ข้อ 28)']
+
+
+def claude_check(slug):
+    """4.1 ข้อ 30 (6 Dec 2026): every finding in review-claude-check.md needs an answer under "## การแก้"."""
+    f = ROOT / "_sources/posts/news" / slug / "review-claude-check.md"
+    if not f.exists():
+        return []
+    t = f.read_text(encoding="utf-8")
+    head, _, ans = t.partition("\n## การแก้")
+    n = len(re.findall(r"^\s*\d+\.\s", head, re.M))
+    got = len(re.findall(r"^\s*\d+\.\s.*?(แก้แล้ว|ไม่แก้|แก้บางส่วน)", ans, re.M))
+    if not _ and n:
+        return [f"review-claude-check.md มี {n} ข้อ แต่ยังไม่มีหัวข้อ \"## การแก้\" ตอบทีละข้อ (แก้แล้ว / ไม่แก้ + เหตุผล)"]
+    if got < n:
+        return [f"review-claude-check.md ตอบไว้ {got} จาก {n} ข้อ ทุกข้อต้องขึ้นต้นด้วยเลขข้อ และมีคำว่า แก้แล้ว / แก้บางส่วน / ไม่แก้ + เหตุผล"]
+    return []
 
 
 def confirmed_by(slug, text):
