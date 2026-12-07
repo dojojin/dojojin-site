@@ -1,0 +1,116 @@
+---
+title: "Apex Neural Rendering (ANR) ระบบสร้างเฟรมทางเลือกแทน NVIDIA DLSS รุ่นเบตา เปิดให้ลองข้ามค่ายการ์ดจอแล้ว"
+topic: infra-ai
+type: news
+tags: [nvidia, ai, gpu, gaming]
+date: 2026-12-07T13:05:00+07:00
+section: tech
+sourceName: "Apex Compute, Engadget และ Wccftech"
+sourceUrl: "https://www.engadget.com/2334455/nvidia-dlss-open-source-alternative-apex-compute/"
+description: "Apex Compute ปล่อยเบตา ANR FG ระบบสร้างเฟรมแทรกทางเลือกแทน NVIDIA DLSS รองรับการ์ดจอ NVIDIA, AMD, Intel และ Apple silicon แต่ซอร์สโค้ดหลักและฟีเจอร์อัปสเกลยังไม่ออก"
+kicker: "ข่าวเทคโนโลยี · การ์ดจอ & AI"
+lead: "Apex Compute เปิดให้ดาวน์โหลดเบตาของ Apex Neural Rendering หรือ ANR ระบบสร้างเฟรมแทรกที่ตั้งใจมาท้าชน NVIDIA DLSS โดยใช้งานข้ามค่ายการ์ดจอทั้ง NVIDIA, AMD และ Intel ได้ครับ แต่ตอนนี้เปิดให้ลองเฉพาะส่วนสร้างเฟรมในสถานะเบตา ส่วนระบบอัปสเกลและซอร์สโค้ดหลักยังไม่ออก"
+meta: "เรียบเรียงจากหน้าทางการและ GitHub ของ Apex Compute, Engadget (7 ธ.ค. 2569) และ Wccftech (25 พ.ย. 2569) · ข้อมูล ณ 7 ธันวาคม 2569"
+cover: "/media/posts/news/apex-compute-open-source-nvidia-dlss-alternative/cover.jpg"
+coverAlt: "ปกข่าว Apex Neural Rendering ท้าชน DLSS สร้างเฟรมข้ามค่ายการ์ดจอ เบตาเปิดให้ลองแล้ว แต่ซอร์สโค้ดหลักยังไม่ปล่อย"
+---
+
+<section class="section">
+
+## เกิดอะไรขึ้น
+
+<div class="split">
+
+<div class="prose">
+
+วันที่ 7 ธันวาคม 2569 Engadget รายงานเรื่องโครงการ Apex Neural Rendering หรือ ANR ของบริษัทขนาดเล็กชื่อ Apex Compute ครับ Digital Foundry (ตามที่ Wccftech สรุป) บอกว่าเป็นซอฟต์แวร์เบตาที่ทำโดยคนคนเดียว Apex Compute ตั้งเป้าทำชุดซอฟต์แวร์ท้าชน NVIDIA DLSS ครบ 3 ส่วน ได้แก่ ANR FG สำหรับ Frame Generation (การสร้างเฟรมแทรกด้วย AI), ANR SR สำหรับ Super Resolution (การอัปสเกลภาพ) และ ANR RR สำหรับ Ray Reconstruction (การลดสัญญาณรบกวนของแสงเงา Ray Tracing)
+
+ฝั่งบริษัทปล่อยตัวติดตั้ง ANR FG รุ่นล่าสุด FG-V.B20 ออกมาแล้วบน GitHub เมื่อวันที่ 19 พฤศจิกายน 2569 ระบบนี้ทำงานผ่านตัวกลางชื่อ OptiScaler เพื่อสวมรอยเข้าไปในเกม DirectX 12 หรือ Vulkan ที่รองรับ DLSS Frame Generation อยู่แล้ว จึงช่วยให้การ์ดจอค่ายอื่นหรือรุ่นเก่าที่ NVIDIA ไม่รองรับเปิดฟีเจอร์สร้างเฟรมได้
+
+จุดที่ต้องดูให้ชัดคือเรื่องโอเพนซอร์สครับ แม้ Engadget และ Wccftech จะเรียก ANR ว่าเป็นทางเลือกแบบโอเพนซอร์ส แต่เมื่อดูใน GitHub ของ Apex Compute เอง ยังไม่มีไฟล์สัญญาอนุญาต (LICENSE)
+
+สิ่งที่ Apex Compute เปิดซอร์สไว้ในคลังตอนนี้คือเครื่องมือบันทึกและเทียบเฟรมชื่อ nr-record ครับ ส่วน OptiScaler ที่แถมมาด้วยเป็นโปรแกรมของนักพัฒนาอื่นที่ใช้สัญญาอนุญาต GPL-3.0 จึงมีซอร์สโค้ดแนบมาใน release ตามเงื่อนไขของไลเซนส์นั้น
+
+</div>
+
+<figure class="news-fig news-fig--zoom">
+  <img src="/media/posts/news/apex-compute-open-source-nvidia-dlss-alternative/photo-1.jpg" width="1920" height="1016" alt="ภาพหน้าจอตัวอย่างการสร้างเฟรมแทรกด้วย Apex Neural Rendering ในเกม The Last of Us Part II จากหน้าเว็บทางการของ Apex Compute" loading="lazy" />
+  <figcaption>ภาพหน้าจอตัวอย่างการทำงานของ ANR Frame Generation ในเกม The Last of Us Part II จากหน้าเว็บทางการของ Apex Compute</figcaption>
+</figure>
+
+</div>
+
+</section>
+
+<section class="section">
+
+## จุดเด่น ข้อจำกัด และผลทดสอบอิสระ
+
+<div class="prose">
+
+Apex Compute อ้างว่า ANR FG ใช้โมเดลขนาดเล็ก (น้ำหนักโครงข่าย 0.17 MB) โดย Wccftech อธิบายเพิ่มเติมว่าระบบรันผ่าน Compute Shaders (โปรแกรมย่อยที่รันบน GPU แบบทั่วไป) ไม่ต้องพึ่งฮาร์ดแวร์ AI เฉพาะทาง บนหน้าเว็บทางการระบุว่ารองรับทั้ง Windows 10, Windows 11, Linux และ SteamOS ผ่าน Proton รวมถึง macOS 26 ขึ้นไปครับ (แต่รุ่นล่าสุด FG-V.B20 บน GitHub มีชุดติดตั้งเฉพาะ Windows 10/11, Linux และ SteamOS ชุด macOS ล่าสุดยังเป็นรุ่น B15)
+
+ในหน้าเว็บทางการ Apex Compute อ้างตัวเลขทดสอบบน NVIDIA RTX 5090 ที่ความละเอียด 4K ว่า ANR FG ใช้เวลาสร้างเฟรม 1.01 มิลลิวินาทีในโหมด 2X เทียบกับ 1.26 มิลลิวินาทีของ DLSS FG และ 0.61 มิลลิวินาทีในโหมด 4X เทียบกับ 0.82 มิลลิวินาทีของ DLSS FG
+
+แต่ผลทดสอบอิสระ 2 ชุดจาก Digital Foundry (ตามที่ Wccftech สรุปเมื่อวันที่ 25 พฤศจิกายน 2569) และ Ancient Gameplays (ตามที่ Engadget รายงาน) มีทั้งจุดที่ดีกว่าและจุดที่ยังสู้ไม่ได้ครับ
+
+<div class="table-frame">
+
+| หัวข้อ | รายละเอียดตามข้อมูลทางการและผลทดสอบอิสระ |
+| --- | --- |
+| **สถานะปัจจุบัน** | ปล่อยเบตาเฉพาะ ANR FG (สร้างเฟรม) ส่วน ANR SR (อัปสเกล), ANR RR และซอร์สโค้ดหลักยังไม่ปล่อย |
+| **การ์ดจอที่รองรับ** | NVIDIA GTX 16 และ RTX 20–50, AMD RX 5000–9000 และ Steam Deck, Intel Arc A และ B, Apple silicon M1 ขึ้นไป |
+| **ผลทดสอบบน RTX 5070 Ti (Digital Foundry)** | Spider-Man Remastered 4K (DLAA, 2X) ได้ 130.5 FPS สูงกว่า DLSS FG ที่ 124.9 FPS โดยความหน่วงใกล้เคียงกัน ส่วน Cyberpunk 2077 (3X, Path Tracing) ช้ากว่า DLSS MFG ราว 10% และ Crimson Desert (4X) ช้ากว่า 3.6% แต่ความหน่วงแทบไม่ต่างกัน |
+| **ผลทดสอบบน Intel Arc B580 และ AMD RX 6700** | Cyberpunk 2077 1440p (3X) ทำได้ 186 FPS (ความหน่วงเฉลี่ย 67 มิลลิวินาที) และ 149 FPS (ความหน่วง 82 มิลลิวินาที, จังหวะเฟรมไม่สม่ำเสมอ) |
+| **คุณภาพภาพ (Digital Foundry)** | พบ Ghosting (ภาพซ้อนเงา) กับ Artifacts (ภาพเพี้ยน) บนส่วน UI และจังหวะตัดกล้องมากกว่า DLSS แม้บางฉากใน The Last of Us Part II จะเนียนกว่า |
+| **คุณภาพภาพ (Ancient Gameplays, Engadget)** | เทียบกับ MFG Unlock และ AMD NR ใน Cyberpunk 2077 พบภาพเพี้ยนมากกว่าโดยเฉพาะตอนเปิด Ray Tracing แต่เฟรมเรตโดยรวมทำได้ดี |
+
+</div>
+
+ผมว่าจุดที่น่าจับตาจริง ๆ ของ ANR คือการเปิดทางให้การ์ดจอ AMD, Intel และ NVIDIA รุ่นเก่าลองสร้างเฟรมแบบหลายเท่าตัวได้โดยไม่ต้องรอผู้ผลิตการ์ดจอปลดล็อกครับ ส่วนฝั่ง RTX 40 และ 50 ทั้ง Engadget และ Wccftech สรุปตรงกันว่า DLSS ของ NVIDIA ยังให้ภาพนิ่งกว่าและใช้งานง่ายกว่า
+
+</div>
+
+</section>
+
+<section class="section">
+
+## กระทบคนไทยแค่ไหน
+
+<div class="prose">
+
+Apex Compute ยังไม่มีประกาศหรือข้อจำกัดเฉพาะสำหรับประเทศไทยครับ เกมเมอร์ในไทยที่ใช้ Windows 10/11, Linux หรือ SteamOS และมีการ์ดจอในรายการรองรับ ดาวน์โหลดรุ่นทดสอบจาก GitHub ของบริษัทไปลองได้ (ส่วนฝั่ง macOS ยังไม่มีชุดติดตั้งรุ่นใหม่ ล่าสุดคือรุ่น B15) ตัวระบบใช้ได้กับเกม DirectX 12 หรือ Vulkan ที่รองรับ DLSS Frame Generation ครับ
+
+ตัวติดตั้งต้องเอาไปวางในโฟลเดอร์ของเกม ผมว่าถ้าจะลองกับเกมออนไลน์ที่มีระบบกันโกง (Anti-cheat) ควรระวังเป็นพิเศษครับ เพราะการแทรกไฟล์ผ่าน OptiScaler อาจถูกมองว่าเป็นการดัดแปลงไฟล์เกมได้
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- Apex Compute (ทางการ): <a href="https://apexcompute.com/neural-rendering" rel="noopener">ANR: Apex Neural Rendering</a>
+- GitHub (ทางการ, รุ่นล่าสุด FG-V.B20 เผยแพร่ 19 พ.ย. 2569): <a href="https://github.com/apex-compute/ANR" rel="noopener">apex-compute/ANR</a>
+- Engadget (7 ธ.ค. 2569): <a href="https://www.engadget.com/2334455/nvidia-dlss-open-source-alternative-apex-compute/" rel="noopener">This open-source alternative could give NVIDIA's DLSS a run for its money</a>
+- Wccftech (25 พ.ย. 2569, สรุปผลทดสอบ Digital Foundry): <a href="https://wccftech.com/apex-neural-rendering-gives-nvidia-dlss-a-run-for-its-money-in-digital-foundrys-testing-introduces-game-changing-comparison-tool/" rel="noopener">Apex Neural Rendering Gives NVIDIA DLSS A Run For Its Money In Digital Foundry’s Testing</a>
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech
+- ภาพประกอบ 1: Apex Compute (หน้าเว็บทางการ ANR)
+
+</div>
+
+</section>
