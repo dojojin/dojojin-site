@@ -100,6 +100,8 @@ def check(slug, offline):
     if new or upd:
         F += stiff_phrases(main) + confirmed_by(slug, main)
         F += backtick_prose(main) + relative_dates(get("title") + "\n" + get("lead") + "\n" + main) + claude_check(slug)
+        f2, w2 = caveat_repeat(main)
+        F += f2 + body_repeats_cover(slug, body) + body_credit(body); W += w2 + long_paragraphs(main)
     elif "ยืนยัน" in main:
         W.append('มีคำว่า "ยืนยัน": ใครยืนยัน? คำแถลงของบริษัทเองหรือสื่อที่เล่าต่อกัน ไม่นับเป็นการยืนยัน')
     return F, W
@@ -171,6 +173,64 @@ def claude_check(slug):
     if got < n:
         return [f"review-claude-check.md ตอบไว้ {got} จาก {n} ข้อ ทุกข้อต้องขึ้นต้นด้วยเลขข้อ และมีคำว่า แก้แล้ว / แก้บางส่วน / ไม่แก้ + เหตุผล"]
     return []
+
+
+# 4.1 ข้อ 20 (enforced 8 Dec 2026): the same caveat in 4+ places fails, 3 warns. "ข่าวลือ" alone is a label, not counted.
+CAVEATS = {"ต้นทางเดียว": r"ต้นทางเดียว|แหล่งข่าวเดียว", "ยังไม่ประกาศ": r"ยังไม่(?:ได้)?ประกาศ", "ยังไม่ยืนยัน": r"ยังไม่(?:ได้)?ยืนยัน",
+           "ยังไม่เปิดตัว": r"ยังไม่(?:ได้)?เปิดตัว", "อาจเปลี่ยนแปลง": r"อาจ(?:มีการ)?เปลี่ยนแปลง"}
+
+
+def caveat_repeat(text):
+    F, W = [], []
+    for k, pat in CAVEATS.items():
+        n = len(re.findall(pat, text))
+        msg = f'ข้อสงวน "{k}" {n} ครั้ง — พูดในลีดกับการ์ด/ตารางสถานะพอ ที่อื่นตัด (editorial-standard 4.1 ข้อ 20)'
+        (F if n >= 4 else W if n == 3 else []).append(msg) if n >= 3 else None
+    return F, W
+
+
+def body_repeats_cover(slug, body):
+    """Checklist ข้อ 6 (8 Dec 2026): a body image that is the cover background again (same file, or a crop/mirror of it)."""
+    media, src = ROOT / "public/media/posts/news" / slug, ROOT / "_sources/posts/news" / slug / "cover-a"
+    bgs = [f for f in [media / "cover.jpg"] + sorted(src.glob("bg.*")) if f.exists()]
+    out = []
+    for m in re.finditer(r'src="(/media/posts/news/[^"]+\.(?:jpg|png|webp))"', body):
+        f = ROOT / "public" / m.group(1).lstrip("/")
+        if not f.exists() or f.name.startswith("cover"):
+            continue
+        im = Image.open(f).convert("RGB")
+        from PIL import ImageChops, ImageOps, ImageStat
+        small = lambda x: ImageOps.grayscale(x).resize((32, 32))
+        g, ar = small(im), im.width / im.height
+        for bg in bgs:
+            b = Image.open(bg).convert("RGB")
+            bw, bh = b.size
+            best = 255.0  # mean grey-level difference on 32x32; real repeats measured 0–1.3, different pictures 30+
+            for sc in (1.0, 0.9, 0.8, 0.7):  # crops of the cover at a few sizes and positions, plain and mirrored
+                cw, ch = int(min(bw, bh * ar) * sc), int(min(bh, bw / ar) * sc)
+                for fx in (0, 0.5, 1):
+                    for fy in (0, 0.5, 1):
+                        x, y = int((bw - cw) * fx), int((bh - ch) * fy)
+                        c = small(b.crop((x, y, x + cw, y + ch)))
+                        for cc in (c, ImageOps.mirror(c)):
+                            best = min(best, ImageStat.Stat(ImageChops.difference(g, cc)).mean[0])
+            if best <= 8:
+                out.append(f"ภาพในเนื้อข่าว {f.name} คือภาพปก/พื้นหลังปก ({bg.name}) ซ้ำ — ใช้ภาพอื่น เช่น ภาพทางการของสินค้า ภาพหน้าจอจริง หรือฉากใหม่ (agy-checklist ข้อ 6)")
+                break
+    return out
+
+
+def body_credit(body):
+    """Checklist ข้อ 7: "by dojojin.tech" is the cover credit only; a generated body image is "ภาพประกอบจาก DOJOJIN.TECH"."""
+    sec = body.split("## ที่มาของภาพ")[-1] if "## ที่มาของภาพ" in body else ""
+    bad = [ln.strip() for ln in sec.splitlines() if ln.strip().startswith("-") and "by dojojin.tech" in ln and "ภาพปก" not in ln]
+    return [f'เครดิตภาพในเนื้อข่าวเขียน "by dojojin.tech": {b[:60]} — ภาพที่สร้างขึ้นต้องเขียน "ภาพประกอบจาก DOJOJIN.TECH" ("by dojojin.tech" ใช้กับปกเท่านั้น)' for b in bad]
+
+
+def long_paragraphs(text):
+    """Checklist ข้อ 9 (warning only): very long paragraphs are usually several sentences glued with โดย/ซึ่ง."""
+    long = [p for p in text.split("\n") if len(p) > 650 and not p.lstrip().startswith(("<", "|", "-"))]
+    return [f"ย่อหน้ายาว {len(p)} ตัวอักษร: {p[:50]}… — แยกประโยค ประโยคละเรื่องเดียว (4.1 ข้อ 31)" for p in long]
 
 
 def confirmed_by(slug, text):

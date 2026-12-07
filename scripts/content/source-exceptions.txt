@@ -27,3 +27,9 @@ galaxy-s27-pro-ultra-privacy-display-rumor | เจ้าของเลือ�
 openai-how-we-measure-alignment | เจ้าของเลือกจากสรุป 4 ธ.ค. 2569 รอบเช้า ข้อ 13: ต้นทางคือบทความของ OpenAI เอง (openai.com/index) สคริปต์ไม่นับเป็นหน้าทางการ ยังไม่มีสื่ออื่นรายงานเพิ่ม
 disney-plus-app-iphone-duo-support | เจ้าของเลือกจากสรุป 5 ธ.ค. 2569 รอบเช้า ข้อ 5: SINGLE ORIGIN MacRumors (App Store US/TH มีข้อมูลปล่อย v5.23.0 แต่ไม่ระบุ iPhone Duo ในบันทึกเวอร์ชัน)
 galaxy-a18-5g-three-colors-rumor | SINGLE ORIGIN: SamMobile (เจ้าของเลือกจากสรุป 5 ธ.ค. 2569 รอบเช้า ข้อ 6)
+
+apple-mycelium-material-replace-techwoven-rumor | เจ้าของเลือกจากสรุป 7 ธ.ค. 2569 รอบเช้า ข้อ 1: SINGLE ORIGIN Mark Gurman (Bloomberg Power On) ผ่าน MacRumors และ 9to5Mac (iPhoneMod เล่าต่อ)
+
+apple-ai-agent-app-store-rumor | เจ้าของเลือกจากสรุป 7 ธ.ค. 2569 รอบเช้า ข้อ 4: SINGLE ORIGIN Mark Gurman (Bloomberg Power On, 6 ธ.ค. 2569) ผ่าน The Verge, MacRumors และ FoneArena; Apple Thailand เป็นข้อมูลบริบท ไม่ยืนยันข่าวลือ
+
+vibe-coding-startup-anything-shuts-down-ai-app-builder | เจ้าของเลือกจากสรุป 7 ธ.ค. 2569 รอบเช้า ข้อ 5: ต้นทางเดียว TechCrunch (6 ธ.ค. 2569) สำหรับข่าวการปิดบริการสร้างแอป AI และ Skydive; บล็อกทางการของ Anything (anything-series-a, anything-com) เป็นข้อมูลพื้นหลัง

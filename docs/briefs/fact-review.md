@@ -32,6 +32,12 @@ with the quote facts.md gives for it, and do not report that claim as wrong. Bef
 facts.md for it: if facts.md has a quote from a page you could not open, say "could not verify", not "unsupported".
 (28 Nov 2026: a reviewer called 6 correct claims wrong because it could not open YouTube and an X post.)
 
+## Check C0 — the 12-item checklist (8 Dec 2026)
+Go through `docs/briefs/agy-checklist.md` item by item for every post. These are the mistakes found again and again in
+32 posts (5–8 Dec 2026). For items 1, 2, 3 and 5, open the source for every sentence that has a number, a "who said it",
+or the words จะ / เตรียม / เป้าหมาย / ไทย, and quote the source line in your finding. If `cover-brief.md` has
+`owner-approved:`, do not report the cover design; check only that its text matches the article.
+
 ## Check C — rules (docs/editorial-standard.md sections 0, 2, 4.1)
 - single-origin stories: labelled as rumour/report in the title and lead, origin named, unconfirmed parts stated?
 - outlets that repeat one outlet presented as independent agreement?

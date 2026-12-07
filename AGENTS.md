@@ -72,3 +72,5 @@ python3 scripts/content/check-sources.py <slug>   # sources: links open, every n
   what was checked, what was changed, what remains.
 - When the owner gives a new standing rule, write it into `docs/editorial-standard.md` with the date, not only into
   your own tool's memory.
+
+**Before step 7b (every tool): go through `docs/briefs/agy-checklist.md` and fix every item (owner, 8 Dec 2026).**

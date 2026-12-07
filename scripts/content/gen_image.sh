@@ -30,6 +30,9 @@ release() { date +%s > "/tmp/dojojin-gen-image.$1.stamp"; flock -u 9; }
 try() {  # $1 = engine; returns 0 if $WORK/out.png exists afterwards
   rm -f "$WORK"/out.*; cp "$PROMPT" "$WORK/prompt.txt"
   local n=0 args=(); for r in "${REFS[@]}"; do n=$((n+1)); cp "$r" "$WORK/ref$n.${r##*.}"; done
+  # Owner 8 Dec 2026: generated scenes never carry text or real brand logos (logos go on covers from official files).
+  # Illustrative app icons are allowed. Skipped when editing reference images (-i), which may be official pictures.
+  [ ${#REFS[@]} -eq 0 ] && { echo; echo "Do not draw any letters, words, numbers or real brand logos anywhere in the image (no App Store, Apple, Google, Gemini, OpenAI or other company marks). Generic, unbranded app-style icons are fine."; } >> "$WORK/prompt.txt"
   { echo; echo "Save the final image as out.png in the current directory. Use your built-in image generation tool; do not write code to draw it."; } >> "$WORK/prompt.txt"
   case "$1" in
     codex) for f in "$WORK"/ref*; do [ -e "$f" ] && args+=(-i "$f"); done
