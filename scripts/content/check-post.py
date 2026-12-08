@@ -99,6 +99,8 @@ def check(slug, offline):
         F += product_photo(slug, body)
     if new or upd:
         F += stiff_phrases(main) + confirmed_by(slug, main)
+        if (get("date") or "") >= "2026-12-10":
+            F += headline_numbers(slug, " ".join([get("title"), get("lead"), get("coverAlt")] + re.findall(r'class="news-stat"><b>(.*?)</b>', body)))
         F += backtick_prose(main) + relative_dates(get("title") + "\n" + get("lead") + "\n" + main) + claude_check(slug)
         f2, w2 = caveat_repeat(main)
         F += f2 + body_repeats_cover(slug, body) + body_credit(body); W += w2 + long_paragraphs(main)
@@ -172,6 +174,13 @@ def claude_check(slug):
         return [f"review-claude-check.md มี {n} ข้อ แต่ยังไม่มีหัวข้อ \"## การแก้\" ตอบทีละข้อ (แก้แล้ว / ไม่แก้ + เหตุผล)"]
     if got < n:
         return [f"review-claude-check.md ตอบไว้ {got} จาก {n} ข้อ ทุกข้อต้องขึ้นต้นด้วยเลขข้อ และมีคำว่า แก้แล้ว / แก้บางส่วน / ไม่แก้ + เหตุผล"]
+    # checklist ข้อ 13 (owner 9 Dec 2026, review files dated 2026-12-10 on): a fix that changes a fact names the page it checked
+    d = re.search(r"date:\s*(\d{4}-\d{2}-\d{2})", head)
+    if d and d.group(1) >= "2026-12-10":
+        bare = [ln.strip()[:50] for ln in ans.splitlines() if re.match(r"\s*\d+\.\s.*?(แก้แล้ว|แก้บางส่วน)", ln)
+                and not re.search(r"https?://|แก้สำนวน", ln)]
+        if bare:
+            return [f"คำตอบ {len(bare)} ข้อไม่มีลิงก์ต้นทาง: {bare[0]}… — ข้อที่เปลี่ยนข้อเท็จจริงให้ใส่ URL + คำจากหน้านั้น ข้อที่แก้แค่ถ้อยคำให้เขียน \"แก้สำนวน\" (agy-checklist ข้อ 13)"]
     return []
 
 
@@ -231,6 +240,21 @@ def long_paragraphs(text):
     """Checklist ข้อ 9 (warning only): very long paragraphs are usually several sentences glued with โดย/ซึ่ง."""
     long = [p for p in text.split("\n") if len(p) > 650 and not p.lstrip().startswith(("<", "|", "-"))]
     return [f"ย่อหน้ายาว {len(p)} ตัวอักษร: {p[:50]}… — แยกประโยค ประโยคละเรื่องเดียว (4.1 ข้อ 31)" for p in long]
+
+
+def headline_numbers(slug, text):
+    """agy-checklist ข้อ 14 (owner 9 Dec 2026): every number in the title, lead, coverAlt and stat cards is in facts.md.
+    Years and numbers up to 31 (days, counts) are skipped."""
+    f = ROOT / "_sources/posts/news" / slug / "facts.md"
+    facts = f.read_text(encoding="utf-8").replace(",", "") if f.exists() else ""
+    miss = []
+    for m in re.finditer(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)*)(?![\w.]\d)", text):
+        n = m.group(1).replace(",", "")
+        small = "." not in n and int(n) <= 31  # days and small counts; versions like 27.3 are always checked
+        if re.fullmatch(r"(?:19|20|25)\d\d", n) or small or n in facts or n in miss:
+            continue
+        miss.append(n)
+    return [f"ตัวเลขบนหัวข่าว/ลีด/ปก/การ์ดไม่มีใน facts.md: {', '.join(miss[:6])} — เพิ่มบรรทัดใน facts.md พร้อม URL และคำจากต้นทาง หรือแก้ตัวเลข (agy-checklist ข้อ 14)"] if miss else []
 
 
 def confirmed_by(slug, text):

@@ -37,6 +37,9 @@ Go through `docs/briefs/agy-checklist.md` item by item for every post. These are
 32 posts (5–8 Dec 2026). For items 1, 2, 3 and 5, open the source for every sentence that has a number, a "who said it",
 or the words จะ / เตรียม / เป้าหมาย / ไทย, and quote the source line in your finding. If `cover-brief.md` has
 `owner-approved:`, do not report the cover design; check only that its text matches the article.
+**Tables, plans, versions, supported platforms (9 Dec 2026):** copy the whole row from the source into your finding
+(every column, e.g. "Fusion High: Free ✗ · Student ✗ · Pro ✗ · Pro+ ✗ · Max ✓ · Business ✓ · Enterprise ✓"). Never summarise a
+table from memory: a 7b reviewer misread GitHub's plan table and the writer copied the mistake into the post.
 
 ## Check C — rules (docs/editorial-standard.md sections 0, 2, 4.1)
 - single-origin stories: labelled as rumour/report in the title and lead, origin named, unconfirmed parts stated?
