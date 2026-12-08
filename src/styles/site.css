@@ -1107,6 +1107,22 @@ main[data-type="news"] .shot__more .shot__credit { font-size: var(--fs-caption);
 .logo-plate { display: grid; place-items: center; box-sizing: border-box; height: var(--space-16); max-width: 100%; padding: var(--space-2) var(--space-4);
   background: var(--logo-plate); border: 1px solid var(--border-hairline); border-radius: var(--radius); }
 .logo-plate img { height: var(--space-8); width: auto; max-width: 100%; object-fit: contain; }
+/* ranked brands with logo + bar (Motor Expo bookings, 9 Dec 2026). Logos sit on a white plate so dark marks read in dark mode */
+.rank-list { list-style: none; margin: var(--space-4) 0; padding: 0; display: grid; gap: var(--space-2); }
+.rank-list li { display: grid; grid-template-columns: 2em 88px minmax(0, 1fr) 5.5em; align-items: center; gap: var(--space-3); margin: 0; }
+.rank-list .rk { font-weight: 700; color: var(--text-secondary); text-align: right; font-variant-numeric: tabular-nums; }
+.rank-list .lg { height: 44px; display: flex; align-items: center; justify-content: center; padding: 6px 10px; background: #fff; border: 1px solid var(--border-hairline); border-radius: var(--radius); }
+.rank-list .lg img { max-height: 28px; max-width: 100%; width: auto; height: auto; object-fit: contain; }
+.rank-list .br { min-width: 0; display: grid; gap: 4px; }
+.rank-list .br b { font-size: var(--fs-body); line-height: 1.3; }
+.rank-list .br i { display: block; height: 10px; border-radius: 5px; background: var(--accent); width: calc(var(--v) * 1%); min-width: 6px; }
+.rank-list .lg--dark { background: #16171a; border-color: #16171a; }
+.rank-list .lg--name { border-style: dashed; font-weight: 700; font-size: var(--fs-caption); color: #3a3f47; letter-spacing: .04em; }
+.rank-list .lg:has(img + img) { flex-direction: column; gap: 3px; }
+.rank-list .lg:has(img + img) img { max-height: 13px; width: 100%; }
+.rank-list .n { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rank-list li:first-child .br i { background: var(--tier-4-fg); }
+@media (max-width: 480px) { .rank-list li { grid-template-columns: 1.5em 64px minmax(0, 1fr) 4.5em; gap: var(--space-2); } .rank-list .lg { height: 36px; padding: 4px 6px; } .rank-list .lg img { max-height: 22px; } }
 .logo-plate--tall img { height: var(--space-12); }
 .logo-plate--dark { background: var(--surface-stage); }
 .logo-plate--none { color: var(--logo-ink); font-weight: 700; font-size: var(--fs-body); letter-spacing: 0.04em; border-style: dashed; }
