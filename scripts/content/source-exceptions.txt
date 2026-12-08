@@ -33,3 +33,5 @@ apple-mycelium-material-replace-techwoven-rumor | เจ้าของเลื
 apple-ai-agent-app-store-rumor | เจ้าของเลือกจากสรุป 7 ธ.ค. 2569 รอบเช้า ข้อ 4: SINGLE ORIGIN Mark Gurman (Bloomberg Power On, 6 ธ.ค. 2569) ผ่าน The Verge, MacRumors และ FoneArena; Apple Thailand เป็นข้อมูลบริบท ไม่ยืนยันข่าวลือ
 
 vibe-coding-startup-anything-shuts-down-ai-app-builder | เจ้าของเลือกจากสรุป 7 ธ.ค. 2569 รอบเช้า ข้อ 5: ต้นทางเดียว TechCrunch (6 ธ.ค. 2569) สำหรับข่าวการปิดบริการสร้างแอป AI และ Skydive; บล็อกทางการของ Anything (anything-series-a, anything-com) เป็นข้อมูลพื้นหลัง
+
+ipados-27-3-rc-apple-pencil-visual-intelligence | เจ้าของเลือกจากสรุป 8 ธ.ค. 2569 รอบเช้า ข้อ 14: SINGLE ORIGIN MacRumors สำหรับทางลัด Apple Pencil เรียก Visual Intelligence ใน iPadOS 27.3 RC; Apple Developer ยืนยันเลขบิลด์ 24C65 และ Apple Support เป็นข้อมูลพื้นหลัง

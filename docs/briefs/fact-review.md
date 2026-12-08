@@ -40,6 +40,9 @@ or the words จะ / เตรียม / เป้าหมาย / ไทย,
 **Tables, plans, versions, supported platforms (9 Dec 2026):** copy the whole row from the source into your finding
 (every column, e.g. "Fusion High: Free ✗ · Student ✗ · Pro ✗ · Pro+ ✗ · Max ✓ · Business ✓ · Enterprise ✓"). Never summarise a
 table from memory: a 7b reviewer misread GitHub's plan table and the writer copied the mistake into the post.
+Cells shown as icons (✓/✗) must be read from the raw HTML (`curl -sL <url>`, then each cell's `aria-label` or text in column
+order). Never trust a WebFetch or web-fetch-agent summary of an icon table: on 9 Dec 2026 two such summaries said GitHub's
+Pro+ column was "Not included" while the HTML said "Included", and the reviewer's wrong finding nearly changed a correct post.
 
 ## Check C — rules (docs/editorial-standard.md sections 0, 2, 4.1)
 - single-origin stories: labelled as rumour/report in the title and lead, origin named, unconfirmed parts stated?
