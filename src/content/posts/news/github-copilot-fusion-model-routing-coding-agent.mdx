@@ -1,0 +1,163 @@
+---
+title: "GitHub เปิดใช้ Copilot Fusion เลือกโมเดลและระดับการคิดให้แต่ละขั้นของงานเขียนโค้ด"
+topic: infra-ai
+type: news
+tags: [ai, microsoft]
+date: 2026-12-08T23:10:00+07:00
+section: tech
+sourceName: "The GitHub Blog, GitHub Docs และ Terminal-Bench"
+sourceUrl: "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+description: "GitHub เปิดใช้งาน Copilot Fusion ทั่วไปบนแผน Copilot ทุกระดับ (รุ่น Fusion High และ Max สำหรับ Pro+ ขึ้นไป) ให้ระบบเลือกโมเดล รูปแบบการทำงาน และระดับการคิดแบบเรียลไทม์ พร้อมผลทดสอบที่ GitHub ระบุว่าต้นทุนต่อภารกิจเหลือราวหนึ่งในสามของ Claude Code กับ Claude Opus 5.5 (max)"
+kicker: "ข่าวเทคโนโลยี · AI เขียนโค้ด"
+lead: "GitHub เปิดให้ผู้ใช้ Copilot ใช้งาน Copilot Fusion อย่างเป็นทางการแล้วครับ แผน Free, Student และ Pro ใช้ได้ถึงระดับ Fusion Standard ส่วนระดับ Fusion High และ Fusion Max ต้องใช้แผน Pro+ ขึ้นไป ระบบนี้ทำหน้าที่เลือกโมเดลและระดับการคิดให้เองในแต่ละขั้นของงานเขียนโค้ด GitHub ระบุว่ารุ่น Fusion Max (เฉพาะแผน Pro+ ขึ้นไป) ครองอันดับ 1 บนดัชนี Artificial Analysis (GitHub เรียกว่าดัชนีอิสระ) และตาราง Terminal-Bench โดยบน Artificial Analysis มีต้นทุนต่อภารกิจ $4.13 หรือราวหนึ่งในสามของ Claude Code กับ Claude Opus 5.5 (max)"
+meta: "เรียบเรียงจาก The GitHub Blog (7 ธ.ค. 2569), GitHub Docs และตารางคะแนน Terminal-Bench 4.1 (ณ 4 ธ.ค. 2569) · ข้อมูล ณ 8 ธันวาคม 2569"
+cover: "/media/posts/news/github-copilot-fusion-model-routing-coding-agent/cover.jpg"
+coverAlt: "ปกข่าว GitHub เปิดใช้ Copilot Fusion เลือกโมเดล AI ให้ทุกขั้นงานโค้ด GitHub ระบุ Max ครองอันดับ 1 · $4.13 ต่อภารกิจบน Artificial Analysis"
+---
+
+<section class="section">
+
+## เกิดอะไรขึ้น
+
+<div class="prose">
+
+วันที่ 7 ธันวาคม 2569 **GitHub** ประกาศเปิดใช้งาน **Copilot Fusion** เป็นวงกว้าง (General Availability) บนทุกแผนของ GitHub Copilot หลังต่อยอดมาจากโครงการวิจัย Project HydraFusion ครับ
+
+แนวคิดหลักคือ งานเขียนโค้ดแบบเอเจนต์ (agentic coding) ที่รันยาวเป็นชั่วโมงมักเรียกใช้โมเดลหลายร้อยครั้ง แต่ส่วนใหญ่เป็นงานทั่วไปอย่างการอ่านไฟล์หรือรันเทสต์ ถ้าส่งทุกคำสั่งไปหาโมเดลที่เก่งที่สุดก็จะเสียค่าใช้จ่ายเกินจำเป็น แต่ถ้าใช้โมเดลเล็กทั้งหมด งานยากก็อาจพังได้
+
+Copilot Fusion จึงเข้ามาทำหน้าที่เป็นตัวจัดเส้นทาง (router) และตัวประสานงานหลายโมเดลขณะรันจริง ผู้ใช้ไม่ต้องสลับชื่อโมเดลเองกลางทาง แค่เลือกระดับความพยายามที่ต้องการ ได้แก่ Fusion Standard, Fusion High หรือ Fusion Max แล้วระบบจะตัดสินใจให้เองในแต่ละรอบคำสั่ง (turn) ครับ
+
+นอกจากโมเดลคลาวด์แล้ว เอกสารของ GitHub ยังระบุว่าฟีเจอร์เรียกใช้โมเดลในเครื่อง (local model) บนระดับ Fusion Standard เริ่มเปิดให้ลองแบบ public preview แล้วครับ รองรับ MAI Code 1.1 Flash บน Windows และ Qwen3.8 Flash Next ผ่าน Ollama บน Windows, macOS และ Linux เมื่อเปิดโหมดทดลอง (experimental features)
+
+</div>
+
+</section>
+
+<section class="section">
+
+## ทำงานอย่างไรและต่างจากเดิมตรงไหน
+
+<div class="split">
+
+<figure class="news-fig news-fig--zoom">
+  <div class="news-fig__img">
+    <img src="/media/posts/news/github-copilot-fusion-model-routing-coding-agent/photo-1.jpg" alt="ผังการทำงานของ Copilot Fusion จาก GitHub แสดงขั้นตอนตั้งแต่รับคำสั่ง เลือกเส้นทาง และจัดรูปแบบการทำงานแบบ Single, Cascade หรือ Critique" width="1398" height="1362" loading="lazy" />
+  </div>
+  <figcaption>
+    <span class="news-fig__credit">ภาพ: GitHub · <a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" rel="noopener">The GitHub Blog</a></span>
+  </figcaption>
+</figure>
+
+<div class="prose">
+
+ในภาพผังการทำงานของ GitHub เมื่อผู้ใช้ส่งคำสั่งพร้อมเลือกระดับความพยายาม ตัวคัดแยกเจตนาจะประเมินความต้องการของขั้นนั้นแล้วเลือกรูปแบบการทำงานจาก 3 แบบครับ
+
+1. **Single:** ใช้โมเดลเดียวจบงานในรอบนั้น GitHub ระบุว่าคำสั่งส่วนใหญ่จบที่ขั้นนี้ครับ
+2. **Cascade:** ให้โมเดลที่ประหยัดกว่าลองร่างคำตอบก่อน จากนั้นมีโมเดลตัวตรวจ (judge) แบบอ่านอย่างเดียวให้คะแนน 1 ถึง 5 ถ้าได้ 3 ขึ้นไปจึงผ่าน แต่ถ้าต่ำกว่านั้นจะส่งต่อไปให้โมเดลที่เก่งกว่าแก้
+3. **Critique:** โมเดลหลักร่างคำตอบ แล้วส่งให้ผู้วิจารณ์จากตระกูลโมเดลอื่นสูงสุด 3 ตัวช่วยตรวจ ก่อนนำความเห็นกลับมาให้โมเดลหลักปรับแก้
+
+GitHub บอกว่าความท้าทายสำคัญของระบบหลายโมเดลคือ prompt cache (หน่วยความจำบริบทที่ผู้ให้บริการคิดราคาส่วนที่อ่านจากแคชราวหนึ่งในสิบของราคาปกติ หรือถูกลงราว 90%) ถ้าสลับโมเดลหลักบ่อยจะทำให้ประวัติบทสนทนาถูกคิดราคาใหม่ทั้งหมด ระบบจึงออกแบบให้มีโมเดลหลักเพียงตัวเดียวถือบทสนทนา ส่วนตัวตรวจและผู้วิจารณ์จะอ่านงานแล้วส่งผลกลับโดยไม่เข้าไปยึดบริบทหลักครับ
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+## ผลทดสอบและตัวเลขที่เปิดเผย
+
+<div class="prose">
+
+GitHub อ้างอิงผลทดสอบจากดัชนี Artificial Analysis (ที่ GitHub เรียกว่าดัชนีอิสระ) และตาราง Terminal-Bench ณ วันที่ 4 ธันวาคม 2569 โดยฝั่ง Artificial Analysis ทดสอบรุ่น Copilot Fusion Max บน GitHub Copilot CLI ครับ
+
+<div class="news-stats">
+  <div class="news-stat">
+    <div class="news-stat__val">60 คะแนน</div>
+    <div class="news-stat__lbl">อันดับ 1 จาก 17 เอเจนต์บน Artificial Analysis Coding Agent Index v2.1 (วัดบน Copilot CLI)</div>
+  </div>
+  <div class="news-stat">
+    <div class="news-stat__val">$4.13</div>
+    <div class="news-stat__lbl">ต้นทุนต่อภารกิจบน Artificial Analysis Index ที่ GitHub ระบุว่าถูกกว่า Claude Code (Opus 5.5 max) 67%</div>
+  </div>
+  <div class="news-stat">
+    <div class="news-stat__val">71.2%</div>
+    <div class="news-stat__lbl">อัตราแก้ปัญหาอันดับ 1 บน Terminal-Bench 4.1 (±2.9% ตามตาราง tbench.ai)</div>
+  </div>
+</div>
+
+บนตาราง Artificial Analysis Coding Agent Index v2.1 ซึ่งถ่วงน้ำหนักเท่ากันระหว่าง Terminal-Bench 4.1, FrontierCode-AA 2.0 และ SWE-Atlas-QnA-AA ผล 5 อันดับแรกมีดังนี้ครับ
+
+<div class="table-frame">
+
+| เอเจนต์ | คะแนนรวม | ต้นทุนต่อภารกิจ | โทเคนต่อภารกิจ | เวลาต่อภารกิจ |
+| --- | --- | --- | --- | --- |
+| **GitHub Copilot Fusion Max** | 60 | $4.13 | 7.7M | 30 นาที |
+| **Antigravity CLI, Gemini 4 Neon (xhigh)** | 59 | $6.86 | 13.8M | 31 นาที |
+| **Claude Code, Claude Fable 5.2 (xhigh)** | 58 | $15.47 | 9.8M | 53 นาที |
+| **Devin Fusion, Claude Opus 5.5 (max) + GPT-6 Luna (high)** | 58 | $8.75 | 12.4M | 55 นาที |
+| **Claude Code, Claude Opus 5.5 (max)** | 58 | $12.61 | 15.9M | 66 นาที |
+
+</div>
+
+ส่วนบนตาราง Terminal-Bench 4.1 ที่เว็บไซต์ tbench.ai (ตาราง ณ 4 ธันวาคม 2569) Copilot Fusion (max) บน GitHub Copilot อยู่อันดับ 1 ที่ 71.2% (± 2.9%) ใช้โทเคนรวม 3.3B คิดเป็นค่าประเมิน $2.0k นำหน้าอันดับ 2 ร่วมอย่าง Claude Code กับ Claude Opus 5.5 (max) (65.8% ± 3.1%, ค่าประเมิน $4.7k) และ Claude Code กับ Fable 5.2 (max) (65.8% ± 2.8%, ค่าประเมิน $16.5k) อยู่ 5.4 จุดเปอร์เซ็นต์ครับ
+
+</div>
+
+</section>
+
+<section class="section">
+
+## ใช้งานได้บนเครื่องมือไหน และกระทบนักพัฒนาในไทยอย่างไร
+
+<div class="prose">
+
+เอกสารทางการของ GitHub ระบุว่า Copilot Fusion เปิดใช้งานบนแผน Copilot ทุกระดับ แต่มีเพดานต่างกันครับ แผน Free, Student และ Pro ใช้ได้ถึงระดับ Fusion Standard ส่วนระดับ Fusion High และ Fusion Max ใช้ได้เฉพาะแผน Pro+, Max, Business และ Enterprise ผ่านเครื่องมือหลักครบชุด ได้แก่ Visual Studio Code, Visual Studio, Copilot CLI, GitHub Copilot app, JetBrains IDEs, Copilot in the cloud บน GitHub.com และ GitHub Mobile
+
+นักพัฒนาในไทยที่ใช้ GitHub Copilot อยู่แล้วสามารถเลือก Copilot Fusion จากเมนูเลือกโมเดลได้ครับ (ระบบจะแสดงเฉพาะเมื่อมีโมเดลที่รองรับเปิดใช้งานอยู่ ส่วนในองค์กร ผู้ดูแลระบบยังคุมรายชื่อโมเดลที่อนุญาตให้ Fusion เรียกใช้ได้ตามนโยบายเดิม) ฟีเจอร์นี้ไม่มีค่าบริการแยกต่างหาก แต่จะคิดตามอัตรามาตรฐานของแต่ละโมเดลที่ระบบเรียกใช้จริง พร้อมส่วนลดค่าโมเดล 30% สำหรับผู้ใช้แผนแบบเสียเงินจนถึงวันที่ 31 ธันวาคม 2569
+
+<div class="news-cards">
+  <div class="news-card is-ok">
+    <span class="news-pill">ค่าใช้จ่าย</span>
+    <p>ไม่มีค่าธรรมเนียม Copilot Fusion แยก คิดตามอัตราปกติของแต่ละโมเดลที่ถูกเรียกใช้ โดยแผนเสียเงินได้ส่วนลดค่าโมเดล 30% ถึง 31 ธ.ค. 2569</p>
+  </div>
+  <div class="news-card is-warn">
+    <span class="news-pill">ข้อควรระวังในการแก้โค้ด</span>
+    <p>GitHub ระบุในเอกสารว่าหากระบบทิ้งร่างคำตอบ (discard) การแก้ไฟล์ที่ร่างนั้นทำไว้ใน workspace จะไม่ถูกย้อนกลับให้อัตโนมัติ ผู้ใช้ควรตรวจความเปลี่ยนแปลงก่อน commit ทุกครั้ง</p>
+  </div>
+</div>
+
+ผมว่าจุดที่น่าสนใจของ Copilot Fusion คือช่วยแก้ปัญหาที่นักพัฒนาเจอบ่อยเวลาใช้เอเจนต์เขียนโค้ด ไม่ต้องคอยเดาเองว่าจะสลับไปใช้โมเดลตัวไหนในแต่ละขั้น และยังพยายามรักษาประวัติแคชของโมเดลหลักไว้ไม่ให้ค่าใช้จ่ายบานปลายครับ
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- The GitHub Blog (7 ธ.ค. 2569): <a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" rel="noopener">Copilot Fusion: #1 among coding agents, at one-third the cost</a>
+- GitHub Docs: <a href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" rel="noopener">About GitHub Copilot Fusion</a>
+- Terminal-Bench (tbench.ai): <a href="https://www.tbench.ai/" rel="noopener">Terminal-Bench 4.1 Leaderboard</a>
+- Artificial Analysis: <a href="https://artificialanalysis.ai/agents/coding-agents?routers=true" rel="noopener">Coding Agent Index</a>
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech
+- ผังการทำงานของ Copilot Fusion: GitHub
+
+</div>
+
+</section>
