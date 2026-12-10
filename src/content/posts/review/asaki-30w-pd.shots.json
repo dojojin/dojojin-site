@@ -1,0 +1,837 @@
+[
+  {
+    "id": "1",
+    "title": "บนชั้นวาง",
+    "src": "/media/posts/review/asaki-30w-pd/shelf-price.jpg",
+    "w": 1205,
+    "h": 1600,
+    "group": "แกะกล่อง",
+    "alt": "ชุดหัวชาร์จ ASAKI 30W แขวนบนชั้นวาง ป้ายราคา 259 บาท",
+    "summary": "ป้ายราคา 259 บาท",
+    "fit": "contain"
+  },
+  {
+    "id": "2",
+    "title": "หน้ากล่อง",
+    "src": "/media/posts/review/asaki-30w-pd/box-hand.jpg",
+    "w": 1205,
+    "h": 1600,
+    "group": "แกะกล่อง",
+    "alt": "มือถือกล่อง ASAKI CHARGER SET 3A TYPE-C หัวชาร์จ GaN 30W พร้อมสาย สติกเกอร์ลดพิเศษ 259 จาก 590 บาท",
+    "summary": "ลดพิเศษ 259 บาท จาก 590 บาท",
+    "fit": "contain"
+  },
+  {
+    "id": "3",
+    "title": "กล่องด้านหน้า",
+    "src": "/media/posts/review/asaki-30w-pd/box-front.jpg",
+    "w": 1205,
+    "h": 1600,
+    "group": "แกะกล่อง",
+    "alt": "กล่องชุดชาร์จ ASAKI รุ่น A-2283 หัวชาร์จ GaN 30W สาย 1.2 ม. รับประกัน 2 ปี",
+    "summary": "Model A-2283 · PD 30W Max · รับประกัน 2 ปี",
+    "fit": "contain",
+    "analysisTitle": "รายละเอียด",
+    "analysis": [
+      "หน้ากล่องเขียนว่า GaN เทคโนโลยี ลดความร้อน ปลอดภัย ชาร์จไว สายยาว 1.2 ม."
+    ]
+  },
+  {
+    "id": "4",
+    "title": "ข้างกล่อง",
+    "src": "/media/posts/review/asaki-30w-pd/box-side.jpg",
+    "w": 1205,
+    "h": 1600,
+    "group": "แกะกล่อง",
+    "alt": "ข้างกล่องสีน้ำเงิน ไอคอน GaN, PPS, อะแดปเตอร์ PD 30W, พีดีไทป์ซี 60W, ชาร์จเร็ว, สาย 1.2 เมตร และเครื่องหมาย มอก.",
+    "summary": "GaN · PPS · PD 30W · สาย 60W · มอก. 62368",
+    "fit": "contain",
+    "analysisTitle": "รายละเอียด",
+    "analysis": [
+      "ข้างกล่องมีเครื่องหมาย มอก. 62368 เล่ม 1-2563 และรหัสรุ่นหัวชาร์จ AC-326"
+    ]
+  },
+  {
+    "id": "5",
+    "title": "หลังกล่อง",
+    "src": "/media/posts/review/asaki-30w-pd/box-back.jpg",
+    "w": 1600,
+    "h": 1205,
+    "group": "แกะกล่อง",
+    "alt": "หลังกล่อง รายละเอียดสินค้า คุณสมบัติอะแดปเตอร์และสายชาร์จ",
+    "summary": "สเปกอะแดปเตอร์และสาย",
+    "screenTitle": "ข้อความหลังกล่อง",
+    "screen": [
+      [
+        "ประเภท",
+        "ชุดชาร์จและโอนย้ายข้อมูลพีดี ไทป์ซี"
+      ],
+      [
+        "รองรับกำลังไฟ",
+        "3A (30W)"
+      ],
+      [
+        "ความยาว",
+        "1.2 M. (± 1 cm.)"
+      ],
+      [
+        "Input",
+        "100–240V ~ 50/60Hz 0.8A Max"
+      ],
+      [
+        "Output Type-C",
+        "5V 3A, 9V 3A, 12V 2.5A, 15V 2A, 20V 1.5A (30W Max)"
+      ],
+      [
+        "PPS",
+        "5–11V 3A / 5–16V 2A"
+      ],
+      [
+        "Total",
+        "30W MAX"
+      ],
+      [
+        "สายชาร์จ",
+        "3A 60W"
+      ]
+    ]
+  },
+  {
+    "id": "6",
+    "title": "รับประกัน 2 ปี",
+    "src": "/media/posts/review/asaki-30w-pd/box-warranty.jpg",
+    "w": 1600,
+    "h": 1205,
+    "group": "แกะกล่อง",
+    "alt": "ฝากล่องสีน้ำเงิน รับประกัน 2 ปี WARRANTY 2 YEAR",
+    "summary": "รับประกัน 2 ปี"
+  },
+  {
+    "id": "7",
+    "title": "คู่มือ",
+    "src": "/media/posts/review/asaki-30w-pd/manual.jpg",
+    "w": 1205,
+    "h": 1600,
+    "group": "แกะกล่อง",
+    "alt": "คู่มือการใช้งาน Model AC-326 พร้อมเครื่องหมาย มอก. และสเปก",
+    "summary": "คู่มือภาษาไทย Model AC-326",
+    "fit": "contain"
+  },
+  {
+    "id": "8",
+    "title": "ช่อง PD",
+    "src": "/media/posts/review/asaki-30w-pd/charger-port.jpg",
+    "w": 1600,
+    "h": 1204,
+    "group": "ตัวเครื่อง",
+    "alt": "หัวชาร์จสีขาว ช่อง USB-C หนึ่งช่อง มีคำว่า PD",
+    "summary": "USB-C 1 ช่อง"
+  },
+  {
+    "id": "9",
+    "title": "ฉลากบนตัวเครื่อง",
+    "src": "/media/posts/review/asaki-30w-pd/charger-label.jpg",
+    "w": 1600,
+    "h": 1205,
+    "group": "ตัวเครื่อง",
+    "alt": "ฉลากหัวชาร์จ ASAKI Travel Adapter 30W Model AC-326 เครื่องหมาย มอก. และสติกเกอร์ผลิต 08/2569",
+    "summary": "AC-326 · มอก. 62368 · Made in Thailand",
+    "analysisTitle": "รายละเอียด",
+    "analysis": [
+      "S/N บนฉลากผมเบลอไว้"
+    ],
+    "screenTitle": "ข้อความบนฉลาก",
+    "screen": [
+      [
+        "รุ่น",
+        "Travel Adapter 30W · Model AC-326"
+      ],
+      [
+        "Input",
+        "100–240V ~ 50/60Hz 0.8A Max"
+      ],
+      [
+        "Output Type-C",
+        "5V 3A / 9V 3A / 12V 2.5A / 15V 2A / 20V 1.5A (30W Max)"
+      ],
+      [
+        "PPS",
+        "5–11V 3A / 5–16V 2A · Total 30W Max"
+      ],
+      [
+        "Manufacturer",
+        "Asaki International Co., Ltd."
+      ],
+      [
+        "ผลิต",
+        "Made in Thailand · 08/2569"
+      ],
+      [
+        "มาตรฐาน",
+        "มอก. 62368 เล่ม 1-2563"
+      ]
+    ]
+  },
+  {
+    "id": "10",
+    "title": "ผลสแกน QR ของ มอก.",
+    "src": "/media/posts/review/asaki-30w-pd/tisi-license.jpg",
+    "w": 727,
+    "h": 1600,
+    "group": "ตัวเครื่อง",
+    "alt": "หน้าข้อมูลผู้ได้รับใบอนุญาตจาก สมอ. บริษัท อาซากิ อินเตอร์เนชั่นแนล จำกัด Model AC-326 Adapter 30W",
+    "summary": "ได้ มอก. จริง รุ่น AC-326 ตรงกับฉลาก",
+    "fit": "contain",
+    "analysisTitle": "รายละเอียด",
+    "analysis": [
+      "สแกน QR ข้างเครื่องหมาย มอก. บนตัวเครื่อง แล้วขึ้นหน้าข้อมูลผู้ได้รับใบอนุญาตของ สมอ. (สำนักงานมาตรฐานผลิตภัณฑ์อุตสาหกรรม)",
+      "ชื่อบริษัท รุ่น AC-326 และสเปกไฟเข้าไฟออกตรงกับฉลากบนตัวเครื่องทุกค่า แปลว่ารุ่นนี้ได้ มอก. จริง ไม่ใช่แค่พิมพ์เครื่องหมายไว้",
+      "ใครซื้อหัวชาร์จ ลองสแกน QR ข้าง มอก. ดูแบบนี้ได้ทุกยี่ห้อครับ ถ้าชื่อรุ่นในหน้า สมอ. ไม่ตรงกับฉลาก ให้ระวังไว้ก่อน"
+    ],
+    "screenTitle": "ข้อความในหน้า สมอ.",
+    "screen": [
+      [
+        "เลขทะเบียนนิติบุคคล",
+        "0105544066328"
+      ],
+      [
+        "ชื่อสถานประกอบการ",
+        "บริษัท อาซากิ อินเตอร์เนชั่นแนล จำกัด"
+      ],
+      [
+        "รายละเอียดผลิตภัณฑ์",
+        "อุปกรณ์ชาร์จไฟอเนกประสงค์ อะแดปเตอร์ชาร์จไฟบ้าน กำลังไฟสูงสุด 30W"
+      ],
+      [
+        "Model",
+        "AC-326 Adapter 30W"
+      ],
+      [
+        "Input",
+        "100–240V ~ 50/60Hz 0.8A"
+      ],
+      [
+        "Output Type-C",
+        "5V 3A / 9V 3A / 12V 2.5A / 15V 2A / 20V 1.5A (30W Max)"
+      ],
+      [
+        "PPS",
+        "5–11V 3A / 5–16V 2A · Total 30W Max"
+      ]
+    ]
+  },
+  {
+    "id": "11",
+    "title": "หัวชาร์จกับสาย",
+    "src": "/media/posts/review/asaki-30w-pd/charger-cable.jpg",
+    "w": 1600,
+    "h": 1205,
+    "group": "ตัวเครื่อง",
+    "alt": "หัวชาร์จ GaN FAST CHARGE 30W ขาปลั๊กกลม กับสาย USB-C ถักสีขาว 60W Max",
+    "summary": "หัว GaN 30W + สาย 60W"
+  },
+  {
+    "id": "12",
+    "title": "หัวสาย",
+    "src": "/media/posts/review/asaki-30w-pd/cable-head.jpg",
+    "w": 1600,
+    "h": 1204,
+    "group": "ตัวเครื่อง",
+    "alt": "หัวสาย USB-C สีขาวสลักโลโก้ ASAKI สายถัก",
+    "summary": "สายถัก USB-C ทั้งสองหัว"
+  },
+  {
+    "id": "13",
+    "title": "Auto detection",
+    "src": "/media/posts/review/asaki-30w-pd/detect-auto.jpg",
+    "w": 1204,
+    "h": 1600,
+    "group": "ตรวจโปรโตคอล",
+    "alt": "POWER-Z ตรวจโปรโตคอล UFCS1.0 33W, QC3+, FCP, SCP, AFC, PD3.0 30W PPS QC4+, DCP, Apple 2.4A",
+    "summary": "โปรโตคอลครบกว่าที่กล่องเขียน",
+    "fit": "contain",
+    "readings": [
+      [
+        "PD",
+        "3.0 30W + PPS · QC4+"
+      ],
+      [
+        "UFCS",
+        "1.0 33W"
+      ],
+      [
+        "QC",
+        "2.0 · 3.0 (QC3+)"
+      ],
+      [
+        "Huawei",
+        "FCP · SCP"
+      ],
+      [
+        "อื่น ๆ",
+        "AFC · DCP · Apple 2.4A"
+      ]
+    ],
+    "analysisTitle": "รายละเอียด",
+    "analysis": [
+      "กล่องเขียนไว้แค่ PD กับ PPS แต่มิเตอร์เจอโปรโตคอลชาร์จเร็วของมือถือหลายค่ายด้วย"
+    ]
+  },
+  {
+    "id": "14",
+    "title": "PD3.0 30W",
+    "src": "/media/posts/review/asaki-30w-pd/detect-pd.jpg",
+    "w": 1205,
+    "h": 1600,
+    "group": "ตรวจโปรโตคอล",
+    "alt": "POWER-Z แสดง PDO ของ PD3.0 30W Fixed 5V 3A ถึง 20V 1.5A และ PPS สองช่วง",
+    "summary": "Fixed 5 ระดับ + PPS 2 ช่วง ตรงฉลาก",
+    "fit": "contain",
+    "readings": [
+      [
+        "Fixed",
+        "5V 3A · 9V 3A · 12V 2.5A · 15V 2A · 20V 1.5A"
+      ],
+      [
+        "PPS",
+        "5–11V 3A · 5–16V 2A"
+      ]
+    ]
+  },
+  {
+    "id": "15",
+    "title": "UFCS1.0 33W",
+    "src": "/media/posts/review/asaki-30w-pd/detect-ufcs.jpg",
+    "w": 1204,
+    "h": 1600,
+    "group": "ตรวจโปรโตคอล",
+    "alt": "POWER-Z แสดง UFCS1.0 33W ช่วง 5–11V 3A และ 11–16V 2A",
+    "summary": "UFCS 33W",
+    "fit": "contain",
+    "readings": [
+      [
+        "Num1",
+        "5.00–11.00V 3.00A"
+      ],
+      [
+        "Num2",
+        "11.00–16.00V 2.00A"
+      ]
+    ],
+    "analysisTitle": "รายละเอียด",
+    "analysis": [
+      "UFCS คือมาตรฐานชาร์จเร็วกลางของจีน มิเตอร์อ่านเพดานได้ 33W แต่ฉลากบอกกำลังรวมสูงสุด 30W"
+    ]
+  },
+  {
+    "id": "16",
+    "title": "QC2.0 & QC3.0",
+    "src": "/media/posts/review/asaki-30w-pd/detect-qc.jpg",
+    "w": 1205,
+    "h": 1600,
+    "group": "ตรวจโปรโตคอล",
+    "alt": "POWER-Z แสดง QC2.0 และ QC3.0 Fixed 5V 9V 12V และ QC3.0 3.6–12V",
+    "summary": "QC 5V / 9V / 12V · QC3.0 3.6–12V",
+    "fit": "contain"
+  },
+  {
+    "id": "17",
+    "title": "FCP 24W",
+    "src": "/media/posts/review/asaki-30w-pd/detect-fcp.jpg",
+    "w": 1205,
+    "h": 1600,
+    "group": "ตรวจโปรโตคอล",
+    "alt": "POWER-Z แสดง FCP 24.0W Fixed 5V 9V 12V ที่ 2A",
+    "summary": "Huawei FCP 24W",
+    "fit": "contain"
+  },
+  {
+    "id": "18",
+    "title": "AFC 24W",
+    "src": "/media/posts/review/asaki-30w-pd/detect-afc.jpg",
+    "w": 1205,
+    "h": 1600,
+    "group": "ตรวจโปรโตคอล",
+    "alt": "POWER-Z แสดง AFC 24.0W Fixed 5V 9V 12V ที่ 2A",
+    "summary": "Samsung AFC 24W",
+    "fit": "contain"
+  },
+  {
+    "id": "19",
+    "title": "SCP 22W",
+    "src": "/media/posts/review/asaki-30w-pd/detect-scp.jpg",
+    "w": 1205,
+    "h": 1600,
+    "group": "ตรวจโปรโตคอล",
+    "alt": "POWER-Z แสดง SCP 22.0W แรงดัน 5.5–10V กระแส 0.03–2.2A",
+    "summary": "Huawei SCP 22W",
+    "fit": "contain"
+  },
+  {
+    "id": "20",
+    "title": "iPad Air 4 · 28.7W",
+    "src": "/media/posts/review/asaki-30w-pd/ipad-28w.jpg",
+    "w": 1204,
+    "h": 1600,
+    "group": "ชาร์จ iPad Air 4",
+    "alt": "POWER-Z วัดได้ 14.88V 1.93A 28.66W PD3.0 30W โปรไฟล์ Fixed 15V 2A",
+    "summary": "28.7W ผ่าน PD 15V",
+    "fit": "contain",
+    "readings": [
+      [
+        "แรงดัน",
+        "14.88V"
+      ],
+      [
+        "กระแส",
+        "1.926A"
+      ],
+      [
+        "กำลัง",
+        "28.66W"
+      ],
+      [
+        "โปรโตคอล",
+        "PD3.0 30W · Fixed 15V 2A"
+      ]
+    ]
+  },
+  {
+    "id": "21",
+    "title": "iPad Air 4 · 27.6W",
+    "src": "/media/posts/review/asaki-30w-pd/ipad-27w.jpg",
+    "w": 1205,
+    "h": 1600,
+    "group": "ชาร์จ iPad Air 4",
+    "alt": "POWER-Z วัดได้ 14.88V 1.86A 27.62W PD3.0 30W",
+    "summary": "27.6W",
+    "fit": "contain",
+    "readings": [
+      [
+        "แรงดัน",
+        "14.88V"
+      ],
+      [
+        "กระแส",
+        "1.856A"
+      ],
+      [
+        "กำลัง",
+        "27.62W"
+      ],
+      [
+        "โปรโตคอล",
+        "PD3.0 30W · Fixed 15V 2A"
+      ]
+    ]
+  },
+  {
+    "id": "22",
+    "title": "ใช้สาย 240W · 28.6W",
+    "src": "/media/posts/review/asaki-30w-pd/ipad-240w-cable.jpg",
+    "w": 1600,
+    "h": 1204,
+    "group": "ชาร์จ iPad Air 4",
+    "alt": "POWER-Z วัดได้ 14.87V 1.93A 28.64W ช่องโปรโตคอลว่าง",
+    "summary": "ไม่ขึ้นโปรโตคอล แต่ได้ไฟเท่ากัน",
+    "readings": [
+      [
+        "แรงดัน",
+        "14.87V"
+      ],
+      [
+        "กระแส",
+        "1.927A"
+      ],
+      [
+        "กำลัง",
+        "28.64W"
+      ],
+      [
+        "โปรโตคอล",
+        "มิเตอร์อ่านไม่ขึ้น"
+      ]
+    ],
+    "analysisTitle": "รายละเอียด",
+    "analysis": [
+      "เปลี่ยนเป็นสาย 240W แล้วมิเตอร์ไม่ขึ้นชื่อโปรโตคอล แต่กำลังที่ได้เท่ากับตอนใช้สายที่มากับชุด"
+    ]
+  },
+  {
+    "id": "23",
+    "title": "iPhone 17 Pro Max · 22.3W",
+    "src": "/media/posts/review/asaki-30w-pd/iphone-22w.jpg",
+    "w": 1600,
+    "h": 1205,
+    "group": "ชาร์จ iPhone 17 Pro Max",
+    "alt": "POWER-Z วัดได้ 14.89V 1.50A 22.28W PD3.0 30W",
+    "summary": "22.3W ผ่าน PD 15V",
+    "readings": [
+      [
+        "แรงดัน",
+        "14.89V"
+      ],
+      [
+        "กระแส",
+        "1.496A"
+      ],
+      [
+        "กำลัง",
+        "22.28W"
+      ],
+      [
+        "โปรโตคอล",
+        "PD3.0 30W · Fixed 15V 2A"
+      ]
+    ]
+  },
+  {
+    "id": "24",
+    "title": "iPhone 17 Pro Max · 14.3W",
+    "src": "/media/posts/review/asaki-30w-pd/iphone-14w.jpg",
+    "w": 1600,
+    "h": 1205,
+    "group": "ชาร์จ iPhone 17 Pro Max",
+    "alt": "POWER-Z วัดได้ 14.92V 0.96A 14.34W PD3.0",
+    "summary": "14.3W",
+    "readings": [
+      [
+        "แรงดัน",
+        "14.92V"
+      ],
+      [
+        "กระแส",
+        "0.961A"
+      ],
+      [
+        "กำลัง",
+        "14.34W"
+      ],
+      [
+        "โปรโตคอล",
+        "PD3.0"
+      ]
+    ]
+  },
+  {
+    "id": "25",
+    "title": "iPhone 17 Pro Max · 17.2W",
+    "src": "/media/posts/review/asaki-30w-pd/pd-15v-17w.jpg",
+    "w": 1600,
+    "h": 1205,
+    "group": "ชาร์จ iPhone 17 Pro Max",
+    "alt": "iPhone 17 Pro Max · POWER-Z วัดได้ 14.92V 1.16A 17.23W PD3.0 30W Fixed 15V",
+    "summary": "17.2W ที่ 15V",
+    "readings": [
+      [
+        "แรงดัน",
+        "14.92V"
+      ],
+      [
+        "กระแส",
+        "1.155A"
+      ],
+      [
+        "กำลัง",
+        "17.23W"
+      ],
+      [
+        "โปรโตคอล",
+        "PD3.0 30W · Fixed 15V 2A"
+      ]
+    ]
+  },
+  {
+    "id": "26",
+    "title": "iPhone 17 Pro Max · 11.8W",
+    "src": "/media/posts/review/asaki-30w-pd/pd-12v-11w.jpg",
+    "w": 1600,
+    "h": 1205,
+    "group": "ชาร์จ iPhone 17 Pro Max",
+    "alt": "iPhone 17 Pro Max · POWER-Z วัดได้ 11.93V 0.99A 11.84W PD3.0",
+    "summary": "11.8W ที่ 12V",
+    "readings": [
+      [
+        "แรงดัน",
+        "11.93V"
+      ],
+      [
+        "กระแส",
+        "0.988A"
+      ],
+      [
+        "กำลัง",
+        "11.84W"
+      ],
+      [
+        "โปรโตคอล",
+        "PD3.0"
+      ]
+    ]
+  },
+  {
+    "id": "27",
+    "title": "vivo X300 Ultra · PPS 13W",
+    "src": "/media/posts/review/asaki-30w-pd/vivo-pps-13w.jpg",
+    "w": 1600,
+    "h": 1200,
+    "group": "ชาร์จ vivo X300 Ultra",
+    "alt": "POWER-Z วัดได้ 8.23V 1.59A 13.05W PD3.0 PPS 8.20V 1.90A",
+    "summary": "ขอ PPS 8.2V",
+    "readings": [
+      [
+        "แรงดัน",
+        "8.23V"
+      ],
+      [
+        "กระแส",
+        "1.585A"
+      ],
+      [
+        "กำลัง",
+        "13.05W"
+      ],
+      [
+        "โปรโตคอล",
+        "PD3.0 · PPS 8.20V 1.90A"
+      ]
+    ]
+  },
+  {
+    "id": "28",
+    "title": "vivo X300 Ultra · 22.9W",
+    "src": "/media/posts/review/asaki-30w-pd/vivo-22w.jpg",
+    "w": 1600,
+    "h": 1200,
+    "group": "ชาร์จ vivo X300 Ultra",
+    "alt": "POWER-Z วัดได้ 8.46V 2.70A 22.85W ช่องโปรโตคอลขึ้น N/A",
+    "summary": "22.9W",
+    "readings": [
+      [
+        "แรงดัน",
+        "8.46V"
+      ],
+      [
+        "กระแส",
+        "2.702A"
+      ],
+      [
+        "กำลัง",
+        "22.85W"
+      ],
+      [
+        "โปรโตคอล",
+        "มิเตอร์อ่านไม่ขึ้น (N/A)"
+      ]
+    ]
+  },
+  {
+    "id": "29",
+    "title": "vivo X300 Ultra · 26.5W",
+    "src": "/media/posts/review/asaki-30w-pd/vivo-26w.jpg",
+    "w": 1199,
+    "h": 1600,
+    "group": "ชาร์จ vivo X300 Ultra",
+    "alt": "POWER-Z วัดได้ 8.83V 3.00A 26.51W ช่องโปรโตคอลขึ้น N/A",
+    "summary": "26.5W ที่ 3A เต็มเพดาน PPS",
+    "fit": "contain",
+    "readings": [
+      [
+        "แรงดัน",
+        "8.83V"
+      ],
+      [
+        "กระแส",
+        "3.002A"
+      ],
+      [
+        "กำลัง",
+        "26.51W"
+      ],
+      [
+        "โปรโตคอล",
+        "มิเตอร์อ่านไม่ขึ้น (N/A)"
+      ]
+    ],
+    "analysisTitle": "รายละเอียด",
+    "analysis": [
+      "กระแส 3.00A พอดีกับเพดานของ PPS ช่วง 5–11V ที่หัวชาร์จประกาศไว้"
+    ]
+  },
+  {
+    "id": "30",
+    "title": "Ripple · 15V 1.88A",
+    "src": "/media/posts/review/asaki-30w-pd/ripple-15v-1-9a.jpg",
+    "w": 1205,
+    "h": 1600,
+    "group": "ค่า Ripple",
+    "alt": "POWER-Z หน้า VBUS Ripple 75 และ 79mV ที่ 14.88V 1.88A ความถี่ 89.8 และ 83.5kHz",
+    "summary": "75–79mV · ราว 0.5%",
+    "fit": "contain",
+    "readings": [
+      [
+        "Ripple",
+        "75 / 79mV"
+      ],
+      [
+        "% Ripple",
+        "ราว 0.5%"
+      ],
+      [
+        "ความถี่",
+        "89.8 / 83.5kHz"
+      ],
+      [
+        "โหลด",
+        "14.88V × 1.877A ≈ 27.9W"
+      ]
+    ]
+  },
+  {
+    "id": "31",
+    "title": "Ripple · 15V 1.44A",
+    "src": "/media/posts/review/asaki-30w-pd/ripple-15v-1-4a.jpg",
+    "w": 1600,
+    "h": 1204,
+    "group": "ค่า Ripple",
+    "alt": "POWER-Z หน้า VBUS Ripple 70 และ 72mV ที่ 14.89V 1.44A",
+    "summary": "70–72mV · ราว 0.5%",
+    "readings": [
+      [
+        "Ripple",
+        "70 / 72mV"
+      ],
+      [
+        "% Ripple",
+        "ราว 0.5%"
+      ],
+      [
+        "ความถี่",
+        "72.3 / 66.3kHz"
+      ],
+      [
+        "โหลด",
+        "14.89V × 1.435A ≈ 21.4W"
+      ]
+    ]
+  },
+  {
+    "id": "32",
+    "title": "Ripple · 15V 1.54A",
+    "src": "/media/posts/review/asaki-30w-pd/ripple-15v-1-5a.jpg",
+    "w": 1205,
+    "h": 1600,
+    "group": "ค่า Ripple",
+    "alt": "POWER-Z หน้า VBUS Ripple 79 และ 74mV ที่ 14.90V 1.54A",
+    "summary": "74–79mV · ราว 0.5%",
+    "fit": "contain",
+    "readings": [
+      [
+        "Ripple",
+        "79 / 74mV"
+      ],
+      [
+        "% Ripple",
+        "ราว 0.5%"
+      ],
+      [
+        "ความถี่",
+        "64.5 / 70.0kHz"
+      ],
+      [
+        "โหลด",
+        "14.90V × 1.539A ≈ 22.9W"
+      ]
+    ]
+  },
+  {
+    "id": "33",
+    "title": "Ripple · 15V 0.75A",
+    "src": "/media/posts/review/asaki-30w-pd/ripple-15v-0-75a.jpg",
+    "w": 1204,
+    "h": 1600,
+    "group": "ค่า Ripple",
+    "alt": "POWER-Z หน้า VBUS Ripple 68mV ที่ 14.93V 0.75A ความถี่ 43kHz",
+    "summary": "68mV · ราว 0.46%",
+    "fit": "contain",
+    "readings": [
+      [
+        "Ripple",
+        "68 / 68mV"
+      ],
+      [
+        "% Ripple",
+        "ราว 0.46%"
+      ],
+      [
+        "ความถี่",
+        "43.0 / 42.9kHz"
+      ],
+      [
+        "โหลด",
+        "14.93V × 0.753A ≈ 11.2W"
+      ]
+    ]
+  },
+  {
+    "id": "34",
+    "title": "Ripple · 12V",
+    "src": "/media/posts/review/asaki-30w-pd/ripple-12v.jpg",
+    "w": 1600,
+    "h": 1204,
+    "group": "ค่า Ripple",
+    "alt": "POWER-Z หน้า VBUS Ripple 71 และ 67mV ที่ 11.93V 0.99A",
+    "summary": "67–71mV · ราว 0.6%",
+    "readings": [
+      [
+        "Ripple",
+        "71 / 67mV"
+      ],
+      [
+        "% Ripple",
+        "ราว 0.6%"
+      ],
+      [
+        "ความถี่",
+        "43.0 / 41.8kHz"
+      ],
+      [
+        "โหลด",
+        "11.93V × 0.989A ≈ 11.8W"
+      ]
+    ]
+  },
+  {
+    "id": "35",
+    "title": "Ripple · PPS 8.1V",
+    "src": "/media/posts/review/asaki-30w-pd/ripple-pps-8v.jpg",
+    "w": 1200,
+    "h": 1600,
+    "group": "ค่า Ripple",
+    "alt": "POWER-Z หน้า VBUS Ripple 70 และ 64mV ที่ 8.12V 1.93A สเกล 25mV",
+    "summary": "64–70mV · ราว 0.9%",
+    "fit": "contain",
+    "readings": [
+      [
+        "Ripple",
+        "70 / 64mV"
+      ],
+      [
+        "% Ripple",
+        "ราว 0.9%"
+      ],
+      [
+        "ความถี่",
+        "52.7 / 31.8kHz"
+      ],
+      [
+        "โหลด",
+        "8.12V × 1.927A ≈ 15.7W"
+      ]
+    ],
+    "analysisTitle": "รายละเอียด",
+    "analysis": [
+      "รูปนี้ตั้งสเกลจอไว้ 25mV ต่อช่อง ส่วนรูปอื่นตั้งไว้ 50mV คลื่นเลยดูสูงกว่า แต่ค่าจริงใกล้เคียงกัน"
+    ]
+  }
+]
