@@ -51,7 +51,8 @@ HippoCraft is a dark navy engineering log with emoji. dojojin.tech is light, lik
 - **Every number and claim comes from the published post,** including its hedges. Vendor numbers stay vendor numbers, and expected dates stay "คาดว่า".
 - **Voice:** the owner's (ผม/ครับ, simple Thai, plain opinions). Never invent his experiences.
 - **Slides:** short lines, one idea per slide, about 7 slides.
-- **`post.txt`, newer format (owner, 28 Nov 2026; reference `_sources/social/sets/1password-recap/post.txt`) — use this one from now on:**
+- **Review (#MiniReview) carousels use the owner's review caption, not the formats below** (owner, 9 Dec 2026): copy `_sources/social/formats/review-post-example-viaim.txt` — `🔥 #MiniReview 🎧 <model> 🎧 🔥` · `#มีคำบรรยายใต้ภาพ` · 35-dash separators · `📌 Short Brief` `❤️` · Model / `📌 ราคา` / `📌 ช่องทางซื้อ` · `✅ Spec หลัก` `⚡️` lines · optional `🤖` feature block · `🔥 สรุปสั้นๆ 🔥` `📌` · `🔥 สรุป ควรซื้อไหม? 🔥` `✅` / `❎` · `📖 อ่านรีวิวเต็ม …` + `หาซื้อได้ที่` · hashtags.
+- **`post.txt` for news / knowledge, newer format (owner, 28 Nov 2026; reference `_sources/social/sets/1password-recap/post.txt`) — use this one from now on:**
   `<emoji> <headline>? <short answer>ครับ` · blank line · `. . . .  <intro ending "ส่วนนี้คือฉบับย่อครับ">` · blank line ·
   points start with `‣ ` (one space, no emoji marker) · then the same `-----------------` / `✓` ×3 / link / hashtags blocks as below.
   For a recap of an older post, the intro says when it was posted ("ข่าวนี้ผมลงในเว็บไว้ตั้งแต่ <date> ...").
