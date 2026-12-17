@@ -1195,3 +1195,38 @@ main[data-type="news"] .shot__more .shot__credit { font-size: var(--fs-caption);
 .store-link:hover, .store-link:focus-visible { border-color: #ee4d2d; box-shadow: 0 2px 8px rgb(238 77 45 / .18); }
 .store-link img { display: block; height: var(--space-8); width: auto; }
 .store-link span { margin-left: var(--space-3); color: #1f1f1f; font-size: var(--fs-caption); }
+
+/* marketplace fee charts: donut per platform + stacked bars per category (17 Dec 2026) */
+:root { --fee-com: var(--accent); --fee-pay: var(--tone-blue); --fee-grow: var(--tier-3-fg); --fee-order: var(--tone-purple); --fee-keep: var(--surface-sunken); }
+.fee-legend i.fee-com, .fee-com { background: var(--fee-com); } .fee-pay { background: var(--fee-pay); } .fee-grow { background: var(--fee-grow); } .fee-order { background: var(--fee-order); } .fee-keep { background: var(--fee-keep); border: 1px solid var(--border-hairline); }
+.fee-legend { margin: var(--space-3) 0; }
+.fee-donuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-4); margin: var(--space-4) 0 var(--space-6); }
+.fee-donut-card { margin: 0; min-width: 0; background: var(--surface-elevated); border: 1px solid var(--border-hairline); border-radius: var(--radius); padding: var(--space-4); display: grid; gap: var(--space-3); justify-items: center; }
+.fee-donut-card figcaption { font-weight: 700; font-size: var(--fs-h3, 1.15rem); }
+.fee-donut { position: relative; width: min(180px, 100%); aspect-ratio: 1; border-radius: 50%; }
+.fee-donut > span { position: absolute; inset: 22%; border-radius: 50%; background: var(--surface-elevated); display: grid; place-content: center; text-align: center; font-size: var(--fs-caption); color: var(--text-secondary); line-height: 1.3; }
+.fee-donut > span b { display: block; font-size: 1.35rem; color: var(--text-primary); }
+.fee-donut-card ul { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: var(--space-1); font-size: var(--fs-caption); }
+.fee-donut-card li { margin: 0; display: flex; align-items: center; gap: var(--space-2); }
+.fee-donut-card li b { margin-left: auto; }
+.fee-donut-card li i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.fee-donut-card .fee-total { border-top: 1px solid var(--border-hairline); padding-top: var(--space-1); font-weight: 600; }
+.fee-chart { display: grid; gap: var(--space-6); }
+.fee-group { display: grid; gap: var(--space-2); }
+.fee-row { display: grid; grid-template-columns: minmax(0, 7em) minmax(0, 1fr) 4.5em; align-items: center; gap: var(--space-3); }
+.fee-row > span:last-child { text-align: right; font-weight: 700; }
+.fee-track { display: flex; gap: 2px; height: 16px; }
+.fee-track i { display: block; height: 100%; min-width: 3px; }
+.fee-track i:first-child { border-radius: 4px 0 0 4px; } .fee-track i:last-child { border-radius: 0 4px 4px 0; } .fee-track i:only-child { border-radius: 4px; }
+@media (max-width: 600px) { .fee-row { grid-template-columns: minmax(0, 1fr) 4.5em; row-gap: var(--space-1); } .fee-track { grid-column: 1 / -1; grid-row: 2; } }
+.fee-donut-card { align-content: start; }
+.fee-group + .fee-group { margin-top: var(--space-6); }
+.fee-group > b { padding-bottom: var(--space-1); border-bottom: 1px solid var(--border-hairline); }
+@media (max-width: 600px) { .fee-donut-card { grid-template-columns: 120px minmax(0, 1fr); justify-items: stretch; align-items: center; } .fee-donut-card figcaption { grid-column: 1 / -1; text-align: center; } .fee-donut > span b { font-size: 1.05rem; } .fee-donut > span { font-size: 0.7rem; } }
+.fee-row { grid-template-columns: minmax(0, 7em) minmax(0, 1fr) 4.5em 5em; }
+.fee-row > span:last-child { text-align: right; font-weight: 700; }
+.fee-row > span:nth-last-child(2) { text-align: right; color: var(--text-secondary); }
+.fee-net { color: var(--accent); }
+.fee-head { font-size: var(--fs-caption); color: var(--text-secondary); margin-bottom: calc(-1 * var(--space-3)); }
+.fee-head > span:last-child { color: var(--text-secondary); }
+@media (max-width: 600px) { .fee-row { grid-template-columns: minmax(0, 1fr) 4.5em 5em; } .fee-track { grid-column: 1 / -1; grid-row: 2; } .fee-head > span:nth-child(2) { display: none; } }
