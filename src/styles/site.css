@@ -1230,3 +1230,13 @@ main[data-type="news"] .shot__more .shot__credit { font-size: var(--fs-caption);
 .fee-head { font-size: var(--fs-caption); color: var(--text-secondary); margin-bottom: calc(-1 * var(--space-3)); }
 .fee-head > span:last-child { color: var(--text-secondary); }
 @media (max-width: 600px) { .fee-row { grid-template-columns: minmax(0, 1fr) 4.5em 5em; } .fee-track { grid-column: 1 / -1; grid-row: 2; } .fee-head > span:nth-child(2) { display: none; } }
+
+/* framed numbered items in long analysis posts (owner, 20 Dec 2026: "กรอบจางๆ แยกแต่ละข้อ") */
+.issue-box { border: 1px solid var(--border-hairline); border-radius: var(--radius); background: var(--surface-elevated); padding: var(--space-4) var(--space-6); margin: var(--space-6) 0; min-width: 0; }
+.issue-box > h3:first-child { margin-top: 0; }
+@media (max-width: 768px) { .issue-box { padding: var(--space-4); } }
+.issue-box > .split, .issue-box > .tint-grid, .issue-box > .news-cards, .issue-box > .prose + .prose { margin-block: var(--space-6); }
+.issue-box > :last-child { margin-bottom: 0; }
+/* small logo figure inside a split (zoomable, does not dominate the text) */
+.news-fig--logo .news-fig__img { max-width: 240px; margin-inline: auto; }
+.news-fig--logo figcaption { text-align: center; }

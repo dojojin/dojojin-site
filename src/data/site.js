@@ -30,6 +30,7 @@ export const TOPICS = {
   software: { name: "ซอฟต์แวร์" },
   computer: { name: "คอมพิวเตอร์ & แท็บเล็ต" },
   ecommerce: { name: "ขายของออนไลน์" },
+  movie: { name: "ภาพยนตร์ & ซีรีส์" },
 };
 // Tags (field `tags`, any number) — brand / product kind / technique. Only tags listed here are allowed
 // (the build fails otherwise), so the same thing never ends up under two spellings. Each has a page at /tag/<key>/.
@@ -59,6 +60,7 @@ export const TAGS = {
   nissan: "Nissan", "motor-show": "งานมอเตอร์โชว์", tax: "ภาษี",
   microsoft: "Microsoft", windows: "Windows", openai: "OpenAI", amazon: "Amazon", firefox: "Firefox", app: "แอปแนะนำ", wearable: "อุปกรณ์สวมใส่", health: "สุขภาพ", "smart-home": "สมาร์ตโฮม", "social-media": "โซเชียลมีเดีย", "open-source": "โอเพนซอร์ส", pixel: "Pixel",
   shopee: "Shopee", lazada: "Lazada", tiktok: "TikTok", kaidee: "Kaidee", facebook: "Facebook",
+  marvel: "Marvel", mcu: "MCU", avengers: "Avengers", disney: "Disney",
 };
 
 // Filter chips on /news/. "pr" = the post has a `pr` field (sending organisation); the rest = field `section`.
