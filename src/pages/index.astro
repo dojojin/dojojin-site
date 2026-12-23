@@ -40,7 +40,7 @@ const first = { href: f0.href, title: f0.title, cover: f0.cover, kind: TYPES[f0.
   <section class="hero me">
     <div class="wrap me__grid">
       <div class="me__text">
-        <p class="me__who"><img src="/logo-80.webp" width="40" height="40" alt="" /><span>รีวิว · ความรู้ · ข่าว · ท่องเที่ยว</span></p>
+        <p class="me__who"><img data-egg style="touch-action:manipulation" src="/logo-80.webp" width="40" height="40" alt="" /><span>รีวิว · ความรู้ · ข่าว · ท่องเที่ยว</span></p>
         <h1 class="me__title"><span>ซื้อจริง ใช้จริง ไปจริง</span> <span>แล้วมาเล่าให้ฟัง</span></h1>
         <p class="lead">ผม ปอ Dojo-mAn ชอบถ่ายรูป ชอบเที่ยว ชอบลองของใหม่ ๆ ที่นี่มีรีวิวของที่ซื้อมาใช้เอง ร้านอร่อยที่ไปจ่ายเงินเอง เรื่องไอทีที่เล่าให้เข้าใจง่าย และข่าวที่มีประโยชน์ที่อยากบอกต่อครับ</p>
         {/* phones: the 6 promises fold behind "รู้จักผม" so the first story shows on the first screen (5 Dec 2026); desktop opens it before paint */}
@@ -151,6 +151,14 @@ const first = { href: f0.href, title: f0.title, cover: f0.cover, kind: TYPES[f0.
 
     </div>
   </main>
+  <script>
+    // Easter egg: tap the hero logo 7 times within 3 s. Loaded only when it fires.
+    let taps = [];
+    document.querySelector('[data-egg]')?.addEventListener('click', () => {
+      const now = Date.now(); taps = [...taps, now].filter((t) => now - t < 3000);
+      if (taps.length >= 7) { taps = []; import('../eggs/bio.js').then((m) => m.open()); }
+    });
+  </script>
 </Base>
 
 <script>

@@ -1,0 +1,41 @@
+:host{all:initial}
+*{box-sizing:border-box}
+dialog.page{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden auto;overscroll-behavior:contain;scroll-padding-top:68px;color-scheme:light;background:#faf8f1;color:#192e33;font:17px/1.88 'Bio Plex','IBM Plex Sans Thai',Tahoma,sans-serif;overflow-wrap:anywhere;text-align:left;-webkit-text-size-adjust:100%}
+dialog.page:focus{outline:0}
+dialog.page::backdrop{background:#103635}
+header{background:#103635;color:white}main,.top,.hero{max-width:1130px;margin:auto;padding:0 4%}
+.sticky{background:#103635;position:sticky;top:0;z-index:2;border-bottom:1px solid #ffffff25}
+.top{display:flex;align-items:center;gap:20px;height:56px}
+.top a,.top button{background:none;color:white;font:14px 'Bio Plex','IBM Plex Sans Thai',sans-serif;text-decoration:none;cursor:pointer;border:0;padding:10px 4px;white-space:nowrap}
+.top .brand{margin-right:auto;font:bold 16px monospace;color:#e9f99a}
+.top button{border:1px solid #ffffff55;border-radius:5px;padding:6px 12px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #cadf81;outline-offset:2px}
+.hero{padding-block:60px;position:relative;isolation:isolate;overflow:hidden}.hero p{max-width:640px;color:#d1e1db;margin:24px 0}.hero svg{position:absolute;right:2%;top:12%;width:29%;z-index:-1}
+h1{font-size:clamp(32px,5vw,64px);line-height:1.35;margin:16px 0 0;letter-spacing:-.03em}
+header strong{display:block;font:18px/1.6 monospace;color:#d9f19d}
+label,small,cite{font:bold 13px/1.7 monospace,'Bio Plex';color:#a24425}header label{color:#e6bd93;letter-spacing:1px}header .date{color:white}
+.cta{background:#daef9e;color:#123736;display:inline-block;border-radius:5px;text-decoration:none;padding:7px 16px;font-weight:bold;font-size:15px}
+main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:6%}
+nav{position:sticky;top:80px;align-self:start;max-height:85vh;overflow:auto;margin-top:42px;scrollbar-width:thin}
+nav a{display:block;color:#455754;text-decoration:none;padding:3px 5px;font-size:14px}nav a:hover,nav .on{background:#e4ecdd;color:#144d44;font-weight:bold}nav .on{border-left:3px solid #237456}
+small{margin-right:10px}section{padding:44px 0;border-bottom:1px solid #bbc9bc}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.35;margin:8px 0 24px}h3{font-size:21px;line-height:1.55;color:#126354;margin:30px 0 4px}h3+p{margin-top:6px}
+.lead{font-size:1.12em;color:#115449}.note{font-size:14px;color:#52645f}
+a.in{color:#09594f}
+aside,blockquote{background:#eef0df;padding:18px 22px;border-left:4px solid #929e50;font-size:15px;margin:24px 0}
+blockquote{background:#143e3b;color:white;font:bold 22px/1.6 Georgia,'Bio Plex','IBM Plex Sans Thai',serif;border-color:#cadf81}cite{display:block;color:#def598;margin-top:10px}
+figure{margin:24px 0}figure img{display:block;max-width:100%;height:auto;border:1px solid #c9d3c4;border-radius:5px;cursor:zoom-in}figcaption{font-size:14px;line-height:1.6;color:#52645f;margin-top:8px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px}.photos figure{margin:0}.photos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.chips>*{font-size:14px;line-height:1.6;padding:3px 11px;background:#e4ecdd;color:#144d44;border-radius:5px}
+footer{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+footer a,#sources a,.tl td a{font-size:14px;display:block;color:#09594f;text-decoration:none;padding:5px 10px;border:1px solid #b8ccc0;background:#fffffa;border-radius:5px}footer a:hover,#sources a:hover,.tl td a:hover{background:#e1efd8}
+#sources a{margin:6px 0;padding:11px}.tl td a{white-space:nowrap;text-align:center}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:14px 0}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid #d6ddd1;vertical-align:top}th{background:#16453e;color:white}tr:nth-child(even){background:#eff2e8}.sum{font-weight:bold;background:#e2eebf!important}
+td,th{overflow-wrap:break-word}
+#s08 td:nth-last-child(-n+2),#s08 th:nth-last-child(-n+2){text-align:right}
+.bar{background:#eeeee5;position:relative;font-size:15px;padding:5px 10px;margin-bottom:8px}.bar span{float:right}.bar i{position:absolute;left:0;bottom:0;height:4px;background:#258471}
+input{font:inherit;width:100%;padding:8px 12px;border:1px solid #859c92;border-radius:6px;background:white;color:#192e33}output{font-size:14px}
+dialog.zoom{max-width:none;max-height:none;width:100%;height:100%;margin:0;padding:12px;border:0;background:#0b1f1eee;cursor:zoom-out;overflow:auto}dialog.zoom img{display:block;margin:auto;max-width:100%;height:auto}
+@media(max-width:950px){main{display:block}nav{position:static;display:flex;flex-wrap:wrap;gap:4px;margin-top:20px;max-height:none}nav a{background:#ecefe3;font-size:13px;padding:5px 8px}nav .on{border:0}nav small{margin-right:4px}.hero svg{opacity:.13;width:45%}.hero{padding-block:34px}}
+@media(max-width:600px){dialog.page{font-size:16px}.top{gap:8px}.top .brand{font-size:13px}.top a,.top button{font-size:13px}td,th{font-size:13px;padding:8px 4px}.tl td a{padding:3px}blockquote{font-size:18px}section{padding:32px 0}header strong{font-size:14px}.hero svg{opacity:.08}.tl td:first-child{width:23%}}
+@media print{:host{display:none}}
