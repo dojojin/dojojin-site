@@ -10,7 +10,7 @@ const posts = (await getFeed()).map((i) => ({ href: i.href, title: i.title, type
 const types = Object.entries(TYPES).map(([k, v]) => [k, v.name]);
 // Readable names for pages that are not posts (shown under "หน้าอื่น"); anything else shows its path.
 const names = {
-  '/': 'หน้าแรก', '/projects/': 'หน้ารวม Projects', '/guestbook/': 'Guestbook', '/search/': 'ค้นหา', '/lab/': 'Lab (เว็บเก่า)', '/hippocraft/downloads/': 'HippoCraft ดาวน์โหลด',
+  '/': 'หน้าแรก', '/projects/': 'หน้ารวม Projects', '/guestbook/': 'Guestbook', '/search/': 'ค้นหา', '/lab/': 'Lab (เว็บเก่า)', '/about-dojo/': 'ประวัติ (หน้าลับ)', '/hippocraft/downloads/': 'HippoCraft ดาวน์โหลด',
   ...Object.fromEntries(types.map(([k, name]) => [`/${k}/`, `หน้ารวม ${name}`])),
   ...Object.fromEntries((await getCollection('projects')).map((p) => [`/projects/${p.id}/`, `Project: ${p.data.name}`])),
 };
@@ -94,7 +94,7 @@ const names = {
     const ol = $('[data-list]');
     ol.replaceChildren(...list.map((r) => {
       const li = document.createElement('li'), a = document.createElement('a'), meta = document.createElement('span'), n = document.createElement('b');
-      a.href = r.href; a.textContent = r.title;
+      if (r.href !== '/about-dojo/') a.href = r.href; a.textContent = r.title; // the hidden biography has no URL
       meta.className = 'meta';
       meta.textContent = [typeName[r.type] ?? 'หน้าอื่น', r.date && new Date(r.date).toLocaleDateString('th-TH', { dateStyle: 'medium', timeZone: 'Asia/Bangkok' })].filter(Boolean).join(' · ');
       n.textContent = fmt(r.n);

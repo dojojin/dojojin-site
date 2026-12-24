@@ -13,7 +13,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #cadf
 .hero{padding-block:60px;position:relative;isolation:isolate;overflow:hidden}.hero p{max-width:640px;color:#d1e1db;margin:24px 0}.hero svg{position:absolute;right:2%;top:12%;width:29%;z-index:-1}
 h1{font-size:clamp(32px,5vw,64px);line-height:1.35;margin:16px 0 0;letter-spacing:-.03em}
 header strong{display:block;font:18px/1.6 monospace;color:#d9f19d}
-label,small,cite{font:bold 13px/1.7 monospace,'Bio Plex';color:#a24425}header label{color:#e6bd93;letter-spacing:1px}header .date{color:white}
+label,small,cite{font:bold 13px/1.7 monospace,'Bio Plex';color:#a24425}header label{color:#e6bd93;letter-spacing:1px}header .date{color:white}header .date,header .views{display:inline-block}.views{visibility:hidden}.views b{color:#daef9e}
 .cta{background:#daef9e;color:#123736;display:inline-block;border-radius:5px;text-decoration:none;padding:7px 16px;font-weight:bold;font-size:15px}
 main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:6%}
 nav{position:sticky;top:80px;align-self:start;max-height:85vh;overflow:auto;margin-top:42px;scrollbar-width:thin}

@@ -25,7 +25,11 @@ const once = (key) => { try { if (sessionStorage.getItem(key)) return false; ses
   // Count only on production: localhost, the Tailscale preview and *.pages.dev previews read counts but never add to them.
   // Never on /stats/ (the owner's view-count page), nor in a browser where the owner pressed "ไม่นับยอดจากเครื่องนี้" there.
   const off = (() => { try { return localStorage.getItem('dojojin_nocount') === '1'; } catch { return false; } })();
-  if (/^(www\.)?dojojin\.tech$/.test(location.hostname) && !off && !location.pathname.startsWith('/stats/') && !ua.bot && !navigator.webdriver) {
+  const live = /^(www\.)?dojojin\.tech$/.test(location.hostname) && !off && !location.pathname.startsWith('/stats/') && !ua.bot && !navigator.webdriver;
+  const commit = (ws) => fetch(`${api}:commit?key=${apiKey}`, { method: 'POST', body: JSON.stringify({ writes: ws }) }).catch(() => {});
+  // For a view that has no URL of its own (src/eggs/bio.js): same once-per-session rule, returns the total.
+  window.countView = async (key) => { if (live && once(`dojojin_pv:${key}`)) await commit([bump(`pageviews/${key}`)]); return getCount(`pageviews/${key}`); };
+  if (live) {
     if (once(`dojojin_pv:${id}`)) writes.push(bump(`pageviews/${id}`));
     if (once('dojojin_visited')) {
       writes.push(bump('meta/visitors'));
@@ -36,8 +40,7 @@ const once = (key) => { try { if (sessionStorage.getItem(key)) return false; ses
   }
   // One write per commit: a rejected one (bad page id) must not cancel the other.
   // The breakdown goes in its own commit (all five together): if it is rejected, the counts above still land.
-  await Promise.all([...writes.map((w) => [w]), ...(breakdown.length ? [breakdown] : [])]
-    .map((ws) => fetch(`${api}:commit?key=${apiKey}`, { method: 'POST', body: JSON.stringify({ writes: ws }) }).catch(() => {})));
+  await Promise.all([...writes.map((w) => [w]), ...(breakdown.length ? [breakdown] : [])].map(commit));
 
   const views = document.querySelector('[data-views]');
   if (views) { const n = await getCount(`pageviews/${id}`); if (n) { views.querySelector('b').textContent = fmt(n); views.hidden = false; } }

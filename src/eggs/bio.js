@@ -59,4 +59,5 @@ export async function open() {
   page.focus({ preventScroll: true });
   page.scrollTop = 0;
   mark();
+  window.countView?.('about-dojo').then((n) => { if (n) { $('.views b').textContent = Number(n).toLocaleString('th-TH'); $('.views').style.visibility = 'visible'; } });
 }
