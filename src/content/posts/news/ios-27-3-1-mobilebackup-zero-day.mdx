@@ -1,0 +1,126 @@
+---
+title: "iOS 27.3.1 อุดช่องโหว่ zero-day ใน MobileBackup ที่ Apple บอกว่าอาจถูกใช้โจมตีบุคคลเป้าหมายแล้ว"
+topic: smartphone
+type: news
+tags: [apple, security]
+date: 2026-12-28T00:19:00+07:00
+section: security
+sourceName: "Apple (เอกสารความปลอดภัย iOS 27.3.1)"
+sourceUrl: "https://support.apple.com/en-us/150281"
+description: "Apple ออก iOS 27.3.1 และ iPadOS 27.3.1 แก้ช่องโหว่ MobileBackup (CVE-2026-145459) ที่ Apple รับทราบรายงานว่าอาจถูกใช้โจมตีบุคคลเป้าหมายบน iOS รุ่นก่อน 27.3 ใช้ได้กับ iPhone 11 ขึ้นไป"
+kicker: "ข่าวเทคโนโลยี · ความปลอดภัยไซเบอร์"
+lead: "ใครใช้ iPhone 11 ขึ้นไป หรือ iPad ที่รองรับ อัปเดตเป็น 27.3.1 ได้เลยครับ รุ่นนี้อุดช่องโหว่ใน MobileBackup (ส่วนที่เกี่ยวกับการสำรองข้อมูล) ที่ Apple บอกว่ามีรายงานว่าอาจถูกใช้โจมตีบุคคลเป้าหมายบางคนไปแล้ว"
+meta: "เรียบเรียงจากเอกสารความปลอดภัยของ Apple, รายการ KEV ของ CISA และ The Register · ข้อมูล ณ 28 ธันวาคม 2569"
+cover: "/media/posts/news/ios-27-3-1-mobilebackup-zero-day/cover.jpg"
+coverAlt: "ปกข่าว iOS 27.3.1 มาแล้ว อุดช่องโหว่ที่อาจถูกใช้โจมตี · ใช้ได้กับ iPhone 11 ขึ้นไป"
+---
+
+<section class="section">
+
+## เกิดอะไรขึ้น
+
+<div class="prose">
+
+Apple ปล่อย **iOS 27.3.1** และ **iPadOS 27.3.1** เมื่อวันที่ 21 ธันวาคม 2569 ครับ เรื่องใหญ่ของรอบนี้คือช่องโหว่แบบ zero-day (ช่องโหว่ที่อาจถูกใช้โจมตีก่อนมีแพตช์ออกมา) รหัส **CVE-2026-145459** (เลขทะเบียนช่องโหว่สากล)
+
+ถ้าเครื่องไปเปิดไฟล์ฐานข้อมูล SQLite ที่คนร้ายทำขึ้นมา คนร้ายอาจสั่งรันโค้ดในเครื่องเราได้ Apple แก้ด้วยการจำกัดว่าตอนสำรองข้อมูล ระบบจะเปิดฐานข้อมูลจากโฟลเดอร์ไหนได้บ้าง
+
+ส่วนเรื่องการโจมตี Apple เขียนไว้ว่า "Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3." แปลว่า Apple รับทราบรายงานว่าช่องโหว่นี้อาจถูกใช้ในการโจมตีที่ซับซ้อนมาก เจาะจงเป้าหมายเป็นรายคน บน iOS รุ่นก่อน 27.3 ครับ
+
+Apple ยังไม่ได้บอกว่าใครโจมตี ใครโดน หรือโดนกี่คน
+
+คนที่ Apple ให้เครดิตว่าพบช่องโหว่นี้คือ Maddie Stone จาก OpenAI และ Bill Marczak จาก The Citizen Lab (ห้องวิจัยของมหาวิทยาลัยโทรอนโต)
+
+ฝั่ง CISA (หน่วยงานความมั่นคงไซเบอร์ของสหรัฐฯ) ใส่ช่องโหว่นี้ในรายการช่องโหว่ที่ถูกใช้โจมตีจริงเมื่อ 22 ธันวาคม 2569 และให้หน่วยงานรัฐบาลกลางสหรัฐฯ จัดการภายใน 25 ธันวาคม
+
+</div>
+
+</section>
+
+<section class="section">
+
+## เครื่องไหนได้แพตช์
+
+<div class="prose">
+
+<div class="table-frame">
+
+| ระบบ | อุปกรณ์ | แก้ MobileBackup ไหม |
+| --- | --- | --- |
+| **iOS / iPadOS 27.3.1** | iPhone 11 ขึ้นไป, iPad Pro 12.9 นิ้ว รุ่นที่ 4 ขึ้นไป, iPad Pro 11 นิ้ว รุ่นที่ 2 ขึ้นไป, iPad Air รุ่นที่ 4 ขึ้นไป, iPad รุ่นที่ 9 ขึ้นไป, iPad mini รุ่นที่ 6 ขึ้นไป | **แก้** |
+| **iOS / iPadOS 18.7.13** | iPhone XS, XS Max, XR และ iPad รุ่นที่ 7 | ไม่มีในรายการ |
+| **iPadOS 26.7.5** | iPad Pro 12.9 นิ้ว รุ่นที่ 3, iPad Pro 11 นิ้ว รุ่นที่ 1, iPad Air รุ่นที่ 3, iPad รุ่นที่ 8, iPad mini รุ่นที่ 5 | ไม่มีในรายการ |
+| **macOS Golden Gate 27.3.1** | Mac ที่ใช้ macOS Golden Gate | ไม่มีในรายการ |
+
+</div>
+
+เครื่องรุ่นเก่ายังได้อัปเดตวันเดียวกันนะครับ แต่ในเอกสารของ iOS 18.7.13 และ iPadOS 26.7.5 ไม่มีรายการ MobileBackup และ Apple ไม่ได้บอกว่ารุ่นเหล่านี้โดนช่องโหว่นี้ด้วยหรือเปล่า ผมว่ายังไงก็ควรอัปเดตครับ เพราะรอบนี้แก้ช่องโหว่เรื่องการตรวจใบรับรองด้วย ซึ่งคนที่คุมเครือข่ายอาจใช้ดักข้อมูลได้
+
+ส่วน iOS 27.3.1 แก้เพิ่มอีก 2 เรื่อง คือเรื่องใบรับรองเดียวกันนี้ กับช่องโหว่ใน WebKit (ตัวแสดงผลเว็บ) ที่เว็บอาจรู้ IP ของเราได้แม้เปิด Private Relay (ฟีเจอร์ซ่อน IP ของ Apple)
+
+ถ้าอยากรู้ว่า iOS 27.3 ที่ออกก่อนหน้านี้มีอะไรใหม่ อ่านได้ที่ [ข่าว iOS 27.3](/news/ios-27-3-siri-ai-health-release/) ครับ
+
+</div>
+
+</section>
+
+<section class="section">
+
+## คนใช้ในไทยต้องทำอะไร
+
+<div class="split">
+
+<div class="prose">
+
+หน้าซัพพอร์ตภาษาไทยของ Apple แสดง 27.3.1 เป็นรุ่นล่าสุดแล้วครับ ถ้าเครื่องอยู่ในรายชื่อ อัปเดตตามนี้ได้เลย
+
+1. สำรองข้อมูล เสียบสายชาร์จ และต่อ Wi-Fi
+2. เปิด **การตั้งค่า > ทั่วไป > รายการอัปเดตซอฟต์แวร์**
+3. แตะดาวน์โหลดและติดตั้ง
+
+ในหน้าอัปเดตของเครื่องมีเมนู "รายการอัปเดตอัตโนมัติ" ด้วย เปิดทิ้งไว้ได้ครับ
+
+ฝั่ง Mac ให้เข้าเมนู Apple > การตั้งค่าระบบ > ทั่วไป > รายการอัปเดตซอฟต์แวร์
+
+ผมว่าคนทั่วไปไม่ต้องตกใจครับ Apple พูดถึงการโจมตีแบบเจาะจงตัวบุคคล แค่อัปเดตให้เรียบร้อยก็พอ ส่วนใครที่ทำงานเสี่ยงตกเป็นเป้า ลองดู [โหมดล็อกดาวน์ (Lockdown Mode)](https://support.apple.com/th-th/105120) เพิ่มได้ แลกกับบางฟังก์ชันที่จะใช้ได้จำกัด แต่ Apple ไม่ได้บอกว่าโหมดนี้กันช่องโหว่ตัวนี้ได้หรือเปล่า
+
+</div>
+
+<figure class="news-fig news-fig--zoom">
+<div class="news-fig__img"><img src="/media/posts/news/ios-27-3-1-mobilebackup-zero-day/photo-1.jpg" width="1600" height="1200" loading="lazy" alt="หน้าจอ iPhone ภาษาไทยจาก Apple แสดงเมนูรายการอัปเดตซอฟต์แวร์และปุ่มอัปเดตตอนนี้" /></div>
+<figcaption>ตัวอย่างหน้าอัปเดตจากคู่มือ Apple เลขเวอร์ชันในภาพเป็นของตัวอย่าง <span class="news-fig__credit">ภาพ: Apple · <a href="https://support.apple.com/th-th/118575" rel="noopener">support.apple.com</a></span></figcaption>
+</figure>
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- Apple (21 ธ.ค. 2569): [About the security content of iOS 27.3.1 and iPadOS 27.3.1](https://support.apple.com/en-us/150281)
+- Apple: [iOS 18.7.13](https://support.apple.com/en-us/150283), [iPadOS 26.7.5](https://support.apple.com/en-us/150282), [macOS Golden Gate 27.3.1](https://support.apple.com/en-us/150285)
+- Apple: [การอัปเดตความปลอดภัยของ Apple](https://support.apple.com/th-th/100100)
+- Apple: [อัปเดต iPhone หรือ iPad](https://support.apple.com/th-th/118575), [อัปเดต Mac](https://support.apple.com/th-th/108382), [เกี่ยวกับโหมดล็อกดาวน์](https://support.apple.com/th-th/105120)
+- CISA (22 ธ.ค. 2569): [Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+- The Register (22 ธ.ค. 2569): [Apple wraps up another iPhone zero-day just in time for Christmas](https://www.theregister.com/security/2026/12/22/apple-wraps-up-another-iphone-zero-day-just-in-time-for-christmas/5318126)
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech · ภาพพื้นปก: Apple
+- ภาพในเนื้อข่าว: Apple (<a href="https://support.apple.com/th-th/118575" rel="noopener">support.apple.com</a>)
+
+</div>
+
+</section>
