@@ -1,0 +1,177 @@
+---
+title: "พบ backdoor ในแพ็กเกจ anacron ทางการของ Debian รุ่นพัฒนา และ Ubuntu 26.10"
+topic: infra-ai
+type: news
+tags: [security, google]
+date: 2026-12-28T00:09:00+07:00
+section: security
+sourceName: "Google Security (oss-security), Debian, Ubuntu และ Tenable"
+sourceUrl: "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+description: "Google Security พบ backdoor ในแพ็กเกจ anacron 2.3-46 ถึง 2.3-53 ของ Debian สาย testing/unstable และ Ubuntu 26.10 ก็โดนตามประกาศของ Ubuntu ตอนนี้มีแพตช์แล้ว ส่วน Debian 12, 13 และ Ubuntu LTS ไม่โดน"
+kicker: "ความปลอดภัยไซเบอร์ · Linux"
+lead: "เรื่องนี้เกี่ยวกับคนใช้ Linux ครับ Google Security พบ backdoor (ประตูลับ) ใน anacron โปรแกรมตั้งเวลางานที่อยู่ในคลังแพ็กเกจของ Debian เอง ที่โดนคือ Debian สายพัฒนา (testing/unstable) และ Ubuntu 26.10 ตามประกาศของ Ubuntu ส่วน Debian 12, 13 และ Ubuntu LTS (รุ่นซัพพอร์ตยาว) ไม่โดน ตอนนี้มีรุ่นแก้แล้ว ใครใช้รุ่นที่โดนควรอัปเดตครับ"
+meta: "เรียบเรียงจากประกาศของ Google Security, Debian, Ubuntu และบทความของ Tenable · ข้อมูล ณ 28 ธันวาคม 2569"
+cover: "/media/posts/news/anacron-backdoor-debian-ubuntu/cover.jpg"
+coverAlt: "ปกข่าว ประตูลับใน anacron อยู่ในแพ็กเกจของ Debian เอง · Ubuntu 26.10 และ Debian รุ่นพัฒนา มีแพตช์แล้ว"
+---
+
+<section class="section">
+
+## เกิดอะไรขึ้น
+
+<div class="split">
+
+<div class="prose">
+
+anacron เป็นตัวตั้งเวลางานบน Linux สำหรับเครื่องที่ไม่ได้เปิดตลอด งานไหนพลาดรอบไป พอเปิดเครื่องมันจะรันตามให้ครับ ปกติมันทำงานด้วยสิทธิ์ root (สิทธิ์สูงสุดของเครื่อง)
+
+ทีม Google Security ตรวจแพ็กเกจของ Debian แล้วเจอว่ารุ่น **2.3-46 ถึง 2.3-53** มีโค้ดลับซ่อนอยู่ เรื่องนี้ได้เลข CVE-2026-159651 (CVE คือเลขทะเบียนช่องโหว่สากล) คะแนนความรุนแรง 7.0 จาก 10
+
+โค้ดนี้เข้ามาพร้อมแพตช์แก้บั๊กครับ ผู้ร่วมพัฒนาที่ใช้ชื่อ Henri P รายงานบั๊ก เขียนแพตช์เอง แล้ว Debian รับเข้าแพ็กเกจ ตัวแพตช์บอกว่าช่วยตรวจว่าสคริปต์โดนแก้หรือเปล่า แต่มี backdoor แฝงมาด้วย
+
+</div>
+
+<figure class="news-fig news-fig--zoom">
+<div class="news-fig__img"><img src="/media/posts/news/anacron-backdoor-debian-ubuntu/photo-1.jpg" width="1600" height="900" loading="lazy" alt="หน้าจอเดสก์ท็อปเริ่มต้นของ Ubuntu 26.10" /></div>
+<figcaption>เดสก์ท็อปของ Ubuntu 26.10 ซึ่งติดตั้ง anacron มาให้ตั้งแต่แรก <span class="news-fig__credit">ภาพ: Canonical · <a href="https://commons.wikimedia.org/wiki/File:Ubuntu_26.10_default_desktop_light_-_English.png" rel="noopener">Wikimedia Commons</a> (GPL)</span></figcaption>
+</figure>
+
+</div>
+
+</section>
+
+<section class="section">
+
+## มันทำอะไรได้
+
+<div class="prose">
+
+ถ้ามีไฟล์ใน /tmp ที่ตรงเงื่อนไข anacron จะเอาเนื้อไฟล์นั้นไปรันเป็น root และซ่อนงานนี้ไม่ให้ขึ้นใน log (บันทึกการทำงาน) ของตัวเองครับ
+
+<div class="news-stats">
+<div class="news-stat"><b>2.3-46 ถึง 2.3-53</b>ช่วงรุ่นที่ Google Security ระบุ (Ubuntu มีรุ่นแก้ที่เลขอยู่ในช่วงนี้ ดูตารางด้านล่าง)</div>
+<div class="news-stat"><b>4 KB</b>ขนาดของไฟล์คำสั่งที่ backdoor รอรับ</div>
+<div class="news-stat"><b>7.0</b>คะแนน CVSS (มาตรวัดความรุนแรง เต็ม 10) ระดับสูง</div>
+</div>
+
+โดยทั่วไปผู้โจมตีต้องวางไฟล์ในเครื่องได้ก่อนครับ Tenable มองว่าอาจใช้บัญชีที่มีอยู่แล้ว หรืออาศัยช่องโหว่ของซอฟต์แวร์อื่นที่ทำให้สร้างไฟล์ได้
+
+เนื้อไฟล์ยังต้องตรงกับค่าแฮช (ลายนิ้วมือของไฟล์) ที่ฝังไว้ Google บอกว่ายังไม่รู้ว่าไฟล์จริงคืออะไร คาดว่าเป็นตัวเปิดทางให้โหลดคำสั่งอื่นต่อ
+
+โพสต์ของ Google ไม่ได้รายงานว่ามีใครเอาไปใช้โจมตี แต่ Tenable เตือนว่าไม่ได้แปลว่าไม่เคยครับ
+
+</div>
+
+</section>
+
+<section class="section">
+
+## ลำดับเหตุการณ์
+
+<div class="prose">
+
+<ol class="news-tl">
+<li><span class="news-tl__date">19 พ.ย. 2568, 02:35</span><div>มีการรายงานบั๊กที่ขอให้ anacron ตรวจสคริปต์</div></li>
+<li><span class="news-tl__date">18 ธ.ค. 2568</span><div>Debian ออก 2.3-46 พร้อมแพตช์นั้น</div></li>
+<li><span class="news-tl__date">15 ต.ค. 2569</span><div>Ubuntu 26.10 ออกตัวจริง โดยรุ่นเดสก์ท็อปมีรุ่นที่โดนติดมา</div></li>
+<li><span class="news-tl__date">23 ธ.ค. 2569</span><div>Google แจ้งทีมความปลอดภัยของ Debian</div></li>
+<li><span class="news-tl__date">24 ธ.ค. 2569, 13:18</span><div>Debian ออก 2.3-53.1 ถอดโค้ดออก (เวลาตาม changelog)</div></li>
+<li><span class="news-tl__date">24 ธ.ค. 2569, 14:59</span><div>Google Security เปิดเผยต่อสาธารณะ</div></li>
+<li><span class="news-tl__date">25 ธ.ค. 2569</span><div>Ubuntu ออกประกาศ USN-9926-1 พร้อมรุ่นแก้</div></li>
+</ol>
+
+รายการที่บอกเวลาไว้ ผมแปลงเป็นเวลาไทยแล้วครับ
+
+</div>
+
+</section>
+
+<section class="section">
+
+## ใครโดน ใครไม่โดน
+
+<div class="prose">
+
+<div class="table-frame">
+
+| ระบบ | สถานะ | รุ่นที่แก้แล้ว |
+| --- | --- | --- |
+| **Ubuntu 26.10** | โดน (2.3-50ubuntu1) | 2.3-50ubuntu1.1 |
+| **Debian testing / unstable** | โดน | 2.3-53.1 |
+| **Kali Linux (rolling)** | โดน | 2.3-53.1 |
+| **Debian 12 และ 13** | ไม่โดน | ไม่ต้องแก้เรื่องนี้ |
+| **Ubuntu 22.04, 24.04, 26.04 LTS** (รุ่นซัพพอร์ตยาว) | ไม่โดน | ไม่ต้องแก้เรื่องนี้ |
+
+</div>
+
+รุ่นที่มีปัญหาออกทางสาย experimental (รุ่นทดลอง) ของ Debian ด้วย
+
+จุดที่ต้องระวังคือ รุ่นแก้ของ Ubuntu 26.10 ต่างจากรุ่นที่โดนแค่ **.1** ตัวท้าย อ่านเลขให้ครบนะครับ
+
+ใน Ubuntu 26.10 รุ่นเดสก์ท็อปและ flavor ทางการ (รุ่นย่อยที่ใช้หน้าจอคนละแบบ เช่น Kubuntu, Xubuntu) มี anacron มาตั้งแต่แรก ส่วนรายการแพ็กเกจของรุ่น server, WSL (Linux ที่รันใน Windows) และ cloud ไม่มี แต่แพ็กเกจอื่นอาจดึงมาลงได้
+
+ผมว่าใครใช้ดิสโทรอื่น (ระบบ Linux แต่ละค่าย) ที่ต่อยอดจาก Debian ก็ควรเช็กรุ่นเหมือนกัน เช่น Raspbian testing ซึ่ง ณ 25 ธันวาคม 2569 ดัชนีแพ็กเกจยังแสดงรุ่น 2.3-53 อยู่ อัปเดตตามปกติจึงยังไม่ได้ตัวแก้
+
+ข้อมูลเรื่อง Kali, Raspbian และรุ่นไหนมี anacron ติดมาแต่แรก เป็นผลตรวจของ Tenable ณ 25 ธันวาคม 2569 ครับ
+
+</div>
+
+</section>
+
+<section class="section">
+
+## คนใช้ในไทยต้องทำอะไร
+
+<div class="prose">
+
+ประกาศของ Google Security, Debian และ Ubuntu ไม่ได้บอกจำนวนเครื่องหรือประเทศที่ได้รับผลกระทบครับ แต่ถ้าใช้ Ubuntu 26.10, Kali หรือ Debian testing/unstable อยู่ในไทย ก็ต้องเช็กเหมือนกัน
+
+เช็กรุ่นด้วยคำสั่งนี้ (ตามคำแนะนำของ Tenable) แล้วดูบรรทัด Installed ถ้าขึ้น (none) คือไม่ได้ลง anacron
+
+```bash
+apt-cache policy anacron
+```
+
+ถ้าเป็นรุ่นที่โดน ให้อัปเดตระบบ บน Ubuntu ใช้สองคำสั่งนี้ แล้วเช็กรุ่นซ้ำอีกรอบ
+
+```bash
+sudo apt update
+sudo apt upgrade
+```
+
+อัปเดตแล้ว backdoor จะหายไป แต่ไม่ได้บอกว่าก่อนหน้านี้มีใครใช้มันไปแล้วหรือยังครับ Tenable แนะนำว่าถ้ามีผู้ใช้หรือซอฟต์แวร์ที่ไม่ไว้ใจวางไฟล์ในเครื่องได้ ควรตรวจหาร่องรอยการบุกรุกต่อด้วย
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- Google Security โดย Charlie Schaezlein (24 ธ.ค. 2569): <a href="https://www.openwall.com/lists/oss-security/2026/12/24/12" rel="noopener">backdoor in upstream anacron since Dec 2025</a>
+- Debian Security Tracker: <a href="https://security-tracker.debian.org/tracker/CVE-2026-159651" rel="noopener">CVE-2026-159651</a>
+- Debian: <a href="https://tracker.debian.org/media/packages/a/anacron/changelog-2.3-53.1" rel="noopener">changelog ของ anacron</a> และ <a href="https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1120956" rel="noopener">บั๊ก 1120956</a>
+- Ubuntu (25 ธ.ค. 2569): <a href="https://ubuntu.com/security/notices/USN-9926-1" rel="noopener">USN-9926-1</a> และ <a href="https://ubuntu.com/security/CVE-2026-159651" rel="noopener">CVE-2026-159651</a>
+- Ubuntu: <a href="https://documentation.ubuntu.com/server/how-to/software/package-management/" rel="noopener">วิธีอัปเดตแพ็กเกจ</a>
+- Tenable (25 ธ.ค. 2569): <a href="https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor" rel="noopener">คำถามที่พบบ่อยเรื่อง CVE-2026-159651</a>
+- Security Affairs (26 ธ.ค. 2569): <a href="https://securityaffairs.com/206448/security/cve-2026-159651-google-uncovers-hidden-root-backdoor-in-linux-anacron.html" rel="noopener">Google Uncovers Hidden Root Backdoor in Linux Anacron</a>
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech · ภาพพื้นปก: Canonical (<a href="https://commons.wikimedia.org/wiki/File:Ubuntu_26.10_alternate_wallpaper_-_English.png" rel="noopener">Wikimedia Commons</a>, GPL)
+- ภาพในเนื้อข่าว: Canonical (<a href="https://commons.wikimedia.org/wiki/File:Ubuntu_26.10_default_desktop_light_-_English.png" rel="noopener">Wikimedia Commons</a>, GPL)
+
+</div>
+
+</section>
