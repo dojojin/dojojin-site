@@ -5,7 +5,7 @@ order: 3
 icon: /media/projects/hippocraft/icon.png
 summary: โปรแกรมอ่านและแก้ไข PDF ที่เข้าใจภาษาไทยจริง ๆ แก้ข้อความไทยในเอกสารเดิม ส่งออกเป็น Word อ่านเอกสารสแกนด้วย OCR ไทย ใช้ได้ทั้งบนเว็บและแบบลงเครื่อง ไฟล์ไม่ถูกอัปโหลด
 facts:
-  - [รุ่นล่าสุด, "0.18.1-th27.60.b4783 (ตรงกับ PdfCraft 0.18.1) · 12 ธ.ค. 2569 · รุ่นลงเครื่อง (รุ่นเว็บยังเป็น th26.10v · Microsoft Store ยังเป็น b4713)"]
+  - [รุ่นล่าสุด, "0.18.1-th30.6.b4812 (ตรงกับ PdfCraft 0.18.1) · 28 ธ.ค. 2569 · รุ่นลงเครื่อง (รุ่นเว็บยังเป็น th26.10v · Microsoft Store ยังเป็นรุ่นเก่ากว่า รุ่นใหม่รอผลตรวจ)"]
   - [ดาวน์โหลด, "dojojin.tech/hippocraft/downloads/"]
   - [เขียนด้วย, Rust]
   - [ใช้ได้บน, "เว็บ pdf.dojojin.tech · Windows (x64, x86, ARM64) · macOS (Universal) · Linux x86_64 และ ARM64 (AppImage, .deb)"]
@@ -45,7 +45,7 @@ import shots from './hippocraft.shots.json';
 
 </section>
 
-<p class="hero-links"><a href="/news/hippocraft-b4783/">ข่าวรุ่นล่าสุด b4783</a><a href="#easy">อ่านแบบง่าย</a><a href="#new">ฟังก์ชันใหม่ในรุ่นนี้</a><a href="#tech">รายละเอียดทางเทคนิค</a><a href="/hippocraft/downloads/">ดาวน์โหลด</a></p>
+<p class="hero-links"><a href="/news/hippocraft-b4812/">ข่าวรุ่นล่าสุด b4812</a><a href="#easy">อ่านแบบง่าย</a><a href="#new">ฟังก์ชันใหม่ในรุ่นนี้</a><a href="#tech">รายละเอียดทางเทคนิค</a><a href="/hippocraft/downloads/">ดาวน์โหลด</a></p>
 
 <section class="section" id="easy">
 
@@ -128,12 +128,12 @@ HippoCraft รุ่นเว็บเปิดรับลงทะเบีย
 
 ไฟล์ PDF ประมวลผลในเบราว์เซอร์บนเครื่องของคุณ **ไม่ถูกอัปโหลด** ขึ้นเซิร์ฟเวอร์
 
-รุ่นเว็บตอนนี้ยังเป็นรุ่นเก่ากว่า (th26.10v) ฟีเจอร์ใหม่ของรุ่นลงเครื่อง b4713 และ b4783 เช่น OCR ไทยชุดใหม่ ยังไม่มีในรุ่นเว็บ
+รุ่นเว็บตอนนี้ยังเป็นรุ่นเก่ากว่า (th26.10v) ฟีเจอร์ใหม่ของรุ่นลงเครื่อง b4713, b4783 และ b4812 เช่น OCR ไทยชุดใหม่ ยังไม่มีในรุ่นเว็บ
 
 </div>
 <div class="note">
 
-### โปรแกรมลงเครื่อง (รุ่น 0.18.1-th27.60.b4783)
+### โปรแกรมลงเครื่อง (รุ่น 0.18.1-th30.6.b4812)
 
 Windows (x64 · x86 · ARM64 · Portable) · macOS Universal + CLI · Linux x86_64 และ ARM64: AppImage · .deb · CLI
 
@@ -146,7 +146,39 @@ Windows (x64 · x86 · ARM64 · Portable) · macOS Universal + CLI · Linux x86_
 
 <section class="section" id="new">
 
-## อัปเดตล่าสุด (0.18.1-th27.60.b4783 · 12 ธ.ค. 2569)
+## อัปเดตล่าสุด (0.18.1-th30.6.b4812 · 28 ธ.ค. 2569)
+
+เทียบกับรุ่น b4783 · อ่านรายละเอียดพร้อมภาพหน้าจอได้ใน<a href="/news/hippocraft-b4812/">ข่าว HippoCraft b4812</a>
+
+<div class="grade-grid">
+  <article class="grade-card">
+    <h3>หน้าตรวจ OCR</h3>
+    <ul>
+      <li>เห็นหน้าเอกสารตั้งแต่เปิด ไม่ต้องกดเริ่มอ่านก่อน</li>
+      <li>คำไทยในวลีเดียวกันมีกรอบแยกของตัวเอง</li>
+      <li>ผลของไฟล์หนึ่งไม่ไปทับอีกไฟล์ และแต่ละไฟล์จำภาษา OCR ของตัวเอง</li>
+      <li>หน้าต่างแคบก็อ่านชื่อปุ่มได้ครบ</li>
+    </ul>
+  </article>
+  <article class="grade-card">
+    <h3>สแกนเป็น Word แบบข้อความ</h3>
+    <ul>
+      <li>ถามก่อนส่งออกสแกนที่ยังไม่มีข้อความ</li>
+      <li>ตัดสินตัวหนาดีขึ้น หัวข้อสั้นอย่าง เรื่อง เรียน วันที่ อยู่บรรทัดเดียวกับข้อความ</li>
+      <li>ตัดรอยเปื้อนและสระลอยออก เส้นใต้หัวกระดาษตามไปอยู่ใน Word</li>
+      <li>ใช้ฟอนต์ Leelawadee UI ไม่ขึ้นเตือนว่าไม่มีฟอนต์ Sarabun</li>
+    </ul>
+  </article>
+  <article class="grade-card">
+    <h3>บนเครื่อง</h3>
+    <ul>
+      <li>ไอคอนฮิปโปบนไฟล์ PDF (Windows แบบ .msi และ macOS) เมื่อตั้งให้ HippoCraft เปิด PDF</li>
+      <li>Linux แบบ .deb แสดงหน้าแรกของ PDF เป็นภาพย่อ</li>
+    </ul>
+  </article>
+</div>
+
+## รุ่นก่อนหน้า (0.18.1-th27.60.b4783 · 12 ธ.ค. 2569)
 
 รุ่นลงเครื่อง Windows, macOS และ Linux (เพิ่ม ARM64) build จาก commit เดียวกัน · เทียบกับรุ่นก่อนหน้า (0.18.1-th27.1.b4713 · 21 พ.ย. 2569) · อ่านรายละเอียดพร้อมภาพหน้าจอได้ใน<a href="/news/hippocraft-b4783/">ข่าว HippoCraft b4783</a> · ตัวเลขทั้งหมดจากไฟล์ทดสอบของผู้พัฒนา
 
@@ -190,13 +222,13 @@ Windows (x64 · x86 · ARM64 · Portable) · macOS Universal + CLI · Linux x86_
     <ul>
       <li>Windows x64 · x86 · ARM64 · Portable · macOS Universal + CLI · Linux x86_64 และ ARM64 ใหม่: AppImage · .deb · CLI</li>
       <li>CLI บน Linux และ macOS มีโมเดล OCR มาในตัว</li>
-      <li><a href="https://apps.microsoft.com/detail/9PLQ0VDJ6NW4" rel="noopener">Microsoft Store</a>: ยังเป็นรุ่น b4713 รุ่นใหม่จะตามเข้าไปหลังผ่านการตรวจ</li>
+      <li><a href="https://apps.microsoft.com/detail/9PLQ0VDJ6NW4" rel="noopener">Microsoft Store</a>: ยังเป็นรุ่นเก่ากว่า รุ่น b4812 ส่งตรวจแล้ว รอผลอยู่</li>
       <li><a href="/hippocraft/downloads/">ดาวน์โหลดทั้งหมด</a> · <a href="https://upl.dojojin.tech/pub/fil/hacs5a3x">คู่มือ build</a></li>
     </ul>
   </article>
 </div>
 
-### ฟังก์ชันที่เพิ่มเข้ามาในรุ่นนี้
+### ฟังก์ชันที่เพิ่มเข้ามาในรุ่น b4783
 
 <table class="spec"><tbody>
 <tr><th scope="row">ชี้คำที่น่าจะอ่านผิด</th><td>หน้าตรวจ OCR ทำเครื่องหมายคำไทยที่ไม่มีในรายการคำ หรือสลับตัวหน้าตาคล้ายกัน (ู/ุ ค/ด ต/ศ บ/ป ่/้) และตัวเลขที่ไม่แน่ใจ</td></tr>
@@ -215,7 +247,7 @@ Windows (x64 · x86 · ARM64 · Portable) · macOS Universal + CLI · Linux x86_
 <tr><th scope="row">Linux ARM64</th><td>AppImage, .deb และ CLI สำหรับเซิร์ฟเวอร์ ARM และ Linux VM บน Mac · CLI บน Linux และ macOS มีโมเดล OCR มาในตัว</td></tr>
 </tbody></table>
 
-### บั๊กที่แก้แล้ว
+### บั๊กที่แก้แล้วในรุ่น b4783
 
 <table class="spec"><tbody>
 <tr><th scope="row">OCR อังกฤษ (จากรุ่น b4713)</th><td>อ่านผิดบ่อย ไม่หมุนหน้ากลับหัว ตัวเลขผิด → หน้าทดสอบอ่านคำได้ 99.3%</td></tr>
@@ -229,17 +261,19 @@ Windows (x64 · x86 · ARM64 · Portable) · macOS Universal + CLI · Linux x86_
 
 <p class="hero-links"><a href="/news/hippocraft-b4783/">อ่านข่าว HippoCraft b4783 พร้อมภาพหน้าจอ</a></p>
 
-### ปัญหาที่ยังมีในรุ่นนี้
+### ปัญหาที่ยังมีในรุ่น b4812
 
 <div class="note">
 
 - สแกนพิมพ์ดีดเก่ายังมีคำอ่านผิด เช่น "ป.ร." เป็น "ป. ร" · "หมายเหตุ" "ประกาศใช้" ผิดหนึ่งตัว · คำที่โมเดลมั่นใจมากแต่อ่านผิดไม่ถูกทำเครื่องหมายเอง แต่คลิกแล้วยังได้คำที่ถูก · คำย่อและเลขไทยยังไม่มีคำแนะนำ
 - OCR อังกฤษอ่าน € เป็น C และหัวข้อเว้นระยะห่างอย่าง "MEMORANDUM" ผิด
-- Word แบบข้อความ บางบรรทัดออกเป็นตัวหนาทั้งที่ต้นฉบับไม่หนา · เส้นใต้หัวกระดาษไม่ตามมา · Word บน Windows อาจเตือนว่าไม่มีฟอนต์ Sarabun (แค่คำเตือน)
+- Word แบบข้อความ: ตารางในบันทึกข้อความภาษาไทย ข้อความคอลัมน์ที่ 2 อาจล้นไปชนคอลัมน์ที่ 3 · คำว่า "Subject" ไม่เป็นตัวหนาเหมือน To กับ Date · สแกนพิมพ์ดีดที่เก่ามากยังมีรอยเปื้อนและตัวอักษรโดด ๆ ที่หนาผิด
+- สแกนที่ยังไม่เคยอ่าน เริ่มด้วยภาษา OCR ที่เลือกไว้ล่าสุด
 - กด Enter ในย่อหน้าจาก OCR จนชนย่อหน้าถัดไป สองย่อหน้าจะรวมกัน
 - ตัวอักษรที่ทับเส้นในภาพวาด (เช่น ป้ายบนเส้นผนังในแปลนบ้าน) อาจหลุด
 - PDF ราชการบางไฟล์ที่ทำจาก Word ผ่าน iLovePDF แปลงกลับเป็น Word แล้วหน้าตายังเพี้ยน
 - ย่อหน้าไทยที่มีคำหนึ่งใหญ่กว่าคำอื่นมาก ทุกบรรทัดจะห่างตามคำนั้น
+- macOS: มุมมองไอคอนใหญ่ใน Finder แสดงหน้าแรกของ PDF แทนไอคอน HippoCraft (เป็นการทำงานของระบบ)
 - ตัวติดตั้งบนเว็บยังไม่ได้เซ็นรับรอง (Windows มี SmartScreen เตือน · macOS กด Open Anyway)
 
 </div>
@@ -301,7 +335,7 @@ Windows (x64 · x86 · ARM64 · Portable) · macOS Universal + CLI · Linux x86_
 <div class="grade-card">
 <h3>ตัวติดตั้งและเลขรุ่น</h3>
 <table class="spec"><tbody>
-<tr><th scope="row">รูปแบบเลขรุ่น</th><td><code>0.18.1-th27.60.b4783</code> = รุ่น PdfCraft · รหัสงานสูงสุดที่ทำแล้ว · เลข build (เพิ่มทุก commit) · build จากโค้ดที่ยังไม่ commit ต่อท้าย <code>.dirty</code></td></tr>
+<tr><th scope="row">รูปแบบเลขรุ่น</th><td><code>0.18.1-th30.6.b4812</code> = รุ่น PdfCraft · รหัสงานสูงสุดที่ทำแล้ว · เลข build (เพิ่มทุก commit) · build จากโค้ดที่ยังไม่ commit ต่อท้าย <code>.dirty</code></td></tr>
 <tr><th scope="row">Windows</th><td>.msi / Portable · x64, x86, ARM64 · ติดตั้งที่ Programs\Dojo-mAn\HippoCraft ลงคู่กับ PdfCraft ได้</td></tr>
 <tr><th scope="row">macOS</th><td>Universal .dmg (macOS 11 ขึ้นไป) + CLI (มีโมเดล OCR มาในตัว)</td></tr>
 <tr><th scope="row">Linux</th><td>x86_64 และ ARM64 (aarch64): AppImage (+ .zsync) · .deb · CLI · glibc 2.39 ขึ้นไป (Ubuntu 24.04, Mint 22, Debian 13) · CLI มีโมเดล OCR มาในตัว</td></tr>
