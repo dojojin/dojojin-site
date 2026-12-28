@@ -1,0 +1,153 @@
+---
+title: "OpenAI อ้างว่าแก้โจทย์ล้านดอลลาร์ BSD ได้ นักคณิตศาสตร์ขอให้ออกมาอธิบาย"
+topic: infra-ai
+type: news
+tags: ["openai", "ai"]
+date: 2026-12-28T00:03:00+07:00
+section: tech
+sourceName: "OpenAI (คลัง openai/math บน GitHub), Clay Mathematics Institute"
+sourceUrl: "https://github.com/openai/math/blob/main/history.md"
+description: "OpenAI อ้างว่าโมเดลภายในพิสูจน์ข้อคาดการณ์ Birch and Swinnerton-Dyer ได้ โค้ดพิสูจน์ชุดแรกมีคนนอกตรวจแล้ว แต่สถาบัน Clay ยังต้องติดตาม และนักคณิตศาสตร์ขอให้บริษัทมาอธิบาย"
+kicker: "คณิตศาสตร์ · OpenAI"
+lead: "OpenAI อ้างว่าแก้ได้อีกหนึ่งโจทย์รางวัล Millennium คือข้อคาดการณ์ Birch and Swinnerton-Dyer (BSD) ครับ เอกสารเปิดให้อ่านแล้ว แต่กว่าคนจะเข้าใจเนื้อในและรับรองผลยังอีกยาว นักคณิตศาสตร์บางคนจึงขอให้บริษัทออกมาอธิบายเอง"
+meta: "เรียบเรียงจากคลัง openai/math, สถาบัน Clay, Quanta Magazine และ The Verge · ข้อมูล ณ 28 ธันวาคม 2569"
+cover: "/media/posts/news/openai-millennium-prize-claim-mathematicians/cover.jpg"
+coverAlt: "ปกข่าว OpenAI อ้างว่าแก้โจทย์ล้านดอลลาร์ นักคณิตศาสตร์ขอคำอธิบาย · รางวัลจากสถาบัน Clay ยังไม่ได้มอบ"
+---
+
+<section class="section">
+
+## เกิดอะไรขึ้น
+
+<div class="split">
+
+<div class="prose">
+
+วันที่ 19 ธันวาคม 2569 OpenAI เพิ่มเอกสารชุดใหม่ลงในคลังผลงานคณิตศาสตร์บน GitHub ครับ บริษัทอ้างว่าพิสูจน์ BSD ส่วนที่เรียกว่า rank conjecture ได้ (rank คืออะไร อ่านหัวข้อถัดไปครับ) เอกสารระบุว่าส่วนนี้คือโจทย์รางวัลในแบบที่ Andrew Wiles เขียนไว้
+
+ตัวที่ทำงานนี้คือโมเดลภายในของ OpenAI ซึ่งยังไม่เปิดชื่อและยังไม่ปล่อยให้คนทั่วไปใช้
+
+ต่อมาวันที่ 25 ธันวาคม 2569 บริษัทเพิ่มอีกชุด อ้างว่าพิสูจน์สูตร BSD แบบเต็มได้ และใช้ได้กับสิ่งที่กว้างกว่าเส้นโค้งแบบเดิมด้วย
+
+ที่บอกว่า "อีกหนึ่งโจทย์" เพราะเมื่อเดือนกันยายน 2569 OpenAI อ้างว่าแก้โจทย์ Navier-Stokes (การไหลของของไหล) ได้ไปแล้ว ส่วนเดือนพฤศจิกายน Levent Alpöge นักคณิตศาสตร์ของ Anthropic ก็ประกาศว่าพบบทพิสูจน์ Riemann Hypothesis (โจทย์เรื่องการกระจายตัวของจำนวนเฉพาะ) โดยใช้ Claude ช่วย
+
+</div>
+
+<figure class="news-fig news-fig--zoom">
+<div class="news-fig__img"><img src="/media/posts/news/openai-millennium-prize-claim-mathematicians/photo-1.jpg" width="1600" height="1200" loading="lazy" alt="หน้าแรกของเอกสาร On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q ลงชื่อผู้เขียนว่า OpenAI" /></div>
+<figcaption>หน้าแรกของเอกสารชุด 19 ธันวาคม 2569 · <span class="news-fig__credit">ภาพ: OpenAI · <a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf" rel="noopener">GitHub</a></span></figcaption>
+</figure>
+
+</div>
+
+</section>
+
+<section class="section">
+
+## BSD ถามเรื่องอะไร
+
+<div class="prose">
+
+ลองนึกถึงเส้นโค้งบนกระดาษกราฟครับ เส้นโค้งเชิงวงรี (elliptic curve) คือเส้นที่ได้จากสมการอย่าง y² = x³ − x คำถามคือ บนเส้นนี้มีจุดที่พิกัดเขียนเป็นเศษส่วนได้มากแค่ไหน และแบ่งได้กี่ "ตระกูล" จำนวนตระกูลนี้เรียกว่า rank
+
+จะไล่หาทีละจุดก็ไม่ง่าย BSD จึงเสนอทางอ้อม คือไปนับคำตอบใน "เลขคณิตแบบนาฬิกา" แทน นึกถึงเข็มนาฬิกาที่เดินครบรอบแล้ววนกลับมาเริ่มใหม่ครับ เราสนใจแค่เศษที่เหลือจากการหารด้วยจำนวนเฉพาะ (จำนวนที่มีแค่หนึ่งกับตัวมันเองหารลงตัว)
+
+ตัวอย่างจาก Quanta ลองใส่ x = 3, y = 3 ในสมการข้างบน ฝั่งซ้ายได้ 9 ฝั่งขวาได้ 24 ซึ่งไม่เท่ากัน แต่พอหารด้วย 5 ทั้งคู่เหลือเศษ 4 เท่ากัน บนนาฬิกาเรือนนี้จึงนับเป็นคำตอบ
+
+BSD คาดว่า ถ้านับแบบนี้บนนาฬิกาหลาย ๆ เรือน จะรู้ rank ของเส้นโค้งได้
+
+</div>
+
+</section>
+
+<section class="section">
+
+## ตอนนี้ตรวจไปถึงไหน
+
+<div class="prose">
+
+Quanta รายงานว่าเอกสารฉบับหลักของชุดแรกยาว 896 หน้า มาพร้อมโค้ดพิสูจน์ภาษา Lean (ภาษาที่ให้คอมพิวเตอร์ตรวจตรรกะทีละขั้น) เกือบ 2.1 ล้านบรรทัด
+
+<div class="table-frame">
+
+| ขั้น | สถานะ |
+| --- | --- |
+| **โค้ด Lean ชุด 19 ธ.ค.** | Andrew Sutherland จาก MIT และคนอื่นตรวจแล้ว ตามรายงานของ Quanta |
+| **มนุษย์เข้าใจเนื้อใน** | Quanta ระบุเมื่อ 21 ธ.ค. ว่าผู้เชี่ยวชาญยังไม่มีเวลาแกะรายละเอียด |
+| **สูตรเต็ม ชุด 25 ธ.ค.** | เป็นคำอ้างของ OpenAI ในคลังของบริษัท |
+| **รางวัล 1 ล้านดอลลาร์** | ยังไม่ได้มอบ |
+
+</div>
+
+สถาบัน Clay Mathematics Institute ผู้ดูแลรางวัล ออกแถลงเมื่อ 23 ธันวาคม 2569 เรียกเอกสารของวันที่ 19 ว่าเป็นการเสนอคำตอบที่มาพร้อมการตรวจแบบ formal (ให้คอมพิวเตอร์ไล่ตรวจตรรกะ) และมีความสำคัญระดับประวัติศาสตร์เทียบกับกรณี Riemann สถาบันบอกว่าจะติดตามอย่างใกล้ชิด และกว่ามนุษย์จะเข้าใจเรื่องนี้ได้ เส้นทางจะยากแน่นอน
+
+ตามกติกา ต้องครบ 3 ข้อนี้ก่อน Clay ถึงจะพิจารณาครับ
+
+- ตีพิมพ์ในแหล่งที่เข้าเกณฑ์ของรางวัล
+- ผ่านไปอย่างน้อย 2 ปีหลังตีพิมพ์
+- วงการคณิตศาสตร์ทั่วโลกยอมรับ
+
+OpenAI เองก็เขียนในคลังว่า ให้มองเอกสารเหล่านี้เป็น "raw research data" (ข้อมูลวิจัยดิบ) มากกว่าบทความวิชาการที่ขัดเกลาแล้ว
+
+</div>
+
+</section>
+
+<section class="section">
+
+## นักคณิตศาสตร์ขออะไร
+
+<div class="prose">
+
+Deniz Genlik ผู้ช่วยศาสตราจารย์จาก University of Illinois Urbana-Champaign ชวน Sam Altman ซีอีโอ OpenAI มาเล่าผลงานนี้ในงานสัมมนา พร้อมเสนอออกค่าตั๋วเครื่องบินและที่พักให้ แต่ Altman ตอบว่า "i don't think i could do a very good job of that" (ผมไม่คิดว่าจะทำเรื่องนั้นได้ดี)
+
+Genlik จึงขอให้บริษัทส่งใครมาแทนก็ได้ครับ ส่วน The Verge รายงานเมื่อ 22 ธันวาคม 2569 ว่ายังไม่มีคำตอบเพิ่ม Genlik เชื่อว่าบริษัทไม่มีใครให้ส่งมา เพราะไม่มีใครเข้าใจสิ่งที่โมเดลผลิตออกมา อันนี้เป็นความเห็นของเจ้าตัว
+
+The Verge คุยกับนักคณิตศาสตร์หลายสิบคนในช่วงหลายเดือนมานี้ และบอกว่าหลายคนในกลุ่มนั้นหงุดหงิดกับวิธีที่บริษัท AI ปฏิบัติกับวงการมากขึ้นเรื่อย ๆ
+
+ผมว่าเรื่องนี้น่าคิดครับ คอมพิวเตอร์ตรวจได้ว่าตรรกะถูก แต่คนยังอยากรู้ว่าทำไมมันถึงถูก
+
+</div>
+
+</section>
+
+<section class="section">
+
+## เกี่ยวกับคนไทยแค่ไหน
+
+<div class="prose">
+
+ผมว่าคนใช้งานทั่วไปในไทยยังไม่มีอะไรต้องทำครับ และโมเดลตัวที่ทำงานนี้ก็ยังไม่เปิดให้ใช้ ใครสนใจคณิตศาสตร์เปิดอ่านเอกสารและโค้ดได้จากคลังของ OpenAI เลย
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- OpenAI: <a href="https://github.com/openai/math/blob/main/history.md" rel="noopener">openai/math ประวัติการอัปเดต</a> · <a href="https://github.com/openai/math/blob/main/README.md" rel="noopener">README</a> · <a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf" rel="noopener">เอกสาร BSD ชุด 19 ธ.ค.</a>
+- Clay Mathematics Institute (23 ธ.ค. 2569): <a href="https://www.claymath.org/news/millennium-prize-problems-update-2/" rel="noopener">Millennium Prize Problems Update</a> · <a href="https://www.claymath.org/millennium-problems/rules/" rel="noopener">กติการางวัล</a> · <a href="https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/" rel="noopener">หน้าโจทย์ BSD</a>
+- Quanta Magazine (21 ธ.ค. 2569): <a href="https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/" rel="noopener">OpenAI Claims Another Millennium Prize Problem</a>
+- The Verge (20 ธ.ค. 2569): <a href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem" rel="noopener">OpenAI claims to have solved another Millennium Prize problem</a>
+- The Verge (22 ธ.ค. 2569): <a href="https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize" rel="noopener">Mathematicians challenge OpenAI to show its receipts</a>
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech (กราฟเส้นโค้ง y² = x³ − x วาดโดย DOJOJIN.TECH)
+- ภาพในเนื้อข่าว: OpenAI (<a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf" rel="noopener">GitHub</a>)
+
+</div>
+
+</section>
