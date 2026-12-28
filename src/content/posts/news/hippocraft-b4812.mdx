@@ -1,0 +1,216 @@
+---
+title: "HippoCraft b4812 มาแล้ว หน้าตรวจ OCR ไทยแยกกรอบทีละคำ แปลงสแกนเป็น Word สะอาดขึ้น"
+topic: software
+type: news
+tags: [hippocraft, pdf, app]
+date: 2026-12-29T00:45:00+07:00
+section: tech
+sourceUrl: "https://huggingface.co/dojojin/hippocraft-thai-ocr-rec"
+description: "HippoCraft โปรแกรมอ่านและแก้ไข PDF ภาษาไทย ออกรุ่น 0.18.1-th30.6.b4812 หน้าตรวจ OCR เห็นหน้าเอกสารตั้งแต่เปิด แยกกรอบทีละคำ เตือนก่อนส่งออกสแกนที่ยังไม่มีข้อความ และตัดรอยเปื้อนออกจากไฟล์ Word พร้อมรายการปัญหาที่ยังมี"
+kicker: "ข่าวเทคโนโลยี · ซอฟต์แวร์"
+lead: "HippoCraft โปรแกรมอ่านและแก้ไข PDF ภาษาไทยที่ผมทำอยู่ มีรุ่นใหม่ b4812 แล้วครับ รอบนี้เน้นเก็บงานสองเรื่องที่ใช้บ่อย คือหน้าตรวจ OCR (อ่านข้อความจากภาพ) ภาษาไทย กับการแปลงสแกนเป็น Word"
+meta: "รุ่น 0.18.1-th30.6.b4812 · build 28 ธันวาคม 2569 · Windows, macOS, Linux"
+cover: "/media/posts/news/hippocraft-b4812/cover.jpg"
+coverAlt: "ภาพวาดฮิปโปของ HippoCraft กับข้อความ HippoCraft รุ่นลงเครื่อง · 0.18.1 · th30.6.b4812 ตรวจ OCR ไทยง่ายขึ้น สแกนเป็น Word สะอาดขึ้น รุ่นใหม่ กรอบแยกทีละคำในหน้าตรวจ OCR เตือนก่อน ถ้าสแกนยังไม่มีข้อความ Windows · macOS · Linux (+ARM64) สาบานว่าจะไม่ทำ PDF ของคุณพัง"
+---
+<section class="section">
+
+## รุ่นนี้มีอะไร
+
+<div class="split">
+<div class="prose">
+
+HippoCraft รุ่น **0.18.1-th30.6.b4812** build วันที่ 28 ธ.ค. 2569 ต่อจาก[รุ่น b4783](/news/hippocraft-b4783/) ที่ออกเมื่อ 12 ธ.ค. ครับ มีครบทั้ง Windows, macOS และ Linux
+
+- **หน้าตรวจ OCR** เห็นหน้าเอกสารตั้งแต่เปิด กรอบแยกทีละคำ และแต่ละไฟล์จำภาษาของตัวเอง
+- **สแกนเป็น Word** เตือนก่อนถ้ายังไม่ได้อ่านข้อความ ตัวหนาตรงขึ้น รอยเปื้อนน้อยลง
+- **บนเครื่อง** ไฟล์ PDF มีไอคอนฮิปโป ส่วน Linux แบบ .deb เห็นหน้าแรกของ PDF เป็นภาพย่อ
+
+ผมทดสอบรุ่นนี้บน macOS และ Windows 11 ARM64 เมื่อ 28 ธ.ค. ผ่านทั้งคู่ ส่วน OCR ทดสอบผ่าน CLI (สั่งงานด้วยคำสั่ง) ครบทุกระบบ
+
+</div>
+<div class="news-stats">
+<div class="news-stat"><b>68 คำ</b>หน้าทดสอบภาษาไทย อ่านได้เท่ากันทุกระบบ</div>
+<div class="news-stat"><b>97%</b>ความมั่นใจเฉลี่ยของ OCR บนบันทึกข้อความตัวอย่าง</div>
+<div class="news-stat"><b>6 ชุดลงเครื่อง</b>Windows x64 · x86 · ARM64 · macOS Universal · Linux x86_64 · ARM64</div>
+</div>
+</div>
+
+</section>
+
+<section class="section">
+
+## หน้าตรวจ OCR ใช้ง่ายขึ้น
+
+<div class="split">
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/hippocraft-b4812/review-before-run.jpg" width="1600" height="1275" loading="lazy" alt="หน้าตรวจ OCR ของ HippoCraft ก่อนกดเริ่มอ่าน แถบเครื่องมืออยู่ด้านบน ด้านล่างเห็นบันทึกข้อความตัวอย่างที่สแกนเอียงเล็กน้อย" /></div><figcaption>ยังไม่ได้กด "เริ่มอ่าน" ก็เห็นหน้าเอกสารแล้ว (ข้อมูลในเอกสารเป็นข้อมูลสมมติ)<span class="news-fig__credit">ภาพหน้าจอ: HippoCraft b4812 บน macOS · DOJOJIN.TECH</span></figcaption></figure>
+<div class="prose">
+
+**เปิดมาเห็นหน้าเอกสารเลย** เดิมหน้าตรวจว่างเปล่าจนกว่าจะกดเริ่มอ่าน ตอนนี้ดูก่อนได้ว่าเปิดถูกไฟล์ไหม สแกนเอียงหรือเปล่า
+
+**ผลไม่สลับไฟล์** ถ้ามีไฟล์หนึ่งรอตรวจอยู่ แล้วเปิดหน้าตรวจจากอีกแท็บ โปรแกรมจะพากลับไปที่แท็บของไฟล์ที่รอตรวจ ผลจึงไม่ไปโผล่ทับผิดไฟล์
+
+</div>
+</div>
+
+<div class="split">
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/hippocraft-b4812/language-guess.jpg" width="1124" height="908" loading="lazy" alt="หน้าต่างรู้จำข้อความ ช่องภาษาของเอกสารเลือกไทยไว้ เมนูที่เปิดอยู่มีอังกฤษ ไทย และลายมือไทย (OpenTyphoon · Cloud)" /></div><figcaption>ไฟล์นี้มีข้อความไทยอยู่แล้ว โปรแกรมเลือก "ไทย" ให้เอง ทั้งที่ไฟล์ก่อนหน้าเลือกอังกฤษไว้<span class="news-fig__credit">ภาพหน้าจอ: HippoCraft b4812 บน macOS (ครอป) · DOJOJIN.TECH</span></figcaption></figure>
+<div class="prose">
+
+**แต่ละไฟล์จำภาษา OCR ของตัวเอง** ถ้าไฟล์มีข้อความอยู่แล้ว หน้าต่าง "รู้จำข้อความ" จะเดาภาษาจากหน้าแรก ๆ ให้ ไม่ยึดภาษาที่เลือกไว้กับไฟล์ก่อนหน้า
+
+ส่วนหน้าตรวจ OCR ยังไม่เดาภาษาให้ ดูช่องภาษาก่อนกดเริ่มอ่านครับ
+
+</div>
+</div>
+
+<div class="split">
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/hippocraft-b4812/review-narrow.jpg" width="1600" height="1182" loading="lazy" alt="หน้าตรวจ OCR ในหน้าต่างแคบ แถบเครื่องมือเรียงเป็นหลายแถว ชื่อปุ่มอ่านได้ครบ แผงคำด้านขวาแสดงคำว่า บันทึกข้อความ" /></div><figcaption>ย่อหน้าต่างให้แคบและเปิดแผงคำไว้ ชื่อปุ่มยังอ่านได้ครบ<span class="news-fig__credit">ภาพหน้าจอ: HippoCraft b4812 บน macOS (ครอป) · DOJOJIN.TECH</span></figcaption></figure>
+<div class="prose">
+
+**หน้าต่างแคบก็อ่านปุ่มได้** เดิมชื่อปุ่มแตกเป็นบรรทัดละตัวอักษร หรือมุดไปอยู่ใต้แผงคำ ตอนนี้แถบเครื่องมือขึ้นแถวใหม่ให้เอง
+
+</div>
+</div>
+
+<div class="split">
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/hippocraft-b4812/word-boxes.jpg" width="746" height="329" loading="lazy" alt="บันทึกข้อความตัวอย่างในหน้าตรวจ OCR ข้อความไทยมีกรอบสีเขียวแยกเป็นช่วงคำ เช่น เรื่อง เรียน วันที่ และข้อความในย่อหน้า" /></div><figcaption>กรอบสีเขียวแยกตามคำ แม้ภาษาไทยเขียนติดกัน<span class="news-fig__credit">ภาพหน้าจอ: HippoCraft b4812 บน macOS · DOJOJIN.TECH</span></figcaption></figure>
+<div class="prose">
+
+**กรอบแยกทีละคำ** ภาษาไทยไม่เว้นวรรคระหว่างคำ OCR จึงมักมองทั้งวลีเป็นคำเดียว รุ่นก่อนกรอบเลยคลุมยาวทั้งวลี รุ่นนี้แต่ละคำในวลีมีกรอบของตัวเอง ไล่ตรวจตามได้ง่ายขึ้น
+
+ตอนคลิกยังเลือกทั้งวลีเหมือนเดิมครับ
+
+</div>
+</div>
+
+</section>
+
+<section class="section">
+
+## แปลงสแกนเป็น Word สะอาดขึ้น
+
+<div class="split">
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/hippocraft-b4812/ask-dialog.jpg" width="1129" height="334" loading="lazy" alt="หน้าต่างเตือน เอกสารนี้ยังไม่มีข้อความ หน้าของเอกสารเป็นภาพ เช่น ภาพสแกน แต่ Word รับเฉพาะข้อความ ไฟล์ที่ได้จะว่างเปล่า มีปุ่ม ยกเลิก ส่งออกต่อไป และรู้จำข้อความก่อน" /></div><figcaption>ส่งออกสแกนที่ยังไม่ได้อ่าน โปรแกรมจะถามก่อน<span class="news-fig__credit">ภาพหน้าจอ: HippoCraft b4812 บน macOS · DOJOJIN.TECH</span></figcaption></figure>
+<div class="prose">
+
+เรื่องในหัวข้อนี้อยู่ในโหมด "Word แบบข้อความ" ทั้งหมด โหมดนี้ได้ย่อหน้าจริงที่พิมพ์ต่อได้ครับ
+
+**ไม่เผลอได้ไฟล์เปล่า** ถ้าสแกนยังไม่ผ่าน OCR โปรแกรมจะถามก่อน เลือก "รู้จำข้อความก่อน" แล้วค่อยส่งออก หรือจะส่งออกต่อไปเลยก็ได้
+
+</div>
+</div>
+
+<div class="split">
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/hippocraft-b4812/scan-vs-word.jpg" width="1600" height="950" loading="lazy" alt="ซ้าย สแกนราชกิจจานุเบกษา 1 เมษายน 2476 มีจุดเปื้อนและขอบดำ ขวา ผลจาก Word แบบข้อความ มีหัวกระดาษพร้อมเส้นใต้ ตรา ชื่อเรื่อง และย่อหน้า ไม่มีจุดเปื้อน" /></div><figcaption>ซ้ายคือสแกนราชกิจจานุเบกษา 1 เม.ย. 2476 ขวาคือผลใน Word<span class="news-fig__credit">ซ้าย: ราชกิจจานุเบกษา 2476 · ขวา: ไฟล์ที่ส่งออกด้วย HippoCraft b4812 แล้วบันทึกเป็น PDF จาก Microsoft Word for Mac (ครอปและวางเรียง) · DOJOJIN.TECH</span></figcaption></figure>
+<div class="prose">
+
+**ลองกับราชกิจจานุเบกษาปี 2476** เส้นใต้หัวกระดาษตามมาด้วย จุดเปื้อนรอบหน้าหายไป และ "ประชาธิปก ป.ร." ที่รุ่นก่อนออกมาเป็นตัวหนา ตอนนี้ไม่หนาแล้ว
+
+ที่ยังไม่ตรงคือตราเลื่อนไปทางซ้าย เส้นคั่นใต้ชื่อเรื่องหายไป และคำว่า "ขึ้น" ยังอ่านเป็น "ขน" ครับ
+
+</div>
+</div>
+
+<div class="table-frame">
+<table>
+<thead><tr><th scope="col">เรื่อง</th><th scope="col">รุ่นนี้เป็นอย่างไร</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="white-space:nowrap">ตัวหนา</th><td>หัวเรื่องที่แค่ตัวใหญ่ ไม่กลายเป็นตัวหนาแล้ว ตัวเลขตัวเดียวในตารางจะหนาเมื่อเห็นชัดว่าหนากว่าตัวอื่น</td></tr>
+<tr><th scope="row" style="white-space:nowrap">หัวข้อสั้น</th><td>To, Date, เรื่อง, เรียน, วันที่ อยู่บรรทัดเดียวกับข้อความที่ตามมา และขอบซ้ายตรงกัน</td></tr>
+<tr><th scope="row" style="white-space:nowrap">รอยเปื้อน</th><td>ตัดจุดเล็ก ๆ ตัวเลขที่โผล่ระหว่างบรรทัด และตัวอักษรโดด ๆ ออก เช่น เลข "9" ที่เกินมาในพระราชกฤษฎีกาปี 2496</td></tr>
+<tr><th scope="row" style="white-space:nowrap">สระลอย</th><td>ตัดสระและวรรณยุกต์ที่ไม่มีพยัญชนะออก Word จึงไม่วาดวงกลมประแทรกกลางคำ แบบที่เคยเจอในราชกิจจานุเบกษาปี 2476</td></tr>
+<tr><th scope="row" style="white-space:nowrap">เส้นใต้</th><td>เส้นใต้หัวกระดาษแบบในราชกิจจานุเบกษา ตามไปอยู่ในหัวกระดาษของ Word แล้ว</td></tr>
+<tr><th scope="row" style="white-space:nowrap">ฟอนต์</th><td>ข้อความจาก OCR ใช้ Leelawadee UI ที่ Word บน Windows และ Mac มีอยู่แล้ว จึงไม่ขึ้นเตือนว่าไม่มีฟอนต์ Sarabun และบรรทัดไม่ตกเพิ่มเพราะฟอนต์กว้างกว่าเดิม</td></tr>
+</tbody>
+</table>
+</div>
+
+</section>
+
+<section class="section">
+
+## ไอคอนฮิปโปบนไฟล์ PDF
+
+<div class="split">
+<figure class="news-fig"><div class="news-fig__img"><img src="/media/posts/news/hippocraft-b4812/pdf-icon.jpg" width="700" height="700" loading="lazy" alt="ไอคอนไฟล์ PDF ของ HippoCraft เป็นหน้ากระดาษพับมุม มีภาพวาดฮิปโปบนพื้นเขียว และแถบสีเขียวเขียนว่า PDF" /></div><figcaption>ไอคอนไฟล์ PDF แบบใหม่<span class="news-fig__credit">ภาพ: HippoCraft · DOJOJIN.TECH</span></figcaption></figure>
+<div class="prose">
+
+**Windows และ macOS** ถ้าตั้งให้ HippoCraft เป็นโปรแกรมเปิด PDF ไฟล์ PDF จะใช้ไอคอนนี้ บน Windows ตอนนี้ต้องลงแบบ .msi ส่วนคนที่ลงจาก Microsoft Store จะได้ไอคอนนี้เมื่อรุ่น b4812 ผ่านการตรวจแล้ว
+
+บน macOS ถ้าดูแบบไอคอนใหญ่ Finder จะแสดงภาพหน้าแรกของไฟล์แทน ตรงนี้เป็นที่ระบบของ macOS เองครับ
+
+**Linux แบบ .deb** โปรแกรมจัดการไฟล์อย่าง GNOME Files แสดงหน้าแรกของ PDF เป็นภาพย่อ หาไฟล์ได้ง่ายขึ้นโดยไม่ต้องเปิดทีละไฟล์
+
+</div>
+</div>
+
+</section>
+
+<section class="section">
+
+## ปัญหาที่ยังมีในรุ่นนี้
+
+<div class="prose">
+
+- ตารางในบันทึกข้อความภาษาไทย พอส่งออกเป็น Word ข้อความคอลัมน์ที่ 2 อาจล้นไปชนคอลัมน์ที่ 3 ผมเจอเองตอนทดสอบ ยังไม่ได้แก้
+- คำว่า "Subject" ในบันทึกข้อความภาษาอังกฤษไม่เป็นตัวหนาเหมือน To กับ Date
+- คำอังกฤษตัวพิมพ์ใหญ่ทั้งคำบางคำยังอ่านผิด เช่น "MEMORANDUM" แก้ได้ในหน้าตรวจ OCR
+- สแกนที่ยังไม่เคยอ่านเลย จะเริ่มด้วยภาษา OCR ที่เลือกไว้ล่าสุด
+- สแกนพิมพ์ดีดที่เก่ามากยังเหลือรอยเปื้อนกับตัวอักษรโดด ๆ ที่หนาผิดอยู่บ้าง และยังอ่านผิดหลายคำ เช่น พระราชกฤษฎีกาปี 2496 คำว่า "พัสดุภัณฑ์" ออกมาเป็น "พัสภูภัณฑ์" ต้องตรวจทานก่อนใช้ครับ
+- บน macOS มุมมองไอคอนใหญ่ใน Finder ไม่แสดงไอคอนของ HippoCraft
+
+ปัญหาอื่นที่ค้างมาจากรุ่นก่อน ดูได้ใน[ข่าวรุ่น b4783](/news/hippocraft-b4783/) ในนั้นมีบางข้อที่แก้แล้วในรุ่นนี้ เช่น เส้นใต้หัวกระดาษ คำเตือนฟอนต์ Sarabun และชื่อปุ่มที่แตกเป็นบรรทัดละตัวอักษร
+
+</div>
+
+</section>
+
+<section class="section">
+
+## ดาวน์โหลดและติดตั้ง
+
+<div class="prose">
+
+<div class="spec-list">
+<div class="spec-row"><svg class="icon spec-icon" aria-hidden="true"><use href="#icon-download" /></svg><div><b>ลงเครื่อง</b>ไฟล์ของทุกระบบอยู่ที่<a href="/hippocraft/downloads/">หน้าดาวน์โหลด HippoCraft</a> ลิงก์ทุกลิงก์เป็นรุ่น b4812 แล้วครับ</div></div>
+<div class="spec-row"><svg class="icon spec-icon" aria-hidden="true"><use href="#icon-copy" /></svg><div><b>Microsoft Store</b>รุ่น b4812 ส่งตรวจไปเมื่อ 29 ธ.ค. กำลังรอผล ตอนนี้บน Store จึงยังเป็นรุ่นเก่ากว่า ส่วนรุ่น th27.55 ที่ส่งไปก่อนหน้าไม่ผ่านเพราะติดคำค้นหาที่ใส่ในหน้า Store ไม่ได้ติดที่ตัวโปรแกรม</div></div>
+<div class="spec-row"><svg class="icon spec-icon" aria-hidden="true"><use href="#icon-globe" /></svg><div><b>รุ่นเว็บ</b>ของใหม่ในข่าวนี้มีในแบบลงเครื่อง ส่วน pdf.dojojin.tech ยังเป็นรุ่นเก่ากว่า และต้องลงทะเบียนก่อนใช้</div></div>
+</div>
+
+ลองใช้แล้วเจอปัญหาอะไร บอกผมได้ที่ <a href="/guestbook/">Guestbook</a> ครับ
+
+</div>
+
+<div class="split">
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/hippocraft-b4812/about.jpg" width="1600" height="666" loading="lazy" alt="หน้าต่างเกี่ยวกับของ HippoCraft Dojo-mAn's Edition รุ่น 0.18.1 (th30.6.b4812) สัญญาอนุญาต MIT หรือ Apache-2.0 พัฒนาต่อจาก PdfCraft" /></div><figcaption>เปิดหน้า "เกี่ยวกับ" เพื่อเช็กเลขรุ่นได้<span class="news-fig__credit">ภาพหน้าจอ: HippoCraft b4812 บน macOS · DOJOJIN.TECH</span></figcaption></figure>
+<div class="prose">
+
+HippoCraft เป็นโอเพนซอร์ส (MIT หรือ Apache-2.0) พัฒนาต่อจาก PdfCraft ส่วน OCR ภาษาไทยใช้โมเดลที่ HippoCraft ปรับเองจาก OpenThai 2.1 ครับ
+
+</div>
+</div>
+
+<p class="hero-links"><a href="/hippocraft/downloads/">ไปหน้าดาวน์โหลด HippoCraft</a><a href="/projects/hippocraft/">หน้าโปรเจกต์ HippoCraft</a></p>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- รายละเอียดรุ่นและปัญหาที่ยังมี: ผู้พัฒนา HippoCraft (DOJOJIN.TECH) สรุปการเปลี่ยนแปลงจาก b4783 ถึง b4812
+- โมเดล OCR ภาษาไทยของ HippoCraft: <a href="https://huggingface.co/dojojin/hippocraft-thai-ocr-rec" rel="noopener">huggingface.co/dojojin/hippocraft-thai-ocr-rec</a> (Apache-2.0)
+- HippoCraft บน Microsoft Store: <a href="https://apps.microsoft.com/detail/9PLQ0VDJ6NW4" rel="noopener">apps.microsoft.com/detail/9PLQ0VDJ6NW4</a>
+- Copyright iApp Technology (OpenThai) · PP-OCRv6 © PaddlePaddle Authors · modifications © 2026 DOJOJIN.TECH
+
+- **ที่มาของภาพ**
+  - ภาพหน้าจอและไอคอน: HippoCraft · DOJOJIN.TECH
+  - ภาพเทียบสแกนกับ Word: ราชกิจจานุเบกษา 1 เม.ย. 2476 และไฟล์ที่ส่งออกด้วย HippoCraft b4812
+  - ภาพปก: by dojojin.tech
+
+</div>
+
+</section>

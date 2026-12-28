@@ -3,8 +3,8 @@ import Base from '../../layouts/Base.astro';
 
 // HippoCraft downloads. Links on upl.dojojin.tech never change (they always serve the newest build);
 // only VERSION / DATE below change with a release (source: the owner's release page + README).
-const VERSION = '0.18.1-th27.60.b4783';
-const DATE = '12 ธันวาคม 2569';
+const VERSION = '0.18.1-th30.6.b4812';
+const DATE = '28 ธันวาคม 2569';
 const U = (id) => `https://upl.dojojin.tech/pub/fil/${id}`;
 const platforms = [
   {
@@ -38,7 +38,7 @@ const platforms = [
     ],
   },
   {
-    os: 'Linux ARM64 (aarch64) ใหม่',
+    os: 'Linux ARM64 (aarch64)',
     tip: 'สำหรับเซิร์ฟเวอร์ ARM และ Linux VM บน Mac · ต้องใช้ glibc 2.39 ขึ้นไป (Ubuntu 24.04 / Mint 22 / Debian 13)',
     files: [
       ['AppImage', '', 'ARM64', U('j059daib'), true],
@@ -87,7 +87,7 @@ const platforms = [
 
       <section class="dl-os">
         <h2>Microsoft Store</h2>
-        <p class="dl-tip">ขึ้นแล้ว · ค้นคำว่า HippoCraft ในแอป Microsoft Store แล้วกด Get ฟรี ไม่มีหน้าต่างเตือน ไม่ต้องเป็น admin อัปเดตอัตโนมัติ · Windows 10 (1809) ขึ้นไป และ 11 · x64, x86, ARM64 · บน Store ตอนนี้ยังเป็นรุ่น b4713 รุ่นใหม่ยังไม่ได้ขึ้น Store · ไม่มีเมนูคลิกขวา "Edit with HippoCraft" ถ้าใช้เมนูนี้ ให้ลง .msi ด้านบนแทน</p>
+        <p class="dl-tip">ขึ้นแล้ว · ค้นคำว่า HippoCraft ในแอป Microsoft Store แล้วกด Get ฟรี ไม่มีหน้าต่างเตือน ไม่ต้องเป็น admin อัปเดตอัตโนมัติ · Windows 10 (1809) ขึ้นไป และ 11 · x64, x86, ARM64 · บน Store ตอนนี้ยังเป็นรุ่นเก่ากว่า รุ่น b4812 ส่งตรวจแล้ว รอผลอยู่ · ไม่มีเมนูคลิกขวา "Edit with HippoCraft" ถ้าใช้เมนูนี้ ให้ลง .msi ด้านบนแทน</p>
         <ul class="dl-list">
           <li><a class="dl-btn dl-btn--primary" href="https://apps.microsoft.com/detail/9PLQ0VDJ6NW4" rel="noopener"><b>Microsoft Store</b><small>กด Get ฟรี · x64 · x86 · ARM64</small></a></li>
         </ul>
@@ -96,6 +96,11 @@ const platforms = [
       <section class="dl-notes">
         <h2>ปัญหาที่ยังมีในรุ่นนี้</h2>
         <ul>
+          <li>ตารางในบันทึกข้อความภาษาไทย ส่งออกเป็น Word แล้วข้อความคอลัมน์ที่ 2 อาจล้นไปชนคอลัมน์ที่ 3</li>
+          <li>คำอังกฤษตัวพิมพ์ใหญ่ทั้งคำบางคำยังอ่านผิด เช่น "MEMORANDUM" · คำว่า "Subject" ไม่เป็นตัวหนาเหมือน To กับ Date</li>
+          <li>สแกนที่ยังไม่เคยอ่าน เริ่มด้วยภาษา OCR ที่เลือกไว้ล่าสุด</li>
+          <li>สแกนพิมพ์ดีดที่เก่ามากยังมีรอยเปื้อนหลงเหลือ และยังอ่านผิดหลายคำ</li>
+          <li>macOS: มุมมองไอคอนใหญ่ใน Finder แสดงหน้าแรกของ PDF แทนไอคอน HippoCraft (เป็นการทำงานของระบบ)</li>
           <li>กด Enter ในย่อหน้าที่ได้จาก OCR จนข้อความยาวไปชนย่อหน้าถัดไป สองย่อหน้าจะรวมเป็นย่อหน้าเดียว</li>
           <li>ตัวอักษรที่วางทับเส้นในภาพวาด (เช่น ป้ายชื่อบนเส้นผนังในแปลนบ้าน) OCR อาจอ่านหลุดไป</li>
           <li>PDF ของหน่วยงานราชการบางไฟล์ที่ทำจาก Word ผ่าน iLovePDF แปลงกลับเป็น Word แล้วหน้าตายังเพี้ยน</li>
