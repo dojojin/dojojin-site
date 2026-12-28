@@ -1,0 +1,162 @@
+---
+title: "แอปแนะนำ: HandBrake แปลงและบีบไฟล์วิดีโอ ฟรี โอเพนซอร์ส รุ่น 1.12.0 เพิ่มฟิลเตอร์เสียง 11 ตัว"
+topic: software
+type: news
+tags: [app, windows, macos, open-source]
+date: 2026-12-28T12:00:00+07:00
+section: app
+sourceName: "HandBrake (release notes บน GitHub)"
+sourceUrl: "https://github.com/HandBrake/HandBrake/releases/tag/1.12.0"
+description: "แนะนำ HandBrake โปรแกรมแปลงไฟล์วิดีโอบน Windows, macOS และ Linux ฟรีและโอเพนซอร์ส รุ่น 1.12.0 เพิ่มฟิลเตอร์เสียง 11 ตัว ฟิลเตอร์ภาพ 2 ตัว ส่วนบน Windows ต้องลง .NET Desktop Runtime 10 ด้วย"
+kicker: "แอปแนะนำ"
+lead: "ไฟล์วิดีโอใหญ่เกินไป หรือเครื่องที่จะเอาไปเปิดไม่รองรับ HandBrake ช่วยแปลงเป็นไฟล์ใหม่ได้ครับ ใช้ฟรี โอเพนซอร์ส (เปิดโค้ดให้ทุกคนดูได้) มีทั้ง Windows, macOS และ Linux อัปเดตรุ่น 1.12.0 เพิ่มฟิลเตอร์เสียง 11 ตัว ใครใช้อยู่แล้วควรสำรอง preset (ชุดค่าสำเร็จรูป) ก่อนอัปเดต"
+meta: "เรียบเรียงจาก handbrake.fr, คู่มือ HandBrake และ release notes บน GitHub HandBrake/HandBrake · ข้อมูล ณ 28 ธันวาคม 2569"
+cover: "/media/posts/news/handbrake-1-12-app-review/cover.jpg"
+coverAlt: "ปกข่าว HandBrake แปลงวิดีโอฟรี รุ่น 1.12.0 อัปเดตแล้ว · เพิ่มฟิลเตอร์เสียง 11 ตัว"
+---
+
+<section class="section">
+
+## HandBrake คืออะไร
+
+<div class="split">
+<div class="prose">
+
+HandBrake เป็นโปรแกรม transcoder ครับ พูดง่าย ๆ คือเอาวิดีโอที่มีอยู่แล้วมาเข้ารหัส (บีบอัดและจัดเก็บภาพกับเสียง) ใหม่เป็นอีกไฟล์ ทีมอาสาสมัครเป็นคนพัฒนา ใช้ฟรีและไม่ต้องสมัครบัญชี
+
+เปิดไฟล์วิดีโอทั่วไปได้ ทั้งคลิปจากมือถือ กล้อง และไฟล์อัดหน้าจอ แล้วบันทึกออกมาเป็น MP4, MKV หรือ WebM จะย่อขนาดภาพ ตัดขอบภาพ หรือทำให้ไฟล์เล็กลงก็ได้
+
+ในภาพเป็นหน้าต่างบน Mac แท็บ Video ใช้เลือกตัวเข้ารหัส เฟรมเรต (จำนวนภาพต่อวินาที) และระดับคุณภาพครับ
+
+</div>
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/handbrake-1-12-app-review/shot-1.jpg" width="920" height="646" loading="lazy" alt="หน้าต่าง HandBrake บน macOS แท็บ Video เลือกตัวเข้ารหัส H.264 เฟรมเรต 30 และแถบปรับคุณภาพ Constant Quality" /></div><figcaption><span class="news-fig__credit">ภาพ: HandBrake · <a href="https://handbrake.fr/" rel="noopener">handbrake.fr</a></span></figcaption></figure>
+</div>
+
+</section>
+
+<section class="section">
+
+## ราคา ระบบที่รองรับ และภาษา
+
+<div class="prose">
+
+<div class="spec-list">
+<div class="spec-row"><svg class="icon spec-icon" aria-hidden="true"><use href="#icon-file" /></svg><div><b>ราคาและไลเซนส์</b>ฟรี โค้ดส่วนใหญ่ใช้สัญญาอนุญาต GPLv2 บางส่วนใช้ BSD 3-Clause (เป็นไลเซนส์โอเพนซอร์สทั้งคู่)</div></div>
+<div class="spec-row"><svg class="icon spec-icon" aria-hidden="true"><use href="#icon-display" /></svg><div><b>Windows</b>Windows 10 ขึ้นไป ทั้งเครื่อง Intel/AMD (x64) และ Qualcomm (ARM64) ต้องลง Microsoft .NET Desktop Runtime 10 (ชุดไฟล์ที่โปรแกรมต้องใช้ตอนทำงาน) ด้วย ถ้าเป็น Windows 10 ต้องเป็นรุ่น 1909 ขึ้นไป และคู่มือจัดไว้ในกลุ่ม Deprecated คืออาจใช้ได้แต่มีข้อจำกัด และโดยทั่วไปทีมไม่ช่วยแก้ปัญหาให้</div></div>
+<div class="spec-row"><svg class="icon spec-icon" aria-hidden="true"><use href="#icon-panel" /></svg><div><b>macOS</b>10.13 ขึ้นไป ใช้ได้ทั้งชิป Intel และ Apple Silicon ส่วน 10.13 ถึง 13 อยู่ในกลุ่ม Deprecated เหมือนกัน</div></div>
+<div class="spec-row"><svg class="icon spec-icon" aria-hidden="true"><use href="#icon-shapes" /></svg><div><b>Linux</b>ติดตั้งแบบ Flatpak (แพ็กเกจแอปที่ใช้ได้กับ Linux หลายค่าย) จาก Flathub หรือโหลดไฟล์ 64 บิตจากเว็บ</div></div>
+<div class="spec-row"><svg class="icon spec-icon" aria-hidden="true"><use href="#icon-memory" /></svg><div><b>สเปกที่ทีมรองรับอย่างเป็นทางการ</b>เช่น Intel Core รุ่นที่ 9 ขึ้นไป, AMD Ryzen หรือ Apple M1 ขึ้นไป แรม 16 GB สำหรับวิดีโอไม่เกิน 1080p และ 32 GB สำหรับ 4K เครื่องที่ต่ำกว่านี้อาจใช้ได้ แต่ทีมไม่แนะนำ</div></div>
+<div class="spec-row"><svg class="icon spec-icon" aria-hidden="true"><use href="#icon-globe" /></svg><div><b>ภาษาไทย</b>รุ่น Windows มีภาษาไทยให้เลือก แต่ยังแปลไม่ครบทุกข้อความ ส่วนรุ่น macOS และ Linux ไม่มีภาษาไทยในรายการภาษา</div></div>
+<div class="spec-row"><svg class="icon spec-icon" aria-hidden="true"><use href="#icon-download" /></svg><div><b>โหลดจากที่ไหน</b><a href="https://handbrake.fr/downloads.php" rel="noopener">handbrake.fr</a>, <a href="https://github.com/HandBrake/HandBrake/releases" rel="noopener">GitHub ของโครงการ</a> และ <a href="https://flathub.org/apps/details/fr.handbrake.ghb" rel="noopener">Flathub</a></div></div>
+</div>
+
+เรื่องข้อมูลส่วนตัว นโยบายของ HandBrake บอกว่าเราปิดตัวเช็กอัปเดตได้ และการเช็กตามปกติไม่ส่งไฟล์วิดีโอหรือ log (บันทึกการทำงาน) ของแอปไปให้ทีมพัฒนาครับ แต่เซิร์ฟเวอร์ที่รับการเช็กอัปเดตจะบันทึกการเชื่อมต่อไว้ ซึ่งอาจมีเลข IP ของเรา
+
+</div>
+
+</section>
+
+<section class="section">
+
+## รุ่น 1.12.0 มีอะไรใหม่
+
+<div class="prose">
+
+รุ่นนี้ออกบน GitHub วันที่ 21 ธันวาคม 2569 ตามเวลาไทย ของที่เพิ่มมีดังนี้ครับ คำว่า "เข้ารหัสด้วยชิป" ในรายการ คือใช้วงจรในการ์ดจอหรือซีพียูช่วยแปลงวิดีโอ เช่น NVENC ของ NVIDIA, QSV ของ Intel และ VCN ของ AMD
+
+<div class="spec-list">
+<div class="spec-row"><svg class="icon spec-icon" aria-hidden="true"><use href="#icon-wireless" /></svg><div><b>ฟิลเตอร์เสียง 11 ตัว</b>กลุ่มแก้เสียง: Declick แก้เสียงคลิก, Declip แก้เสียงแตก · กลุ่มลดเสียงรบกวน: FFT Denoiser, NLMeans Denoiser · กลุ่มคุมระดับเสียง: Noise Gate ลดเสียงที่เบากว่าเกณฑ์ที่ตั้งไว้, Compressor ทำให้เสียงดังกับเสียงเบาใกล้กันขึ้น, Limiter กันเสียงดังเกินเพดาน, Loudness Normalization ปรับความดังให้สม่ำเสมอ · กลุ่มปรับการฟัง: Dialogue Enhance เน้นเสียงพูด, Headphone Crossfeed ผสมเสียงซ้ายขวาให้ฟังด้วยหูฟังสบายขึ้น, Stereo Widening ทำให้เสียงสเตอริโอกว้างขึ้น</div></div>
+<div class="spec-row"><svg class="icon spec-icon" aria-hidden="true"><use href="#icon-camera" /></svg><div><b>ฟิลเตอร์ภาพ 2 ตัว</b>BM3D ลดนอยส์ (จุดรบกวนในภาพ) และ Deband ลดแถบสีที่เห็นเป็นชั้น ๆ</div></div>
+<div class="spec-row"><svg class="icon spec-icon" aria-hidden="true"><use href="#icon-chip" /></svg><div><b>ตัวเข้ารหัสด้วยชิป</b>NVIDIA NVENC H.264 10 บิต (เฉพาะการ์ดจอ Blackwell), Intel QSV VP9 และการถอดรหัส (อ่านไฟล์วิดีโอเดิม) ด้วย AMD VCN ซึ่งยังเป็นรุ่นทดลอง ส่วนบน macOS 27 ขึ้นไปใช้โหมด Constant Quality Factor ของ VideoToolbox (ระบบเข้ารหัสวิดีโอของ Apple) ได้</div></div>
+<div class="spec-row"><svg class="icon spec-icon" aria-hidden="true"><use href="#icon-panel" /></svg><div><b>หน้าตา</b>แท็บ Filters บน Windows และ Mac ออกแบบใหม่ และเลือกฟิลเตอร์เสียงแยกทีละแทร็กได้</div></div>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+## ก่อนอัปเดตต้องทำอะไร
+
+<div class="prose">
+
+- เคลียร์งานที่รอแปลงในคิว (Queue) ให้หมดก่อน
+- สำรอง preset (ชุดค่าสำเร็จรูป) ที่ตั้งเองและค่าตั้งของแอป เพราะอาจใช้กับรุ่นใหม่ไม่ได้
+- ถ้าใช้ Windows ให้ลง .NET Desktop Runtime 10 ให้ตรงกับเครื่อง (x64 หรือ Arm64) มีลิงก์ใน release notes (บันทึกการอัปเดต)
+- ถ้าใช้ NVENC (เข้ารหัส) หรือ NVDEC (ถอดรหัส) ของ NVIDIA ต้องอัปเดตไดรเวอร์เป็น 610.00 ขึ้นไป
+
+</div>
+
+</section>
+
+<section class="section">
+
+## เริ่มใช้ครั้งแรก
+
+<div class="split">
+<div class="prose">
+
+คู่มือของ HandBrake ให้ทำตามนี้ครับ
+
+1. กด Open Source เลือกไฟล์วิดีโอ หรือลากไฟล์มาวางบนหน้าต่าง
+2. ถ้าในไฟล์หรือแผ่นมีหลายคลิป เลือกคลิปที่ช่อง Title
+3. เลือก preset ถ้าไม่รู้จะเลือกอะไร คู่มือบอกว่า Fast 1080p30 มักเป็นตัวเลือกที่ดี เพราะเร็วและเปิดได้กับอุปกรณ์ส่วนใหญ่
+4. ตั้งชื่อไฟล์และโฟลเดอร์ปลายทาง
+5. กด Start (บน Windows ปุ่มชื่อ Start Encode หรือ “เริ่มการเข้ารหัส”) แล้วรอ
+
+ผมว่าลองกับคลิปสั้น ๆ ก่อน แล้วเทียบคุณภาพภาพกับขนาดไฟล์ดูครับ
+
+</div>
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/handbrake-1-12-app-review/shot-2.jpg" width="600" height="400" loading="lazy" alt="รายการ preset ของ HandBrake บน macOS เปิดหมวด General โดยเลือก Fast 1080p30 อยู่" /></div><figcaption><span class="news-fig__credit">ภาพ: HandBrake · <a href="https://handbrake.fr/" rel="noopener">handbrake.fr</a></span></figcaption></figure>
+</div>
+
+</section>
+
+<section class="section">
+
+## ข้อจำกัด
+
+<div class="prose">
+
+- ไม่ปลดการป้องกันการคัดลอก และใช้กับไฟล์ที่มี DRM (ระบบล็อกลิขสิทธิ์) ไม่ได้
+- รวมคลิปหลายไฟล์เป็นไฟล์เดียวไม่ได้ งานแบบนี้ต้องใช้เครื่องมืออื่น
+- ต้องเข้ารหัสภาพวิดีโอใหม่ทุกครั้ง ไม่มีโหมดคัดลอกภาพเดิมไปตรง ๆ
+- สร้างแผ่น DVD หรือ Blu-ray ไม่ได้
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- [HandBrake 1.12.0 release notes (GitHub, 21 ธันวาคม 2569)](https://github.com/HandBrake/HandBrake/releases/tag/1.12.0)
+- [HandBrake: Downloads](https://handbrake.fr/downloads.php)
+- [HandBrake: Features](https://handbrake.fr/features.php)
+- [คู่มือ: About HandBrake](https://handbrake.fr/docs/en/latest/introduction/about.html)
+- [คู่มือ: Quick start](https://handbrake.fr/docs/en/latest/introduction/quick-start.html)
+- [คู่มือ: System requirements](https://handbrake.fr/docs/en/latest/technical/system-requirements.html)
+- [คู่มือ: Opening a video source](https://handbrake.fr/docs/en/latest/workflow/open-video-source.html)
+- [HandBrake: Privacy Policy](https://handbrake.fr/privacy.php)
+- [รายการภาษาในโค้ด Windows รุ่น 1.12.0](https://github.com/HandBrake/HandBrake/blob/1.12.0/win/CS/HandBrakeWPF/Utilities/InterfaceLanguageUtilities.cs), [ไฟล์คำแปลภาษาไทย](https://github.com/HandBrake/HandBrake/blob/1.12.0/win/CS/HandBrakeWPF/Properties/Resources.th.resx), [Linux](https://github.com/HandBrake/HandBrake/blob/1.12.0/gtk/po/LINGUAS), [macOS](https://github.com/HandBrake/HandBrake/blob/1.12.0/macosx/HandBrake.xcodeproj/project.pbxproj)
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech (ภาพประกอบจาก DOJOJIN.TECH)
+- ภาพหน้าจอ HandBrake: [handbrake.fr](https://handbrake.fr/)
+
+</div>
+
+</section>
