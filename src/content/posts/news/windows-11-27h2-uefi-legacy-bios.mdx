@@ -1,0 +1,158 @@
+---
+title: "Microsoft ประกาศ Windows 11 รุ่นถัดไปเลิกบูตแบบ Legacy BIOS เครื่องเก่าที่ยังใช้โหมดนี้จะอัปเกรดไม่ได้"
+topic: software
+type: news
+tags: [microsoft, windows]
+date: 2026-12-28T00:22:00+07:00
+section: tech
+sourceName: "Microsoft Support, Microsoft Learn, Windows Latest และ Windows Central"
+sourceUrl: "https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/12/kb5143468-legacy-bios-boot-support-removal-from-future-windows-releases"
+description: "Microsoft ประกาศว่า Windows 11 รุ่นถัดไปจะถอดส่วนบูตแบบ Legacy BIOS ออก เครื่องที่ยังใช้โหมดนี้จะติดตั้งหรืออัปเกรดไม่ได้ ส่วนรุ่นที่ใช้อยู่ตอนนี้ไม่กระทบ พร้อมวิธีเช็กด้วย msinfo32"
+kicker: "ข่าวเทคโนโลยี · Windows 11"
+lead: "ใครลง Windows 11 บนเครื่องเก่าด้วยวิธีข้ามการตรวจสเปก ควรเช็กเครื่องครับ Microsoft ประกาศว่า Windows รุ่นถัดไปจะรองรับเฉพาะเครื่องที่บูต (เปิดเครื่องเข้า Windows) แบบ UEFI ซึ่งเป็นเฟิร์มแวร์รุ่นใหม่ที่มาแทน BIOS เดิม และจะถอดไฟล์บูตของแบบเก่าที่เรียกว่า Legacy BIOS ออกไปเลย Windows Latest และ Windows Central เรียกรุ่นนี้ว่า 27H2 โดย Windows Latest คาดว่าจะมาราวกันยายนหรือตุลาคม 2570"
+meta: "เรียบเรียงจาก Microsoft Support, Microsoft Learn, Windows Latest และ Windows Central · ข้อมูล ณ 28 ธันวาคม 2569"
+cover: "/media/posts/news/windows-11-27h2-uefi-legacy-bios/cover.jpg"
+coverAlt: "ปกข่าว Windows 11 รุ่นถัดไป จะเลิกบูต Legacy BIOS · รุ่น Insider จะรองรับเฉพาะ UEFI ต้น ม.ค. 2570"
+---
+
+<section class="section">
+
+## Microsoft ประกาศอะไร
+
+<div class="prose">
+
+Microsoft ออกเอกสารเมื่อ 12 ธ.ค. 2569 ว่าตั้งแต่ Windows 11 และ Windows Server รุ่นถัดไป เครื่องจริงและเครื่องเสมือน (VM) ที่บูตแบบ Legacy BIOS หรือที่เรียกว่าโหมด CSM จะติดตั้งหรืออัปเกรดไม่ได้
+
+แผ่นหรือแฟลชไดรฟ์ติดตั้งของรุ่นใหม่จะบูตได้เฉพาะ UEFI และถ้าเปิดตัวติดตั้ง (Windows Setup) บนเครื่องแบบ Legacy ตัวติดตั้งจะหยุดแล้วขึ้นข้อความ "The PC must use UEFI firmware (Legacy BIOS isn’t supported)." (เครื่องต้องใช้เฟิร์มแวร์ UEFI ไม่รองรับ Legacy BIOS) เฟิร์มแวร์คือโปรแกรมในเมนบอร์ดที่ทำงานก่อนเข้า Windows ครับ
+
+จริง ๆ Windows 11 กำหนดให้ใช้ UEFI มาตั้งแต่ออกปี 2564 แล้ว Windows Latest อธิบายว่าที่ผ่านมาข้ามการตรวจได้ด้วย Rufus (โปรแกรมทำแฟลชไดรฟ์ติดตั้ง) หรือแก้ Registry (ค่าตั้งลึก ๆ ของ Windows) เพราะ Windows ยังมีไฟล์บูตแบบเก่าติดมาด้วย
+
+รอบนี้ไฟล์ชุดนั้นจะถูกถอดออก และ Microsoft ระบุว่าไม่มีวิธีที่บริษัทรองรับ สำหรับติดตั้งหรือใช้รุ่นใหม่บน Legacy BIOS
+
+</div>
+
+<div class="news-cards">
+<div class="news-card is-warn"><b>มกราคม 2570</b><span class="news-pill">Windows Insider</span> รุ่นทดสอบ Insider Preview จะรองรับเฉพาะ UEFI ส่วนเครื่อง Legacy BIOS จะไม่ได้รับรุ่นทดสอบ (build) ใหม่</div>
+<div class="news-card is-warn"><b>ปี 2570</b><span class="news-pill">เอกสาร PQC Secure Boot</span> เอกสารอีกฉบับของ Microsoft เรื่อง Secure Boot ที่เข้ารหัสแบบกันคอมพิวเตอร์ควอนตัม (PQC) ระบุว่าอัปเดตประจำปีตัวถัดไปวางแผนไว้ในปี 2570 ส่วนประกาศ Legacy BIOS ไม่ได้บอกวันออก</div>
+<div class="news-card is-ok"><b>TPM กับ CPU</b><span class="news-pill">ตามที่ Windows Latest สรุป</span> ประกาศรอบนี้ไม่มีเรื่องใหม่เกี่ยวกับ TPM 2.0 (ชิปความปลอดภัยในเครื่อง) หรือ CPU ถ้าเครื่องบูตแบบ UEFI อยู่แล้ว การถอด Legacy BIOS ไม่กระทบ</div>
+</div>
+
+</section>
+
+<section class="section">
+
+## เครื่องที่ใช้อยู่ตอนนี้จะเป็นยังไง
+
+<div class="prose">
+
+ยังใช้ต่อได้ครับ Microsoft ระบุว่า Windows รุ่นที่ออกมาแล้วและยังอยู่ในระยะสนับสนุน ยังทำงานบน Legacy BIOS และรับอัปเดตความปลอดภัยต่อตามกำหนดเดิม ข้อมูลในเครื่องก็ไม่ถูกลบ
+
+ส่วนรุ่น Home และ Pro จะได้อัปเดตถึงเมื่อไร Microsoft กำหนดไว้ตามนี้
+
+</div>
+
+<table class="table-frame">
+<thead><tr><th>รุ่น (Home / Pro)</th><th>รับอัปเดตถึง</th></tr></thead>
+<tbody>
+<tr><td><b>Windows 11 25H2</b></td><td>12 ต.ค. 2570</td></tr>
+<tr><td><b>Windows 11 26H2</b></td><td>10 ต.ค. 2571</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section class="section">
+
+## เช็กเครื่องตัวเอง แล้วแปลงเป็น UEFI
+
+<div class="prose">
+
+กดปุ่ม Windows + R พิมพ์ msinfo32 แล้วกด OK จะเจอหน้า System Summary ให้ดูบรรทัด **BIOS Mode** ถ้าขึ้น **UEFI** เรื่อง Legacy BIOS ไม่กระทบ ถ้าขึ้น **Legacy** แปลว่าเครื่องนี้เข้าข่าย
+
+ขึ้น Legacy ยังไม่ได้แปลว่าต้องซื้อเครื่องใหม่ครับ ถ้าเครื่องรองรับ UEFI แต่ตั้งเป็น CSM (โหมดบูตแบบเก่า) ไว้ Microsoft บอกว่าพอแปลงเป็น UEFI แล้วน่าจะใช้รุ่นใหม่ได้
+
+Windows มีเครื่องมือของ Microsoft ชื่อ **MBR2GPT** ติดมาให้อยู่แล้ว ใช้เปลี่ยนรูปแบบดิสก์ระบบจาก MBR (วิธีแบ่งพื้นที่ดิสก์แบบเก่า) เป็น GPT (แบบใหม่ที่ UEFI ใช้) โดยไม่แก้หรือลบข้อมูล
+
+</div>
+
+<ol class="news-steps">
+<li><b>เช็กว่าเมนบอร์ดรองรับ UEFI</b> ถามหรือดูข้อมูลจากผู้ผลิตเครื่องก่อน</li>
+<li><b>ตรวจดิสก์ก่อนแปลง</b> คำสั่ง mbr2gpt /validate ตรวจอย่างเดียว ยังไม่แปลง (ถ้ารันใน Windows ปกติต้องเพิ่ม /allowFullOS ทั้งตอนตรวจและตอนแปลง) เงื่อนไขของ Microsoft เช่น ต้องมีพาร์ทิชันหลัก (ส่วนที่แบ่งไว้ในดิสก์) ไม่เกิน 3 อัน และไม่มี extended partition (พาร์ทิชันแบบขยาย) ถ้าไม่ผ่าน เครื่องมือจะไม่แปลงให้</li>
+<li><b>เปิด BitLocker (ระบบเข้ารหัสดิสก์) อยู่ ให้พักการป้องกันก่อน</b> หลังแปลงต้องลบตัวป้องกัน (protector) เดิมแล้วสร้างใหม่ ถึงจะเปิดกลับได้</li>
+<li><b>แปลง แล้วเปลี่ยนเฟิร์มแวร์เป็นโหมด UEFI</b> ใช้ mbr2gpt /convert (ปกติรันจาก Windows PE ซึ่งเป็น Windows ตัวเล็กสำหรับติดตั้งและซ่อมเครื่อง) แล้วเข้า BIOS เปลี่ยนโหมดบูต</li>
+</ol>
+
+<div class="prose">
+
+ผมว่าควรสำรองข้อมูลก่อนแตะดิสก์ระบบทุกครั้งครับ ส่วน Microsoft บอกว่ามีแผนออกคู่มือแปลงเพิ่มก่อนรุ่นถัดไปมา ใครไม่มั่นใจรอคู่มือก่อนก็ได้
+
+</div>
+
+</section>
+
+<section class="section">
+
+## อีกเรื่องที่ต้องเช็ก ใบรับรอง Secure Boot
+
+<div class="split">
+<div class="prose">
+
+**Secure Boot** คือระบบที่ตรวจลายเซ็นของไฟล์บูตว่าเป็นของแท้ ก่อนยอมให้ทำงานครับ Microsoft เขียนไว้ตั้งแต่ 22 ต.ค. 2569 ว่า Windows รุ่นใหญ่ในอนาคตต้องมีใบรับรอง **Windows UEFI CA 2023** อยู่ในเฟิร์มแวร์ เครื่องที่ไม่มีจะติดตั้งไม่ได้ แม้จะบูตแบบ UEFI อยู่แล้ว เอกสารไม่ได้ระบุว่าเริ่มที่รุ่นไหน ส่วน Windows Latest เดาว่าอาจเริ่มที่ 27H2
+
+ส่วนเครื่องบ้านที่อัปเดตผ่าน Windows Update ปกติ Microsoft บอกว่าระบบจะอัปเดตใบรับรองให้เอง เช็กได้ที่ Windows Security > Device security > Secure Boot ให้อ่านข้อความด้วย เพราะเครื่องหมายเขียวอย่างเดียวยังบอกไม่ได้ว่าอัปเดตแล้ว
+
+ถ้า Secure Boot ปิดอยู่ Windows Latest บอกว่า Windows Update จะใส่ใบรับรองให้ไม่ได้
+
+</div>
+<figure class="news-fig news-fig--zoom"><div class="news-fig__img"><img src="/media/posts/news/windows-11-27h2-uefi-legacy-bios/photo-1.jpg" width="1600" height="420" loading="lazy" alt="หน้าจอ Windows Security หัวข้อ Secure boot แจ้งว่าเปิดอยู่และอัปเดตใบรับรองครบแล้ว" /></div><figcaption>ข้อความที่ Microsoft ให้มองหา: Secure Boot เปิดอยู่และอัปเดตใบรับรองครบแล้ว <span class="news-fig__credit">ภาพ: <a href="https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/secure-boot-certificate-update-status-in-the-windows-security-app" rel="noopener">Microsoft Support</a></span></figcaption></figure>
+</div>
+
+</section>
+
+<section class="section">
+
+## มีทางอ้อมไหม และกระทบคนไทยแค่ไหน
+
+<div class="prose">
+
+มีโครงการไม่เป็นทางการชื่อ **WinPOPBit** ครับ BornCity รายงาน (อ้าง Neowin) ว่าโครงการนี้ตั้งใจจะข้ามข้อจำกัด BIOS ของ 27H2 แต่ใน<a href="https://github.com/Smu1zel/WinPOPBit/releases/tag/1.1" rel="noopener">บันทึกรุ่น 1.1</a> ผู้พัฒนาเขียนว่าตอนนี้ยังไม่มีอะไรให้แก้ เพราะ Microsoft ยังไม่ได้ถอดออก และจะหาทางเมื่อถึงเวลา หน้าโครงการบอกว่าเป็นตัวแก้ไขแบบทดลองสำหรับเครื่องที่ Windows ไม่รองรับ และ Microsoft ไม่ได้รองรับวิธีนี้ ผมว่าไม่ควรเอาไปใช้กับเครื่องที่ใช้ทำงาน
+
+ประกาศของ Microsoft ไม่ได้แยกเงื่อนไขตามประเทศ เครื่องในไทยที่บูตแบบ Legacy จึงเข้าข่ายเหมือนกันครับ โดยเฉพาะคอมเก่าที่ลง Windows 11 ด้วยวิธีข้ามการตรวจ
+
+เรื่องนี้ต่อจาก[ข่าว Windows 11 27H2 ที่ผมลงไว้](/news/windows-11-27h2-next-major-update/) มีจุดหนึ่งเปลี่ยนไปจากตอนนั้น คือ Windows Latest รายงานเมื่อ 13 ธ.ค. 2569 ว่า Microsoft ลบชื่อ 27H2 ออกจากเอกสาร PQC Secure Boot ตอนนี้เอกสารใช้คำว่าอัปเดตประจำปีที่วางแผนไว้ในปี 2570 แทนครับ
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- Microsoft Support, 12 ธ.ค. 2569: [Legacy BIOS boot support removal from future Windows releases](https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/12/kb5143468-legacy-bios-boot-support-removal-from-future-windows-releases)
+- Microsoft Learn: [Deprecated features for Windows client](https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features) · [MBR2GPT](https://learn.microsoft.com/en-us/windows/deployment/mbr-to-gpt) · [PQC UEFI Secure Boot Requirements](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/pqc-uefi-secure-boot-requirements-windows-devices) · [Windows 11 release information](https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information)
+- Microsoft Support, 22 ต.ค. 2569: [Windows Production CA 2011 expiration and bootloader updates](https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/10/kb5132953-windows-production-ca-2011-expiration-bootloader-updates)
+- Microsoft Support, 2 เม.ย. 2569: [สถานะใบรับรองใน Windows Security](https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/secure-boot-certificate-update-status-in-the-windows-security-app)
+- Windows Central, 20 ธ.ค. 2569: [Windows 11 is retiring legacy BIOS support: 15 questions answered](https://www.windowscentral.com/microsoft/windows-11/windows-11-is-retiring-legacy-bios-support-15-questions-answered)
+- Windows Latest: [16 ธ.ค. 2569](https://www.windowslatest.com/2026/12/16/ive-run-windows-11-on-an-unsupported-pc-since-2021-but-microsoft-is-removing-the-code-that-lets-it-boot-the-next-version/) · [17 ธ.ค. 2569](https://www.windowslatest.com/2026/12/17/microsoft-confirms-itll-block-future-windows-11-versions-on-fully-supported-pcs-missing-one-secure-boot-certificate-and-how-to-check-yours/) · [13 ธ.ค. 2569](https://www.windowslatest.com/2026/12/13/microsoft-confirmed-windows-11-27h2-in-an-official-document-then-quietly-removed-the-name/)
+- BornCity, 25 ธ.ค. 2569: [WinPOPBit 1.1](https://borncity.com/news/winpopbit-1-1-inoffizieller-fix-soll-windows-11-27h2-auf-alten-pcs-ermoeglichen/) · [หน้าโครงการ WinPOPBit](https://github.com/Smu1zel/WinPOPBit)
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech
+- ภาพพื้นปก: [PhoenixBIOS chip](https://commons.wikimedia.org/wiki/File:PhoenixBIOS_chip_with_Winbond_W83697HF_IO_Chip.jpg) โดย TheStriker, Wikimedia Commons, CC BY-SA 4.0 (ครอปและใส่ข้อความ)
+- ภาพในเนื้อข่าว: Microsoft ([Microsoft Support](https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/secure-boot-certificate-update-status-in-the-windows-security-app))
+
+</div>
+
+</section>
