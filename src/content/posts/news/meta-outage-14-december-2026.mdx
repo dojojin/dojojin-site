@@ -1,0 +1,149 @@
+---
+title: "Facebook, Instagram, WhatsApp ล่มพร้อมกัน 14 ธ.ค. บ่ายกลับมา Meta บอกระบบภายในมีปัญหา"
+topic: network
+type: news
+tags: [meta, facebook, social-media]
+date: 2026-12-28T00:01:00+07:00
+section: tech
+sourceName: "Cloudflare Radar, CNBC, Al Jazeera, Blognone และสื่ออื่น"
+sourceUrl: "https://www.cnbc.com/2026/12/14/facebook-instagram-down-meta-outage.html"
+description: "สรุปเหตุ Facebook, Instagram, WhatsApp และ Messenger ล่มเมื่อ 14 ธ.ค. 2569 ตามเวลาไทย เริ่มช่วงสาย กลับมาปกติช่วงบ่าย Meta ระบุว่าเป็นปัญหาของระบบภายใน ไม่ใช่การโจมตีทางไซเบอร์"
+kicker: "ข่าวเทคโนโลยี"
+lead: "สายวันจันทร์ที่ 14 ธันวาคม 2569 คนใช้ Facebook, Instagram, Messenger และ WhatsApp เจอปัญหาพร้อมกันครับ บ่ายวันเดียวกันก็กลับมาใช้ได้ Meta ระบุว่าเป็นปัญหาเทคนิคในระบบภายใน แต่ยังไม่บอกว่าระบบไหน"
+meta: "เรียบเรียงจาก Cloudflare Radar, CNBC, NBC, Al Jazeera, PerthNow, Blognone และ iPhoneMod (14 ธ.ค. 2569) · ข้อมูล ณ 28 ธันวาคม 2569"
+cover: "/media/posts/news/meta-outage-14-december-2026/cover.jpg"
+coverAlt: "ปกข่าว Facebook IG WhatsApp ล่มพร้อมกัน · 14 ธ.ค. 2569 บ่ายกลับมาใช้ได้"
+---
+
+<section class="section">
+
+## เกิดอะไรขึ้น
+
+<div class="prose">
+
+วันที่ 14 ธันวาคม 2569 บริการของ Meta สะดุดพร้อมกันหลายตัวครับ มีทั้ง Facebook, Instagram, Messenger, WhatsApp, Threads และ Muse (ผู้ช่วย AI ของ Meta)
+
+เรื่องนี้จบในวันเดียวกัน ผมสรุปย้อนหลังให้ว่าเริ่มกี่โมง กลับมาตอนไหน และ Meta บอกว่าอะไร
+
+<div class="news-stats">
+<div class="news-stat"><b>10:50 น.</b>เวลาเริ่มตามที่ Meta ระบุ (Blognone รายงาน)</div>
+<div class="news-stat"><b>14:19 น.</b>กลับมาปกติ ตามที่ Blognone รายงาน</div>
+<div class="news-stat"><b>89%</b>คำขอเว็บ (HTTP) จากเครือข่าย Meta ลดลงมากสุด ตาม Cloudflare Radar (บริการดูปริมาณการใช้เน็ตทั่วโลก)</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+## ไทม์ไลน์ตามเวลาไทย
+
+<div class="prose">
+
+เวลา UTC (เวลาสากล) และ ET (เวลาฝั่งตะวันออกของสหรัฐฯ) ผมแปลงเป็นเวลาไทยเองครับ แต่ละแหล่งจับเวลาเริ่มได้ต่างกันเล็กน้อย
+
+<ol class="news-tl">
+<li class="is-key"><span class="news-tl__date">10:50</span><div>ปัญหาเริ่ม และ Downdetector (เว็บรวมรายงานระบบล่มจากผู้ใช้) เริ่มมีคนแจ้งปัญหา Facebook จำนวนมาก<span class="news-tl__src">Blognone, iPhoneMod</span></div></li>
+<li><span class="news-tl__date">11:00</span><div>Cloudflare เห็นคำขอเว็บจากเครือข่าย Meta ร่วงแรง<span class="news-tl__src">Cloudflare Radar (04:00 UTC)</span></div></li>
+<li><span class="news-tl__date">11:36–11:50</span><div>Downdetector มีรายงาน Facebook เกิน 7,000 และ Instagram เกิน 34,000<span class="news-tl__src">NBC (23:36–23:50 ET คืนวันที่ 13)</span></div></li>
+<li><span class="news-tl__date">13:15</span><div>สิ้นสุดช่วงที่ Cloudflare วัดว่าคำขอลดลง<span class="news-tl__src">Cloudflare Radar (06:15 UTC)</span></div></li>
+<li><span class="news-tl__date">ราว 14:00</span><div>รายงานปัญหาลดลงมาก<span class="news-tl__src">NBC (02:00 ET)</span></div></li>
+<li class="is-key"><span class="news-tl__date">14:19</span><div>ทุกบริการกลับมาปกติ<span class="news-tl__src">Blognone</span></div></li>
+</ol>
+
+นับจาก 10:50 ถึง 14:19 ก็ราว 3 ชั่วโมงครึ่งครับ (ผมคำนวณเอง)
+
+</div>
+
+</section>
+
+<section class="section">
+
+## ใช้อะไรไม่ได้บ้าง
+
+<div class="split">
+
+<div class="prose">
+
+CNBC รายงานว่า WhatsApp ส่งรูปไม่ได้ โปรไฟล์ Instagram ขึ้นหน้าเหมือนบัญชีเปิดใหม่ และฟีด Facebook บางส่วนโหลดไม่ขึ้น
+
+ฝั่งคนทำโฆษณาและธุรกิจก็โดนด้วย PerthNow รายงานว่าหน้าสถานะของ Meta ขึ้นว่า Facebook Ads Manager (ระบบจัดการโฆษณา), Marketing API (ช่องทางให้โปรแกรมอื่นต่อกับระบบโฆษณา) และ WhatsApp Business Platform มีปัญหาหนัก
+
+ยอดรายงานบน Downdetector ที่แต่ละสื่ออ้างไม่เท่ากัน CNBC ให้ตัวเลข Instagram ไว้เกิน 180,000 รายการ และ Facebook ราว 40,000 รายการ ตัวเลขนี้คือจำนวนครั้งที่มีคนแจ้งเข้ามาครับ
+
+</div>
+
+<figure class="news-fig news-fig--zoom">
+<div class="news-fig__img"><img src="/media/posts/news/meta-outage-14-december-2026/photo-1.jpg" width="1600" height="900" loading="lazy" alt="กราฟ Cloudflare Radar ปริมาณทราฟฟิกจากเครือข่าย Meta (AS32934) ร่วงลงในวันที่ 14 ธันวาคม 2569" /></div>
+<figcaption>กราฟใช้เวลา UTC ช่วงที่ร่วงคือราว 11:00–13:15 น. ตามเวลาไทย<span class="news-fig__credit">ภาพ: Cloudflare Radar · <a href="https://bsky.app/profile/radar.cloudflare.com/post/3n4mwe33xy22s" rel="noopener">โพสต์ต้นทาง</a></span></figcaption>
+</figure>
+
+</div>
+
+</section>
+
+<section class="section">
+
+## คนไทยโดนแค่ไหน
+
+<div class="prose">
+
+โดนช่วงเวลาทำงานพอดีครับ เหตุเกิดตั้งแต่สายถึงบ่ายวันจันทร์ตามเวลาไทย
+
+iPhoneMod รายงานว่าผู้ใช้หลายรายโพสต์ข้อความและรูปบน Facebook ไม่ได้ ทั้งโปรไฟล์ส่วนตัวและเพจ บางคนส่งข้อความหรือรูปใน Messenger ไม่ได้ และบางคนถูกออกจากระบบเองจนต้องล็อกอินใหม่
+
+ส่วนจำนวนผู้ใช้ไทยที่โดน ยังไม่มีตัวเลขออกมาครับ
+
+</div>
+
+</section>
+
+<section class="section">
+
+## สาเหตุ และถ้าเจออีกควรทำอะไร
+
+<div class="prose">
+
+Andy Stone รองประธานฝ่ายสื่อสารของ Meta โพสต์บน X หลังเหตุการณ์ว่า
+
+"Earlier today, a technical issue in an internal system disrupted some of our services. This was not a cyberattack. We resolved the issue as quickly as possible and we apologise for any inconvenience" (ก่อนหน้านี้ในวันเดียวกัน ปัญหาเทคนิคในระบบภายในทำให้บริการบางส่วนของเราสะดุด ไม่ใช่การโจมตีทางไซเบอร์ เราแก้ปัญหาเร็วที่สุดเท่าที่ทำได้ และขออภัยในความไม่สะดวก)
+
+คำแถลงนี้ไม่ได้บอกว่าเป็นระบบไหน หรือพังเพราะอะไรครับ
+
+ผมว่าถ้าเจอแอปในเครือ Meta ล่มพร้อมกันแบบนี้อีก ให้เช็ก Downdetector ก่อน ยังไม่ต้องรีบเปลี่ยนรหัสผ่านหรือลบแอปแล้วลงใหม่ ส่วนคนขายของออนไลน์ควรมีช่องทางติดต่อลูกค้าสำรองไว้นอกเครือ Meta อย่างน้อยหนึ่งช่องทาง
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## แหล่งข้อมูล
+
+<div class="prose">
+
+- Cloudflare Radar (14 ธ.ค. 2569): <a href="https://bsky.app/profile/radar.cloudflare.com/post/3n4mwe33xy22s" rel="noopener">ทราฟฟิกจากเครือข่าย Meta</a>
+- CNBC (14 ธ.ค. 2569): <a href="https://www.cnbc.com/2026/12/14/facebook-instagram-down-meta-outage.html" rel="noopener">Meta outage disrupts Instagram, Facebook and WhatsApp</a>
+- NBC (14 ธ.ค. 2569): <a href="https://www.nbcnewyork.com/news/national-international/meta-outage-instagram-facebook/6584712/" rel="noopener">Meta outage affecting Instagram, Facebook and WhatsApp resolved</a>
+- Al Jazeera (14 ธ.ค. 2569): <a href="https://www.aljazeera.com/economy/2026/12/14/instagram-facebook-whatsapp-restored-after-a-widespread-outage-hit-users" rel="noopener">Instagram, Facebook, WhatsApp restored after a widespread outage</a>
+- PerthNow (14 ธ.ค. 2569): <a href="https://www.perthnow.com.au/news/technology/meta-outage-facebook-instagram-whatsapp-down-with-users-unable-to-access-accounts-c-23296107" rel="noopener">Meta outage: Facebook, Instagram, WhatsApp down</a>
+- Blognone (14 ธ.ค. 2569): <a href="https://www.blognone.com/node/152411" rel="noopener">Facebook, Instagram, Messenger ล่มทั่วโลก</a>
+- iPhoneMod (14 ธ.ค. 2569): <a href="https://www.iphonemod.net/facebook-down-14dec2026.html" rel="noopener">Facebook ล่ม! โพสต์ไม่ได้</a>
+
+</div>
+
+</section>
+
+<section class="section sources">
+
+## ที่มาของภาพ
+
+<div class="prose">
+
+- ภาพปก: by dojojin.tech · ภาพพื้นปก: Meta (ภาพศูนย์ข้อมูลจาก engineering.fb.com ไม่ใช่จุดเกิดเหตุ)
+- ภาพในเนื้อข่าว: Cloudflare Radar (<a href="https://bsky.app/profile/radar.cloudflare.com/post/3n4mwe33xy22s" rel="noopener">โพสต์ต้นทาง</a>)
+
+</div>
+
+</section>
