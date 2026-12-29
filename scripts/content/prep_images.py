@@ -14,12 +14,13 @@ plan.json — one entry per photo to publish (photos not listed are skipped):
   coordinates you read off the 1600px image, so you never convert scales by hand. Crop runs before resize
   and is given in source pixels.
 - Output: public/media/posts/<type>/<slug>/<name>.jpg — EXIF-rotated, long side ≤1600, JPEG q84, no EXIF/GPS.
+- "soft": true blurs each box as a feathered oval (small faces far away); without it the box is a hard rectangle.
 - Every blurred image is also written to /tmp/dojojin-intake/<slug>/blur-<name>.jpg: LOOK at each one.
 """
 import runpy
 import json, sys
 from pathlib import Path
-from PIL import Image, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -43,7 +44,15 @@ def main():
         im.thumbnail((1600, 1600), Image.LANCZOS)
         for b in e.get('blur', []):
             b = tuple(int(v) for v in b)
-            im.paste(im.crop(b).filter(ImageFilter.GaussianBlur(30)), b[:2])
+            if e.get('soft'):  # small faces: feathered oval, so no hard box is left in the picture
+                w = min(b[2] - b[0], b[3] - b[1])
+                area = (b[0] - w, b[1] - w, b[2] + w, b[3] + w)
+                mask = Image.new('L', (area[2] - area[0], area[3] - area[1]), 0)
+                ImageDraw.Draw(mask).ellipse((w - 3, w - 3, mask.width - w + 3, mask.height - w + 3), fill=255)
+                blurred = im.crop(area).filter(ImageFilter.GaussianBlur(max(7, w / 3)))
+                im.paste(blurred, area[:2], mask.filter(ImageFilter.GaussianBlur(2)))
+            else:
+                im.paste(im.crop(b).filter(ImageFilter.GaussianBlur(30)), b[:2])
         im.save(out_dir / f'{e["name"]}.jpg', quality=84, optimize=True, progressive=True)  # no exif= → stripped
         if e.get('blur'):
             im.save(check / f'blur-{e["name"]}.jpg', quality=80)
