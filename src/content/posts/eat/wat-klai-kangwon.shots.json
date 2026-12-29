@@ -284,6 +284,17 @@
   },
   {
     "id": "26",
+    "title": "โถงถ้ำมุมกว้าง",
+    "src": "/media/posts/eat/wat-klai-kangwon/cave-hall-pillar.jpg",
+    "w": 1600,
+    "h": 1200,
+    "group": "ในถ้ำ",
+    "alt": "โถงถ้ำแก้วจำลองมุมกว้าง มีรอยพระพุทธบาทปิดทองสองรอยด้านหน้า เสาหินต้นใหญ่ตรงกลาง และช่องแสงรอบผนัง",
+    "summary": "มองจากด้านหน้ารอยพระพุทธบาท เห็นเสาหิน ช่องแสง และพระพุทธรูปรอบโถง",
+    "caption": "มองจากด้านหน้ารอยพระพุทธบาท เห็นเสาหิน ช่องแสง และพระพุทธรูปรอบโถง"
+  },
+  {
+    "id": "27",
     "title": "พระพุทธรูปสีทองเรียงแถว",
     "src": "/media/posts/eat/wat-klai-kangwon/gold-buddhas-row.jpg",
     "w": 1600,
@@ -294,7 +305,7 @@
     "caption": "ตั้งเรียงอยู่ริมผนังถ้ำ ทุกองค์มีแผ่นทองปิดไว้"
   },
   {
-    "id": "27",
+    "id": "28",
     "title": "พระพุทธรูปนูนปิดทอง",
     "src": "/media/posts/eat/wat-klai-kangwon/gold-relief.jpg",
     "w": 1202,
@@ -306,7 +317,7 @@
     "caption": "งานนูนต่ำปิดทองทั้งแผ่น ผูกผ้าสีไว้ด้านบน"
   },
   {
-    "id": "28",
+    "id": "29",
     "title": "พระพุทธรูปองค์ใหญ่ในถ้ำ",
     "src": "/media/posts/eat/wat-klai-kangwon/gold-buddha-large.jpg",
     "w": 1202,
@@ -318,7 +329,7 @@
     "caption": "องค์นี้อยู่ในซอกหิน แสงไฟสีอุ่นส่องพอดี"
   },
   {
-    "id": "29",
+    "id": "30",
     "title": "รอยพระพุทธบาทและต้นเงิน",
     "src": "/media/posts/eat/wat-klai-kangwon/cave-footprints-people.jpg",
     "w": 1600,
@@ -329,7 +340,7 @@
     "caption": "ด้านหลังมีช่อธนบัตรที่คนมาทำบุญ กับนกยูงประดับ"
   },
   {
-    "id": "30",
+    "id": "31",
     "title": "รอยพระพุทธบาทกับเสาหิน",
     "src": "/media/posts/eat/wat-klai-kangwon/cave-footprint-pillars.jpg",
     "w": 1600,
@@ -340,7 +351,7 @@
     "caption": "รอบ ๆ มีตู้ทำบุญเขียนว่า ทานบารมี ตั้งอยู่"
   },
   {
-    "id": "31",
+    "id": "32",
     "title": "พระพุทธรูปปิดทองระยะใกล้",
     "src": "/media/posts/eat/wat-klai-kangwon/gold-buddha-face.jpg",
     "w": 1205,
@@ -352,7 +363,7 @@
     "caption": "เห็นรอยแผ่นทองที่คนมาปิดซ้อนกันเป็นชั้น ๆ"
   },
   {
-    "id": "32",
+    "id": "33",
     "title": "พระพุทธรูปปางประสูติ",
     "src": "/media/posts/eat/wat-klai-kangwon/baby-buddha.jpg",
     "w": 1199,
@@ -364,7 +375,7 @@
     "caption": "รูปพระกุมารชี้นิ้วขึ้นฟ้า ยืนอยู่ใกล้ทางเข้า"
   },
   {
-    "id": "33",
+    "id": "34",
     "title": "แถวดอกหงอนไก่",
     "src": "/media/posts/eat/wat-klai-kangwon/cockscomb-row.jpg",
     "w": 1600,
@@ -375,7 +386,7 @@
     "caption": "ปลูกเรียงริมทางเดิน สีแดงสดมาก"
   },
   {
-    "id": "34",
+    "id": "35",
     "title": "ดอกหงอนไก่ระยะใกล้",
     "src": "/media/posts/eat/wat-klai-kangwon/cockscomb-close.jpg",
     "w": 1600,
@@ -386,7 +397,7 @@
     "caption": "ซูมเข้าไปเห็นเนื้อดอกฟู ๆ เหมือนกำมะหยี่"
   },
   {
-    "id": "35",
+    "id": "36",
     "title": "บันไดกลางสนามหญ้า",
     "src": "/media/posts/eat/wat-klai-kangwon/hill-garden-stairs.jpg",
     "w": 1600,
@@ -397,7 +408,7 @@
     "caption": "อีกมุมบนเขาเป็นเนินหญ้า ปลูกดอกไม้ไว้ตามขอบ"
   },
   {
-    "id": "36",
+    "id": "37",
     "title": "อ่างบัวสีแดง",
     "src": "/media/posts/eat/wat-klai-kangwon/lotus-pot.jpg",
     "w": 1600,
@@ -408,7 +419,7 @@
     "caption": "อ่างบัวตั้งอยู่ข้างรั้วไม้ ก่อนเดินไปทางถ้ำ"
   },
   {
-    "id": "37",
+    "id": "38",
     "title": "รูปปั้นกวางในสวน",
     "src": "/media/posts/eat/wat-klai-kangwon/deer-statue.jpg",
     "w": 1600,
@@ -419,7 +430,7 @@
     "caption": "ตัวนี้เป็นรูปปั้นนะครับ ของจริงอยู่ข้างล่าง"
   },
   {
-    "id": "38",
+    "id": "39",
     "title": "โขดหินหลังแนวไม้",
     "src": "/media/posts/eat/wat-klai-kangwon/rock-hill-trees.jpg",
     "w": 1200,
@@ -431,7 +442,7 @@
     "caption": "เงยหน้ามองโขดหินจากในสวน ต้นไม้คลุมจนเกือบมิด"
   },
   {
-    "id": "39",
+    "id": "40",
     "title": "มุมนั่งพักในสวน",
     "src": "/media/posts/eat/wat-klai-kangwon/garden-seats.jpg",
     "w": 1600,
@@ -442,7 +453,7 @@
     "caption": "มีม้านั่งไม้ให้นั่งพัก ร่มทั้งสวน"
   },
   {
-    "id": "40",
+    "id": "41",
     "title": "ดอกเทียนสีส้มกับชมพู",
     "src": "/media/posts/eat/wat-klai-kangwon/impatiens-pink.jpg",
     "w": 1600,
@@ -453,7 +464,7 @@
     "caption": "ถ่ายด้วยระยะ 85mm ฉากหลังละลายสวย"
   },
   {
-    "id": "41",
+    "id": "42",
     "title": "ดอกเทียนสีแดง",
     "src": "/media/posts/eat/wat-klai-kangwon/impatiens-red.jpg",
     "w": 1205,
@@ -465,7 +476,7 @@
     "caption": "พุ่มเดียวกันแถวลานจอดรถ ถ่ายแนวตั้ง"
   },
   {
-    "id": "42",
+    "id": "43",
     "title": "ป่าระหว่างทาง",
     "src": "/media/posts/eat/wat-klai-kangwon/forest-roadside.jpg",
     "w": 1600,
@@ -476,7 +487,7 @@
     "caption": "ป่าข้างทาง ร่มและทึบกว่าที่คิด"
   },
   {
-    "id": "43",
+    "id": "44",
     "title": "ป่าไผ่และไม้ใหญ่",
     "src": "/media/posts/eat/wat-klai-kangwon/forest-bamboo.jpg",
     "w": 1600,
@@ -487,7 +498,7 @@
     "caption": "ไม้ใหญ่ปนกับกอไผ่ แสงลอดลงมาเป็นหย่อม ๆ"
   },
   {
-    "id": "44",
+    "id": "45",
     "title": "ป่าไผ่และไม้ใหญ่ อีกภาพ",
     "src": "/media/posts/eat/wat-klai-kangwon/forest-bamboo-2.jpg",
     "w": 1600,
@@ -498,7 +509,7 @@
     "caption": "ถ่ายต่อกันจากจุดเดิม"
   },
   {
-    "id": "45",
+    "id": "46",
     "title": "กวางเขายาว",
     "src": "/media/posts/eat/wat-klai-kangwon/deer-antlers.jpg",
     "w": 1600,
@@ -509,7 +520,7 @@
     "caption": "ตัวนี้เขายาวโค้ง ก้มกินอยู่ใกล้มาก"
   },
   {
-    "id": "46",
+    "id": "47",
     "title": "กวางสีน้ำตาลในแดดเย็น",
     "src": "/media/posts/eat/wat-klai-kangwon/deer-brown.jpg",
     "w": 1600,
@@ -520,7 +531,7 @@
     "caption": "แสงเย็นลอดต้นไม้ลงมาพอดีตัว"
   },
   {
-    "id": "47",
+    "id": "48",
     "title": "กวางดาวใต้ร่มไม้",
     "src": "/media/posts/eat/wat-klai-kangwon/spotted-deer-trees.jpg",
     "w": 1600,
@@ -531,7 +542,7 @@
     "caption": "ฝูงกวางดาวหันมามองพร้อมกัน"
   },
   {
-    "id": "48",
+    "id": "49",
     "title": "ถนนเข้าวัด",
     "src": "/media/posts/eat/wat-klai-kangwon/road-gate-far.jpg",
     "w": 1202,
@@ -543,7 +554,7 @@
     "caption": "จากไกล ๆ เห็นซุ้มประตูอยู่ปลายทาง"
   },
   {
-    "id": "49",
+    "id": "50",
     "title": "ซุ้มประตูปลายถนน",
     "src": "/media/posts/eat/wat-klai-kangwon/road-gate-mid.jpg",
     "w": 1205,
@@ -555,7 +566,7 @@
     "caption": "ซูมเข้าไปอีกนิด ซุ้มประตูเริ่มชัด"
   },
   {
-    "id": "50",
+    "id": "51",
     "title": "ซุ้มประตูวัดไกลกังวล",
     "src": "/media/posts/eat/wat-klai-kangwon/gate-tall.jpg",
     "w": 1205,
@@ -567,7 +578,7 @@
     "caption": "ต้นไม้สองข้างโค้งเป็นกรอบให้ซุ้มประตู"
   },
   {
-    "id": "51",
+    "id": "52",
     "title": "ซุ้มประตู แนวนอน",
     "src": "/media/posts/eat/wat-klai-kangwon/gate-wide.jpg",
     "w": 1600,
@@ -578,7 +589,7 @@
     "caption": "ด้านขวามีป้าย เขตวัด กรุณาขับช้า ๆ"
   },
   {
-    "id": "52",
+    "id": "53",
     "title": "อุโมงค์ต้นไม้ แนวตั้ง",
     "src": "/media/posts/eat/wat-klai-kangwon/road-tunnel-tall.jpg",
     "w": 1202,
@@ -590,7 +601,7 @@
     "caption": "ถนนเส้นเดียวกัน ถ่ายแนวตั้งให้เห็นความสูงของต้นไม้"
   },
   {
-    "id": "53",
+    "id": "54",
     "title": "ซุ้มประตู อีกภาพ",
     "src": "/media/posts/eat/wat-klai-kangwon/gate-tall-2.jpg",
     "w": 1205,
