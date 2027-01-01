@@ -22,5 +22,6 @@ export const HEADPHONES = [
   { slug: 'shokz-opendots-one', name: 'Shokz OpenDots One', fit: 'Clip-on', anc: null, codec: 'SBC, AAC', bt: '5.4', battery: [10, 40], ip: 'IP54', weight: 6.5, price: null },
   { slug: '1more-earclip-s20', name: '1MORE Ear Clip S20', fit: 'Clip-on', anc: null, codec: 'SBC, AAC, LDAC', bt: '5.4', battery: [7, 30], ip: 'IPX5', weight: 7, price: null },
   { slug: 'baseus-bass-bc1', name: 'Baseus Bass BC1', fit: 'Clip-on', anc: null, codec: 'SBC, AAC', bt: '6.0', battery: [7.5, 38], ip: 'IP55', weight: 5.3, price: null },
+  { slug: 'viaim-opennote', name: 'viaim OpenNote', fit: 'Ear-hook', anc: null, codec: 'SBC, AAC, LHDC 5.0', bt: '5.3', battery: [19, 53], ip: 'IP55', weight: 10.5, price: 7990 },
   { slug: 'oraimo-opensnap', name: 'oraimo OpenSnap', fit: 'Clip-on', anc: null, codec: 'SBC, AAC', bt: '5.4', battery: [6, 26], ip: 'IP54', weight: 5, price: null },
 ];

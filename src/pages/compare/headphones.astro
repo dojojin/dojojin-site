@@ -3,8 +3,8 @@ import Base from '../../layouts/Base.astro';
 import { HEADPHONES } from '../../data/headphones.js';
 
 const dash = (v) => v ?? '–';
-const tags = (h) => [h.anc ? 'anc' : '', /LDAC/.test(h.codec ?? '') ? 'ldac' : '', h.fit === 'Clip-on' ? 'clip' : ''].join(' ');
-const filters = [['', 'ทั้งหมด'], ['anc', 'มี ANC'], ['ldac', 'รองรับ LDAC'], ['clip', 'Open-ear / Clip-on']];
+const tags = (h) => [h.anc ? 'anc' : '', /LDAC/.test(h.codec ?? '') ? 'ldac' : '', h.fit !== 'In-ear' ? 'clip' : ''].join(' ');
+const filters = [['', 'ทั้งหมด'], ['anc', 'มี ANC'], ['ldac', 'รองรับ LDAC'], ['clip', 'Open-ear / Clip-on / เกี่ยวหู']];
 const count = (f) => HEADPHONES.filter((h) => !f || tags(h).includes(f)).length;
 ---
 <Base title="เทียบหูฟังทุกตัวที่รีวิว" description={`ตารางเทียบสเปกหูฟัง ${HEADPHONES.length} รุ่นที่ DOJOJIN.TECH รีวิวจากการใช้งานจริง — ANC, Codec, Bluetooth, แบตเตอรี่, กันน้ำ, น้ำหนัก และราคาที่ซื้อ`} active="review">
